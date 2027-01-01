@@ -601,7 +601,7 @@
           <p class="text-xs text-slate-400">Introduce las estadísticas visibles de tu Pokémon y su naturaleza para deducir sus EVs e IVs probables.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="fillCalcFromBaseStats(0)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-cyan-200 transition">⚡ Rellenar stats base (31 IV / 0 EV)</button>
+          <button onclick="fillCalcFromBaseStats(0)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-cyan-200 transition">⚡ Rellenar stats reales (31 IV / 0 EV)</button>
           <button onclick="document.getElementById('calcPhotoInput')?.click()" class="px-3.5 py-2 rounded-xl bg-violet-600/35 hover:bg-violet-600/55 border border-violet-400/50 text-xs font-semibold text-violet-100 transition">📷 Importar foto de EVs / IVs</button>
           <input id="calcPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleCalcPhotoImport(this)" />
           <button onclick="deduceEvsIvsFromStats()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">🔍 Deducir EVs e IVs</button>
@@ -618,12 +618,12 @@
             <div class="grid grid-cols-2 gap-2">
               <label class="space-y-1">
                 <span class="text-[10px] font-bold uppercase text-slate-400">Nivel</span>
-                <input id="calcLevelInput" type="number" min="1" max="100" value="50" onchange="renderCalcHexagon()"
+                <input id="calcLevelInput" type="number" min="1" max="100" value="50" onchange="fillCalcFromBaseStats(0)"
                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white text-center" />
               </label>
               <label class="space-y-1">
                 <span class="text-[10px] font-bold uppercase text-slate-400">Naturaleza</span>
-                <select id="calcNatureSelect" onchange="renderCalcHexagon()"
+                <select id="calcNatureSelect" onchange="fillCalcFromBaseStats(0)"
                   class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-sm text-white"></select>
               </label>
             </div>
@@ -647,8 +647,8 @@
 
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col items-center justify-between gap-4 border border-emerald-500/25">
           <div class="w-full flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white">Hexágono de Stats</h3>
-            <span class="text-[11px] text-emerald-300 font-semibold">Vista Radar</span>
+            <h3 class="text-sm font-bold text-white">Hexágono de Stats Base</h3>
+            <span id="calcHexSourceBadge" class="text-[11px] text-emerald-300 font-semibold">Showdown / Base</span>
           </div>
           <svg id="calcHexSvg" viewBox="0 0 320 290" class="w-full max-w-[340px] h-auto overflow-visible">
             <defs>
@@ -657,29 +657,35 @@
                 <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.45" />
               </linearGradient>
             </defs>
-            <polygon id="calcHexOuter" points="160,30 272,95 272,225 160,290 48,225 48,95" fill="rgba(15,23,42,0.85)" stroke="#64748b" stroke-width="2" />
-            <polygon id="calcHexMid" points="160,82 227,121 227,199 160,238 93,199 93,121" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.2" />
+            <polygon id="calcHexOuter" points="160,45 259.6,102.5 259.6,217.5 160,275 60.4,217.5 60.4,102.5" fill="rgba(15,23,42,0.85)" stroke="#64748b" stroke-width="2" />
+            <polygon id="calcHexMid" points="160,102.5 209.8,131.25 209.8,188.75 160,217.5 110.2,188.75 110.2,131.25" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.2" />
             <g stroke="rgba(148,163,184,0.25)" stroke-width="1">
-              <line x1="160" y1="160" x2="160" y2="30" />
-              <line x1="160" y1="160" x2="272" y2="95" />
-              <line x1="160" y1="160" x2="272" y2="225" />
-              <line x1="160" y1="160" x2="160" y2="290" />
-              <line x1="160" y1="160" x2="48" y2="225" />
-              <line x1="160" y1="160" x2="48" y2="95" />
+              <line x1="160" y1="160" x2="160" y2="45" />
+              <line x1="160" y1="160" x2="259.6" y2="102.5" />
+              <line x1="160" y1="160" x2="259.6" y2="217.5" />
+              <line x1="160" y1="160" x2="160" y2="275" />
+              <line x1="160" y1="160" x2="60.4" y2="217.5" />
+              <line x1="160" y1="160" x2="60.4" y2="102.5" />
             </g>
-            <polygon id="calcHexData" points="160,90 220,125 220,195 160,230 100,195 100,125" fill="url(#calcHexGrad)" stroke="#bef264" stroke-width="2.5" />
-            <text x="160" y="18" text-anchor="middle" fill="#bef264" font-size="12" font-weight="800">HP</text>
-            <text x="282" y="92" text-anchor="start" fill="#67e8f9" font-size="12" font-weight="800">ATK</text>
-            <text x="282" y="236" text-anchor="start" fill="#4ade80" font-size="12" font-weight="800">DEF</text>
-            <text x="160" y="306" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="800">SPE</text>
-            <text x="38" y="236" text-anchor="end" fill="#38bdf8" font-size="12" font-weight="800">SpD</text>
-            <text x="38" y="92" text-anchor="end" fill="#fde047" font-size="12" font-weight="800">SpA</text>
+            <polygon id="calcHexData" points="160,120 200,140 200,180 160,200 120,180 120,140" fill="url(#calcHexGrad)" stroke="#bef264" stroke-width="2.5" />
+            <text id="calcHexLblHp" x="160" y="33" text-anchor="middle" fill="#bef264" font-size="11" font-weight="800">HP 35</text>
+            <text id="calcHexLblAtk" x="268" y="99" text-anchor="start" fill="#67e8f9" font-size="11" font-weight="800">ATK 55</text>
+            <text id="calcHexLblDef" x="268" y="228" text-anchor="start" fill="#4ade80" font-size="11" font-weight="800">DEF 40</text>
+            <text id="calcHexLblSpe" x="160" y="294" text-anchor="middle" fill="#f472b6" font-size="11" font-weight="800">SPE 90</text>
+            <text id="calcHexLblSpd" x="52" y="228" text-anchor="end" fill="#38bdf8" font-size="11" font-weight="800">SpD 50</text>
+            <text id="calcHexLblSpa" x="52" y="99" text-anchor="end" fill="#fde047" font-size="11" font-weight="800">SpA 50</text>
           </svg>
-          <p id="calcNatureHint" class="text-xs text-slate-400 text-center">Naturaleza: Sin cambios</p>
+          <p id="calcNatureHint" class="text-xs text-slate-400 text-center">Naturaleza: Fuerte · Escala radar: 0–160</p>
         </div>
 
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4 border border-slate-700/70">
-          <h3 class="text-sm font-bold text-white">Estadísticas visibles en pantalla</h3>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">Estadísticas visibles en pantalla</h3>
+              <p id="calcVisibleStatsMeta" class="text-[11px] text-cyan-300 font-semibold">Pikachu · Nv.50 · Fuerte</p>
+            </div>
+            <button onclick="fillCalcFromBaseStats(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-cyan-200 transition">↻ Recalcular</button>
+          </div>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <label class="space-y-1"><span class="text-lime-300 font-bold">HP (PS)</span><input id="calcStatHp" type="number" min="1" max="999" value="95" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
             <label class="space-y-1"><span class="text-cyan-300 font-bold">Attack (Atk)</span><input id="calcStatAtk" type="number" min="1" max="999" value="75" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
@@ -899,6 +905,7 @@
     let confirmCallback = null, oakHardcoreMode = false, profTipCursor = 0, coachIndex = 0, coachQuoteCursor = 0;
     let pendingPhotoMode = 'teamNormal', battleState = null, calcSpecies = POKEMON_DB[0], lastDeducedStats = null;
     let SHOWDOWN_LEARNSETS = null;
+    let DEX_SOURCE_LABEL = 'Base';
 
     window.handleAvatarError = function(img, fallbackUrl, emoji) {
       if (!img) return;
@@ -1003,6 +1010,23 @@
       NATURES_DB.splice(0, NATURES_DB.length, ...byKey.values());
     }
 
+    function mergeAbilitiesIntoDb(rawOrJson) {
+      if (!rawOrJson) return;
+      const set = new Set(ALL_ABILITIES_DB);
+      if (Array.isArray(rawOrJson)) {
+        rawOrJson.forEach(item => {
+          const val = typeof item === 'string' ? item : (item?.name || item?.en);
+          if (val) set.add(String(val).trim());
+        });
+      } else if (typeof rawOrJson === 'object') {
+        Object.values(rawOrJson).forEach(item => {
+          const val = typeof item === 'string' ? item : (item?.name || item?.en);
+          if (val) set.add(String(val).trim());
+        });
+      }
+      ALL_ABILITIES_DB.splice(0, ALL_ABILITIES_DB.length, ...set);
+    }
+
     function mergeShowdownPokedex(dexJson) {
       if (!dexJson || typeof dexJson !== 'object') return 0;
       const byKey = new Map(POKEMON_DB.map(p => [normalizeText(p.id), p]));
@@ -1045,9 +1069,10 @@
     }
 
     async function loadRepoJsonCatalogs() {
-      const [movesRes, naturesRes, dexRes, learnRes, absRes] = await Promise.allSettled([
+      const [movesRes, naturesRes, abilitiesRes, dexRes, learnRes, absRes] = await Promise.allSettled([
         fetch('./moves.json', { cache: 'no-store' }),
         fetch('./natures.json', { cache: 'no-store' }),
+        fetch('./abilities.json', { cache: 'no-store' }),
         fetch('./pokedex.json', { cache: 'no-store' }),
         fetch('./learnsets.json', { cache: 'no-store' }),
         fetch('./Habilidades%20Pokemon%201-9.txt', { cache: 'no-store' })
@@ -1069,16 +1094,26 @@
 
       if (naturesRes.status === 'fulfilled' && naturesRes.value.ok) {
         try {
-          const j = await naturesRes.value.json();
-          mergeNaturesIntoDb(Array.isArray(j) ? j : (j.natures || []));
+          const rawNat = await naturesRes.value.text();
+          const j = JSON.parse(rawNat);
+          const list = Array.isArray(j) ? j : (j.natures || []);
+          if (list.length && list[0]?.desc) mergeNaturesIntoDb(list);
+          else mergeAbilitiesIntoDb(list);
+        } catch {}
+      }
+
+      if (abilitiesRes.status === 'fulfilled' && abilitiesRes.value.ok) {
+        try {
+          const rawAbs = await abilitiesRes.value.text();
+          const j = JSON.parse(rawAbs);
+          mergeAbilitiesIntoDb(Array.isArray(j) ? j : (j.abilities || j));
         } catch {}
       }
 
       if (absRes.status === 'fulfilled' && absRes.value.ok) {
         try {
           const parsedAbs = parseAbilitiesTextTable(await absRes.value.text());
-          const merged = Array.from(new Set([...ALL_ABILITIES_DB, ...parsedAbs.map(a => a.name)]));
-          ALL_ABILITIES_DB.splice(0, ALL_ABILITIES_DB.length, ...merged);
+          mergeAbilitiesIntoDb(parsedAbs);
         } catch {}
       }
 
@@ -1086,6 +1121,7 @@
         try {
           const dexJson = await dexRes.value.json();
           dexCount = mergeShowdownPokedex(dexJson);
+          if (dexCount > 0) DEX_SOURCE_LABEL = 'Showdown JSON';
         } catch {}
       }
 
@@ -1099,7 +1135,6 @@
         } catch {}
       }
 
-      // Sincronizar habilidades y tipos del equipo actual con el pokedex.json cargado
       state.team.forEach(m => {
         const sp = findPokemonSpecies(m.name || m.speciesId);
         if (!sp) return;
@@ -1431,14 +1466,14 @@
     function buildPcHexagonSvg(member) {
       const sp = findPokemonSpecies(member.name);
       const base = sp?.baseStats || { hp: sp?.baseHp || 50, atk: 50, def: 50, spa: 50, spd: 50, spe: 50 };
-      const lvl = Math.max(1, Math.min(100, Number(member.level) || 25));
-      const evs = member.evs || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
-      const ivs = member.ivs || { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
-      const stats = computeRealStats(base, lvl, evs, ivs, member.nature || 'Fuerte');
       const order = ['hp', 'atk', 'def', 'spe', 'spd', 'spa'];
       const angles = [-90, -30, 30, 90, 150, 210].map(deg => (deg * Math.PI) / 180);
-      const pts = order.map((k, i) => { const r = Math.max(0.18, Math.min(1, stats[k] / 220)) * 66; return `${(100 + Math.cos(angles[i]) * r).toFixed(1)},${(95 + Math.sin(angles[i]) * r).toFixed(1)}`; }).join(' ');
-      return `<svg viewBox="0 0 200 190" class="w-full max-w-[190px] h-auto overflow-visible"><polygon points="100,29 157,62 157,128 100,161 43,128 43,62" fill="rgba(15,23,42,0.9)" stroke="#475569" stroke-width="1.5"/><polygon points="${pts}" fill="rgba(52,211,153,0.42)" stroke="#a3e635" stroke-width="2"/><text x="100" y="18" text-anchor="middle" fill="#bef264" font-size="10" font-weight="800">HP ${stats.hp}</text><text x="163" y="61" text-anchor="start" fill="#67e8f9" font-size="10" font-weight="800">ATK ${stats.atk}</text><text x="163" y="133" text-anchor="start" fill="#4ade80" font-size="10" font-weight="800">DEF ${stats.def}</text><text x="100" y="178" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="800">SPE ${stats.spe}</text><text x="37" y="133" text-anchor="end" fill="#38bdf8" font-size="10" font-weight="800">SpD ${stats.spd}</text><text x="37" y="61" text-anchor="end" fill="#fde047" font-size="10" font-weight="800">SpA ${stats.spa}</text></svg>`;
+      const pts = order.map((k, i) => {
+        const ratio = Math.max(0.14, Math.min(1, (base[k] ?? 50) / 160));
+        const r = ratio * 66;
+        return `${(100 + Math.cos(angles[i]) * r).toFixed(1)},${(95 + Math.sin(angles[i]) * r).toFixed(1)}`;
+      }).join(' ');
+      return `<svg viewBox="0 0 200 190" class="w-full max-w-[190px] h-auto overflow-visible"><polygon points="100,29 157,62 157,128 100,161 43,128 43,62" fill="rgba(15,23,42,0.9)" stroke="#475569" stroke-width="1.5"/><polygon points="${pts}" fill="rgba(52,211,153,0.42)" stroke="#a3e635" stroke-width="2"/><text x="100" y="18" text-anchor="middle" fill="#bef264" font-size="10" font-weight="800">Base HP ${base.hp}</text><text x="163" y="61" text-anchor="start" fill="#67e8f9" font-size="10" font-weight="800">ATK ${base.atk}</text><text x="163" y="133" text-anchor="start" fill="#4ade80" font-size="10" font-weight="800">DEF ${base.def}</text><text x="100" y="178" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="800">SPE ${base.spe}</text><text x="37" y="133" text-anchor="end" fill="#38bdf8" font-size="10" font-weight="800">SpD ${base.spd}</text><text x="37" y="61" text-anchor="end" fill="#fde047" font-size="10" font-weight="800">SpA ${base.spa}</text></svg>`;
     }
 
     function openPokeFloatModal(uid) {
@@ -1557,6 +1592,8 @@
 
     function setCalcPokemon(query) {
       calcSpecies = findPokemonSpecies(query);
+      const calcInp = document.getElementById('calcPokemonInput');
+      if (calcInp && calcInp.value !== calcSpecies.name) calcInp.value = calcSpecies.name;
       const img = document.getElementById('calcBigSprite');
       if (img) { img.dataset.sprStep = '0'; img.src = getSpriteUrl(calcSpecies.dexId, calcSpecies.name); img.onerror = () => window.handlePokeSpriteError(img, calcSpecies.dexId, calcSpecies.name); }
       const meta = document.getElementById('calcSpeciesMeta');
@@ -1566,7 +1603,7 @@
       if (baseLine) baseLine.textContent = `Base: HP ${base.hp} · Atk ${base.atk} · Def ${base.def} · SpA ${base.spa} · SpD ${base.spd} · Spe ${base.spe}`;
       const absLine = document.getElementById('calcAbilitiesLine');
       if (absLine) absLine.textContent = `Habilidades: ${getSpeciesAbilities(calcSpecies).join(', ')}`;
-      renderCalcHexagon();
+      fillCalcFromBaseStats(0);
     }
 
     function fillCalcFromBaseStats(evVal = 0) {
@@ -1582,6 +1619,8 @@
       document.getElementById('calcStatSpa').value = real.spa;
       document.getElementById('calcStatSpd').value = real.spd;
       document.getElementById('calcStatSpe').value = real.spe;
+      const metaEl = document.getElementById('calcVisibleStatsMeta');
+      if (metaEl) metaEl.textContent = `${calcSpecies?.name || 'Pokémon'} · Nv.${level} · ${nature} (31 IV / ${evVal} EV)`;
       renderCalcHexagon();
     }
 
@@ -1597,15 +1636,29 @@
     }
 
     function renderCalcHexagon() {
+      const base = calcSpecies?.baseStats || { hp: calcSpecies?.baseHp || 50, atk: 50, def: 50, spa: 50, spd: 50, spe: 50 };
       const stats = getCalcInputStats();
       const level = Math.max(1, Math.min(100, Number(document.getElementById('calcLevelInput')?.value) || 50));
       const nature = document.getElementById('calcNatureSelect')?.value || 'Fuerte';
-      document.getElementById('calcNatureHint').textContent = `Naturaleza: ${nature}`;
+      document.getElementById('calcNatureHint').textContent = `Naturaleza: ${nature} · Base máx. radar: 160`;
+      const srcBadge = document.getElementById('calcHexSourceBadge');
+      if (srcBadge) srcBadge.textContent = DEX_SOURCE_LABEL;
       document.getElementById('calcCpBadge').textContent = `CP aprox: ${Math.round((stats.hp * 1.4 + stats.atk * 1.6 + stats.def * 1.2 + stats.spa * 1.6 + stats.spd * 1.2 + stats.spe * 1.5) * (level / 50))}`;
       const order = ['hp', 'atk', 'def', 'spe', 'spd', 'spa'];
       const angles = [-90, -30, 30, 90, 150, 210].map(deg => (deg * Math.PI) / 180);
-      const pts = order.map((key, idx) => { const r = Math.max(0.15, Math.min(1, stats[key] / 220)) * 115; return `${(160 + Math.cos(angles[idx]) * r).toFixed(1)},${(160 + Math.sin(angles[idx]) * r).toFixed(1)}`; }).join(' ');
+      const pts = order.map((key, idx) => {
+        const ratio = Math.max(0.14, Math.min(1, (base[key] ?? 50) / 160));
+        const r = ratio * 115;
+        return `${(160 + Math.cos(angles[idx]) * r).toFixed(1)},${(160 + Math.sin(angles[idx]) * r).toFixed(1)}`;
+      }).join(' ');
       document.getElementById('calcHexData')?.setAttribute('points', pts);
+      const setLbl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setLbl('calcHexLblHp', `HP ${base.hp}`);
+      setLbl('calcHexLblAtk', `ATK ${base.atk}`);
+      setLbl('calcHexLblDef', `DEF ${base.def}`);
+      setLbl('calcHexLblSpe', `SPE ${base.spe}`);
+      setLbl('calcHexLblSpd', `SpD ${base.spd}`);
+      setLbl('calcHexLblSpa', `SpA ${base.spa}`);
     }
 
     function deduceEvsIvsFromStats() {
