@@ -842,6 +842,133 @@
       glazed: { name: 'Pokémon Glazed', gen: '6-9', label: 'Tunod', routes: ['Ruta 1', 'Ruta 2', 'Ruta 3', 'Ruta 4', 'Ruta 5', 'Ruta 6', 'Ruta 7', 'Ruta 8', 'Cueva Milkshake', 'Bosque Serenity', 'Monte Stratos'] }
     };
 
+    const COACHES = {
+      sekiam: {
+        name: 'Sekiam',
+        flag: '🇪🇸',
+        role: 'Competitivo · España',
+        quote: '¡Vamos con un set sólido para ganar la run!',
+        img: './assets/coaches/sekiam.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/veteran.png'
+      },
+      folagor: {
+        name: 'Folagor',
+        flag: '🇪🇸',
+        role: 'YouTuber · España',
+        quote: '¡Respeto al RNG y cero confianzas!',
+        img: './assets/coaches/folagor.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/ace-trainer.png'
+      },
+      maikiki: {
+        name: 'Maikiki',
+        flag: '🇲🇽',
+        role: 'YouTuber · LATAM',
+        quote: 'Revisa cobertura antes de arriesgar el equipo.',
+        img: './assets/coaches/maikiki.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/hiker.png'
+      },
+      wolfey: {
+        name: 'Wolfey',
+        flag: '🇺🇸',
+        role: 'Campeón Mundial · VGC',
+        quote: 'El posicionamiento gana más partidas que el daño bruto.',
+        img: './assets/coaches/wolfey.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/scientist.png'
+      },
+      xamork: {
+        name: 'Xamork',
+        flag: '🇪🇸',
+        role: 'Creador · Competitivo',
+        quote: 'Un buen cambio defensivo te salva el combate.',
+        img: './assets/coaches/xamork.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/pokefan.png'
+      },
+      oscarbrock: {
+        name: 'Oscarbrock',
+        flag: '🇪🇸',
+        role: 'Creador · Comunidad',
+        quote: 'No olvides los objetos y la velocidad del rival.',
+        img: './assets/coaches/oscarbrock.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/cooltrainer.png'
+      },
+      jimcarona: {
+        name: 'Jimcarona',
+        flag: '🇪🇸',
+        role: 'Fan de Volcarona',
+        quote: 'Si hay hueco para Danza Aleteo, se aprovecha.',
+        img: './assets/coaches/jimcarona.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/bugcatcher.png'
+      },
+      ericlostie: {
+        name: 'Ericlostie',
+        flag: '🇪🇸',
+        role: 'Creador de Fangames',
+        quote: 'En los fangames siempre hay sorpresas en los sets.',
+        img: './assets/coaches/ericlostie.jpg',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/artist.png'
+      },
+      // Pendientes de imagen (listas para enchufar en cuanto se restablezca el cupo)
+      pokealex: {
+        name: 'PokeAlex',
+        flag: '🇪🇸',
+        role: 'Campeón NAIC 2023 · VGC',
+        quote: 'Disciplina en el endgame y cero tilts.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/ace-trainer.png'
+      },
+      rayrizzo: {
+        name: 'Ray Rizzo',
+        flag: '🇺🇸',
+        role: 'Tricampeón Mundial · VGC',
+        quote: 'La constancia construye dinastías.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/veteran.png'
+      },
+      ericrios: {
+        name: 'Eric Rios',
+        flag: '🇪🇸',
+        role: 'Proplayer · VGC',
+        quote: 'Lee el lead y castiga el cambio.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/scientist.png'
+      },
+      paulchua: {
+        name: 'Paul Chua',
+        flag: '🇺🇸',
+        role: 'Campeón Internacional · VGC',
+        quote: 'Adapta el plan a cada matchup.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/gentleman.png'
+      },
+      p4t0m4n: {
+        name: 'P4T0M4N',
+        flag: '🇪🇸',
+        role: 'Competitivo · Pokémon GO',
+        quote: 'Cuenta energía y guarda escudos para el cierre.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/ace-trainer.png'
+      },
+      sejunpark: {
+        name: 'Sejun Park',
+        flag: '🇰🇷',
+        role: 'Campeón Mundial 2014 · VGC',
+        quote: 'A veces el pick inesperado es el que rompe el meta.',
+        img: '',
+        fallback: 'https://play.pokemonshowdown.com/sprites/trainers/pokefan.png'
+      }
+    };
+
+    const COACH_KEYS = Object.keys(COACHES);
+
+    function renderCoachAvatar(coach) {
+      const src = coach.img || coach.fallback;
+      return `
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(coach.name)}"
+          class="w-full h-full object-cover object-top bg-white"
+          onerror="if (this.src !== '${escapeHtml(coach.fallback)}') { this.src = '${escapeHtml(coach.fallback)}'; }" />
+      `;
+    }
+
     const STORAGE_KEY = 'randomlocke_builder_save_v2';
     const PROFILES_KEY = 'lockelab_named_profiles_v1';
 
@@ -1114,17 +1241,29 @@
       box.innerHTML = tips.map(t => `<div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">${escapeHtml(t)}</div>`).join('');
     }
 
-    function rotateCoach() { activeCoachIdx = (activeCoachIdx + 1) % 2; renderCoachAdvice(); }
+    function rotateCoach() {
+      activeCoachIdx = (activeCoachIdx + 1) % COACH_KEYS.length;
+      renderCoachAdvice();
+    }
     function renderCoachAdvice() {
-      const coaches = [
-        { title: 'Rincón de Sekiam', sub: 'Consistencia y gestión de recursos', tip: 'Guarda los objetos elegidos y las MTs clave para combates decisivos.' },
-        { title: 'Rincón de Folagor', sub: 'Corazón de Locke', tip: 'Si una ruta sale mal, no fuerces el reset: adapta la caja.' }
-      ];
-      const c = coaches[activeCoachIdx];
-      const t = document.getElementById('coachHeaderTitle'), s = document.getElementById('coachSubtitle'), b = document.getElementById('frikiAdviceContainer'), av = document.getElementById('coachAvatar');
-      if (t) t.textContent = c.title; if (s) s.textContent = c.sub;
-      if (av) av.innerHTML = `<span class="text-xl">${activeCoachIdx === 0 ? '🧠' : '🔥'}</span>`;
-      if (b) b.innerHTML = `<div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">${escapeHtml(c.tip)}</div>`;
+      const key = COACH_KEYS[activeCoachIdx] || 'sekiam';
+      const coach = COACHES[key];
+
+      const titleEl = document.getElementById('coachHeaderTitle');
+      const subEl = document.getElementById('coachSubtitle');
+      const bodyEl = document.getElementById('frikiAdviceContainer');
+      const avatarEl = document.getElementById('coachAvatar');
+
+      if (titleEl) titleEl.textContent = `Rincón de ${coach.name} ${coach.flag}`;
+      if (subEl) subEl.textContent = coach.role;
+      if (avatarEl) avatarEl.innerHTML = renderCoachAvatar(coach);
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 italic text-slate-200">
+            “${escapeHtml(coach.quote)}”
+          </div>
+        `;
+      }
     }
 
     // Mochila
