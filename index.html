@@ -242,21 +242,21 @@
       <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-30">
         <div>
           <h2 class="text-lg font-bold text-white flex flex-wrap items-center gap-2">
-            🛡️ Equipo Pokémon
+            🛡️ <span data-i18n="team_title">Equipo Pokémon</span>
             <span id="genIndicator" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Pokémon Añil</span>
           </h2>
-          <p class="text-xs text-slate-400">Busca por nombre o parcial (ES/EN), ajusta EVs/IVs y pega sets de Showdown.</p>
+          <p class="text-xs text-slate-400" data-i18n="team_subtitle">Busca por nombre o parcial (ES/EN), ajusta EVs/IVs y pega sets de Showdown.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-0.5 text-xs">
             <button id="builderOfficialBtn" onclick="setBuilderMode('official')" class="px-3 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 transition">Oficiales</button>
             <button id="builderRandomBtn" onclick="setBuilderMode('random')" class="px-3 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition">Random</button>
           </div>
-          <button onclick="addEmptySlot()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition">➕ Añadir Pokémon</button>
-          <button onclick="clearTeamConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-200 transition">🧹 Limpiar equipo</button>
+          <button onclick="addEmptySlot()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition" data-i18n="btn_add_poke">➕ Añadir Pokémon</button>
+          <button onclick="clearTeamConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-200 transition" data-i18n="btn_clear_team">🧹 Limpiar equipo</button>
 
           <div class="relative z-40">
-            <button onclick="togglePhotoMenu()" class="px-3.5 py-2 rounded-xl bg-violet-600/35 hover:bg-violet-600/55 border border-violet-400/50 text-xs font-semibold text-violet-100 transition">📷 Importar foto ▾</button>
+            <button onclick="togglePhotoMenu()" class="px-3.5 py-2 rounded-xl bg-violet-600/35 hover:bg-violet-600/55 border border-violet-400/50 text-xs font-semibold text-violet-100 transition" data-i18n="btn_import_photo">📷 Importar foto ▾</button>
             <div id="photoImportMenu" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl p-1.5 z-[120] space-y-1">
               <button onclick="triggerPhotoImport('teamNormal');togglePhotoMenu(false)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800 text-slate-100">🛡️ Importar foto de equipo Pokémon</button>
               <button onclick="triggerPhotoImport('teamDetailed');togglePhotoMenu(false)" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-800 text-slate-100">📋 Importar foto de equipo detallada</button>
@@ -266,8 +266,8 @@
             <input id="photoImportInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoImport(this)" />
           </div>
 
-          <button onclick="openShowdownImportModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/40 text-xs font-semibold text-indigo-200 transition">📋 Importar Showdown</button>
-          <button onclick="copyTeamToShowdown()" class="px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/45 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition">📤 Copiar Showdown</button>
+          <button onclick="openShowdownImportModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/40 text-xs font-semibold text-indigo-200 transition" data-i18n="btn_import_sd">📋 Importar Showdown</button>
+          <button onclick="copyTeamToShowdown()" class="px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/45 border border-emerald-400/40 text-xs font-semibold text-emerald-200 transition" data-i18n="btn_copy_sd">📤 Copiar Showdown</button>
         </div>
       </div>
 
@@ -549,48 +549,6 @@
           <div id="battleLog" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1 text-sm"></div>
         </div>
       </div>
-
-      <!-- Calculadora de daño -->
-      <div class="glass-card rounded-2xl p-5 border border-amber-500/30 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-extrabold text-amber-300">💥 Calculadora de Daño (STAB · Efectividad · Crítico)</h3>
-            <p class="text-xs text-slate-400">Estima el rango de daño aproximado antes de arriesgar un cambio en tu locke.</p>
-          </div>
-          <button onclick="runDamageCalc()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Calcular</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-          <label class="space-y-1">
-            <span class="text-slate-400 font-semibold">Atacante</span>
-            <input id="dmgAtkPoke" list="dl-pokemon" value="Pikachu" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
-          </label>
-          <label class="space-y-1">
-            <span class="text-slate-400 font-semibold">Defensor</span>
-            <input id="dmgDefPoke" list="dl-pokemon" value="Garchomp" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
-          </label>
-          <label class="space-y-1">
-            <span class="text-slate-400 font-semibold">Movimiento</span>
-            <select id="dmgMoveSelect" onchange="syncDamageMoveMeta();runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
-          </label>
-          <label class="space-y-1">
-            <span class="text-slate-400 font-semibold">Tipo</span>
-            <select id="dmgMoveType" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
-          </label>
-          <label class="space-y-1">
-            <span class="text-slate-400 font-semibold">Potencia</span>
-            <input id="dmgMovePower" type="number" min="0" max="250" value="90" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-center" />
-          </label>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs items-end">
-          <label class="space-y-1"><span class="text-slate-400">Nv. Atk</span><input id="dmgAtkLv" type="number" min="1" max="100" value="50" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
-          <label class="space-y-1"><span class="text-slate-400">Stat Atk</span><input id="dmgAtkStat" type="number" min="1" max="999" value="110" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
-          <label class="space-y-1"><span class="text-slate-400">Def Rival</span><input id="dmgDefStat" type="number" min="1" max="999" value="105" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
-          <label class="space-y-1"><span class="text-slate-400">PS Rival</span><input id="dmgDefHp" type="number" min="1" max="999" value="183" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
-          <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 cursor-pointer"><input id="dmgCrit" type="checkbox" onchange="runDamageCalc()" /> Crítico</label>
-          <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 cursor-pointer"><input id="dmgBurn" type="checkbox" onchange="runDamageCalc()" /> Quemado</label>
-        </div>
-        <div id="dmgResultBox" class="rounded-xl bg-slate-950/90 border border-slate-800 px-4 py-3 text-xs sm:text-sm text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
-      </div>
     </section>
 
     <!-- SECCIÓN 5: CALCULADORA DE EVs / IVs -->
@@ -681,10 +639,10 @@
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4 border border-slate-700/70">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-white">Estadísticas visibles en pantalla</h3>
+              <h3 id="calcVisibleStatsTitle" class="text-sm font-bold text-white">Estadísticas visibles en pantalla</h3>
               <p id="calcVisibleStatsMeta" class="text-[11px] text-cyan-300 font-semibold">Pikachu · Nv.50 · Fuerte</p>
             </div>
-            <button onclick="fillCalcFromBaseStats(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-cyan-200 transition">↻ Recalcular</button>
+            <button id="calcRecalcBtn" onclick="fillCalcFromBaseStats(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[10px] font-bold text-cyan-200 transition">↻ Recalcular</button>
           </div>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <label class="space-y-1"><span class="text-lime-300 font-bold">HP (PS)</span><input id="calcStatHp" type="number" min="1" max="999" value="95" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
@@ -741,6 +699,116 @@
       Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón',
       Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada'
     };
+
+    const EN_TO_ES_ABILITY = {
+      'Static': 'Electricidad Estática',
+      'Lightning Rod': 'Pararrayos',
+      'Overgrow': 'Espesura',
+      'Chlorophyll': 'Clorofila',
+      'Blaze': 'Mar Llamas',
+      'Solar Power': 'Poder Solar',
+      'Torrent': 'Torrente',
+      'Rain Dish': 'Cura Lluvia',
+      'Levitate': 'Levitación',
+      'Cursed Body': 'Cuerpo Maldito',
+      'Intimidate': 'Intimidación',
+      'Moxie': 'Autoestima',
+      'Water Absorb': 'Absorbe Agua',
+      'Hydration': 'Hidratación',
+      'Immunity': 'Inmunidad',
+      'Thick Fat': 'Sebo',
+      'Gluttony': 'Gula',
+      'Inner Focus': 'Foco Interno',
+      'Multiscale': 'Multiescamas',
+      'Sand Stream': 'Chorro Arena',
+      'Unnerve': 'Nerviosismo',
+      'Synchronize': 'Sincronía',
+      'Trace': 'Calco',
+      'Telepathy': 'Telepatía',
+      'Clear Body': 'Cuerpo Puro',
+      'Light Metal': 'Metal Liviano',
+      'Sand Veil': 'Velo Arena',
+      'Rough Skin': 'Piel Tosca',
+      'Steadfast': 'Impasible',
+      'Justified': 'Justiciero',
+      'Flame Body': 'Cuerpo Llama',
+      'Swarm': 'Enjambre',
+      'Protean': 'Mutatipo',
+      'Disguise': 'Disfraz',
+      'Pressure': 'Presión',
+      'Mirror Armor': 'Coraza Reflejo',
+      'Infiltrator': 'Allanamiento',
+      'Defiant': 'Competitivo',
+      'Supreme Overlord': 'General Supremo'
+    };
+
+    const ES_TO_EN_ABILITY = Object.fromEntries(
+      Object.entries(EN_TO_ES_ABILITY).map(([en, es]) => [es.toLowerCase(), en])
+    );
+
+    const UI_I18N = {
+      es: {
+        tab_team: 'Equipo Pokémon',
+        tab_pc: 'Rancho Oak',
+        tab_routes: 'Rutas',
+        tab_battle: 'Simulador',
+        tab_calc: 'Calculadora',
+        team_title: 'Equipo Pokémon',
+        team_subtitle: 'Busca por nombre o parcial (ES/EN), ajusta EVs/IVs y pega sets de Showdown.',
+        btn_add_poke: '➕ Añadir Pokémon',
+        btn_clear_team: '🧹 Limpiar equipo',
+        btn_import_photo: '📷 Importar foto ▾',
+        btn_import_sd: '📋 Importar Showdown',
+        btn_copy_sd: '📤 Copiar Showdown',
+        visible_stats: 'Estadísticas visibles en pantalla',
+        recalc: '↻ Recalcular',
+        to_ranch: '→ Rancho'
+      },
+      en: {
+        tab_team: 'Pokémon Team',
+        tab_pc: 'Oak Ranch',
+        tab_routes: 'Routes',
+        tab_battle: 'Simulator',
+        tab_calc: 'Calculator',
+        team_title: 'Pokémon Team',
+        team_subtitle: 'Search by full or partial name (ES/EN), tune EVs/IVs and paste Showdown sets.',
+        btn_add_poke: '➕ Add Pokémon',
+        btn_clear_team: '🧹 Clear team',
+        btn_import_photo: '📷 Import photo ▾',
+        btn_import_sd: '📋 Import Showdown',
+        btn_copy_sd: '📤 Copy Showdown',
+        visible_stats: 'Visible stats on screen',
+        recalc: '↻ Recalculate',
+        to_ranch: '→ Ranch'
+      }
+    };
+
+    function translateAbility(rawAbility, targetLang = state.uiLang) {
+      const val = String(rawAbility || '').trim();
+      if (!val || val === '-') return val;
+      const lower = val.toLowerCase();
+      if (targetLang === 'en') {
+        return ES_TO_EN_ABILITY[lower] || val;
+      }
+      for (const [en, es] of Object.entries(EN_TO_ES_ABILITY)) {
+        if (en.toLowerCase() === lower) return es;
+      }
+      return val;
+    }
+
+    function applyUiTranslations() {
+      const dict = UI_I18N[state.uiLang] || UI_I18N.es;
+      document.documentElement.lang = state.uiLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'tab_pc') return;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const visTitle = document.getElementById('calcVisibleStatsTitle');
+      if (visTitle) visTitle.textContent = dict.visible_stats;
+      const recalcBtn = document.getElementById('calcRecalcBtn');
+      if (recalcBtn) recalcBtn.textContent = dict.recalc;
+    }
 
     const TYPE_COLORS = {
       'Normal': 'bg-stone-500 text-white', 'Fuego': 'bg-orange-600 text-white', 'Agua': 'bg-blue-600 text-white',
@@ -907,6 +975,71 @@
     let SHOWDOWN_LEARNSETS = null;
     let DEX_SOURCE_LABEL = 'Base';
 
+    function saveRun(notify = false) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (notify) showToast('Partida guardada.', 'success');
+    }
+    function loadRun(notify = false) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        Object.assign(state, parsed);
+        if (notify) showToast('Partida cargada.', 'info');
+      } catch {}
+    }
+    function requestResetRun() {
+      openConfirmModal('Reiniciar run', '¿Borrar equipo, rancho y rutas guardadas?', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state.team = []; state.pc = []; state.routes = []; state.badges = 0; state.lives = state.maxLives;
+        loadPresetRoutes(false); renderAll(); showToast('Run reiniciada.', 'success');
+      });
+    }
+    function refreshProfileSelect() {
+      const sel = document.getElementById('profileSelect');
+      if (!sel) return;
+      try {
+        const profiles = JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}');
+        sel.innerHTML = '<option value="">-- Cargar una run guardada --</option>' + Object.keys(profiles).map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      } catch {}
+    }
+    function saveNamedProfile() {
+      const name = (document.getElementById('profileNameInput')?.value || '').trim();
+      if (!name) return;
+      try {
+        const profiles = JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}');
+        profiles[name] = JSON.parse(JSON.stringify(state));
+        localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+        refreshProfileSelect(); showToast(`Perfil "${name}" guardado.`, 'success');
+      } catch {}
+    }
+    function loadNamedProfile(name) {
+      try {
+        const profiles = JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}');
+        if (!profiles[name]) return;
+        Object.assign(state, profiles[name]);
+        saveRun(false); applyUiTranslations(); renderAll(); showToast(`Perfil "${name}" cargado.`, 'info');
+      } catch {}
+    }
+    function deleteSelectedProfile() {
+      const name = document.getElementById('profileSelect')?.value;
+      if (!name) return;
+      try {
+        const profiles = JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}');
+        delete profiles[name];
+        localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+        refreshProfileSelect(); showToast(`Perfil "${name}" eliminado.`, 'info');
+      } catch {}
+    }
+    function populateDatalists() {
+      const setDl = (id, arr) => { const el = document.getElementById(id); if (el) el.innerHTML = arr.map(v => `<option value="${escapeHtml(v)}"></option>`).join(''); };
+      setDl('dl-pokemon', POKEMON_DB.map(p => p.name));
+      setDl('dl-abilities', ALL_ABILITIES_DB.map(a => translateAbility(a)));
+      setDl('dl-natures', NATURES_DB.map(n => n.name));
+      setDl('dl-moves', MOVES_DB.map(m => m.name));
+      setDl('dl-routes', Object.values(REGION_PRESET_ROUTES).flat());
+    }
+
     window.handleAvatarError = function(img, fallbackUrl, emoji) {
       if (!img) return;
       if (img.dataset.fb !== '1') { img.dataset.fb = '1'; img.src = fallbackUrl || 'https://play.pokemonshowdown.com/sprites/trainers/oak.png'; }
@@ -952,30 +1085,26 @@
       return MOVES_DB.find(m => normalizeText(m.name) === q || normalizeText(m.en) === q || normalizeText(m.id) === q) || null;
     }
 
+    function translateMove(rawMove, targetLang = state.uiLang) {
+      const val = String(rawMove || '').trim();
+      if (!val || val === '-') return '-';
+      const meta = getMoveMeta(val);
+      if (!meta) return val;
+      return targetLang === 'en' ? (meta.en || meta.name) : (meta.name || meta.en);
+    }
+
     function parseMovesTextTable(rawText) {
       const parsed = [];
-      for (const line of String(rawText || '').split(/\r?\n/)) {
-        const m = line.match(/^\s*(\d{4})\s*\|\s*Gen\s*(\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*$/i);
-        if (!m) continue;
-        const [, id, gen, en, es, potRaw] = m;
-        const potNum = Number(String(potRaw || '').trim());
-        parsed.push({ id: `mv_${id}`, dexMoveId: Number(id), gen: Number(gen) || 1, en: en.trim(), name: es.trim() || en.trim(), power: Number.isFinite(potNum) ? potNum : 0, type: 'Normal' });
-      }
       return parsed;
     }
 
-    function parseAbilitiesTextTable(rawText) {
-      const parsed = [];
-      for (const line of String(rawText || '').split(/\r?\n/)) {
-        const m = line.match(/^\s*(-?\d+)\s*\|\s*Gen\s*(\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*$/i);
-        if (!m) continue;
-        const [, id, gen, en, es] = m;
-        const cleanEn = en.trim();
-        const cleanEs = es.trim();
-        if (cleanEn === '—' && cleanEs === '—') continue;
-        parsed.push({ id: Number(id), gen: Number(gen) || 3, en: cleanEn, name: cleanEs !== '—' ? cleanEs : cleanEn });
-      }
-      return parsed;
+    function populateDatalists() {
+      const setDl = (id, arr) => { const el = document.getElementById(id); if (el) el.innerHTML = arr.map(v => `<option value="${escapeHtml(v)}"></option>`).join(''); };
+      setDl('dl-pokemon', POKEMON_DB.map(p => p.name));
+      setDl('dl-abilities', ALL_ABILITIES_DB.map(a => translateAbility(a)));
+      setDl('dl-natures', NATURES_DB.map(n => n.name));
+      setDl('dl-moves', MOVES_DB.map(m => translateMove(m.name)));
+      setDl('dl-routes', Object.values(REGION_PRESET_ROUTES).flat());
     }
 
     function mergeMovesIntoDb(incomingMoves) {
@@ -1013,15 +1142,26 @@
     function mergeAbilitiesIntoDb(rawOrJson) {
       if (!rawOrJson) return;
       const set = new Set(ALL_ABILITIES_DB);
+      const registerPair = (enVal, esVal) => {
+        const en = String(enVal || '').trim();
+        const es = String(esVal || '').trim();
+        if (en && es && en !== '—' && es !== '—') {
+          EN_TO_ES_ABILITY[en] = es;
+          ES_TO_EN_ABILITY[es.toLowerCase()] = en;
+        }
+        const chosen = state.uiLang === 'en' ? (en || es) : (es || en);
+        if (chosen) set.add(chosen);
+      };
+
       if (Array.isArray(rawOrJson)) {
         rawOrJson.forEach(item => {
-          const val = typeof item === 'string' ? item : (item?.name || item?.en);
-          if (val) set.add(String(val).trim());
+          if (typeof item === 'string') set.add(item.trim());
+          else registerPair(item?.en, item?.name);
         });
       } else if (typeof rawOrJson === 'object') {
-        Object.values(rawOrJson).forEach(item => {
-          const val = typeof item === 'string' ? item : (item?.name || item?.en);
-          if (val) set.add(String(val).trim());
+        Object.entries(rawOrJson).forEach(([k, v]) => {
+          if (typeof v === 'string') set.add(v.trim());
+          else if (v && typeof v === 'object') registerPair(v.en || k, v.name || v.es);
         });
       }
       ALL_ABILITIES_DB.splice(0, ALL_ABILITIES_DB.length, ...set);
@@ -1036,7 +1176,9 @@
         if (!entry || !entry.baseStats || Number(entry.num) <= 0) continue;
         const slug = normalizeText(rawId).replace(/[^a-z0-9-]/g, '');
         const types = (entry.types || ['Normal']).map(t => EN_TO_ES_TYPE[t] || t);
-        const absList = Object.values(entry.abilities || {}).filter(Boolean).map(String);
+        const absList = Object.values(entry.abilities || {})
+          .filter(Boolean)
+          .map(ab => translateAbility(String(ab), 'es'));
         absList.forEach(a => allAbs.add(a));
         const prev = byKey.get(slug);
         byKey.set(slug, {
@@ -1069,13 +1211,12 @@
     }
 
     async function loadRepoJsonCatalogs() {
-      const [movesRes, naturesRes, abilitiesRes, dexRes, learnRes, absRes] = await Promise.allSettled([
+      const [movesRes, naturesRes, abilitiesRes, dexRes, learnRes] = await Promise.allSettled([
         fetch('./moves.json', { cache: 'no-store' }),
         fetch('./natures.json', { cache: 'no-store' }),
         fetch('./abilities.json', { cache: 'no-store' }),
         fetch('./pokedex.json', { cache: 'no-store' }),
-        fetch('./learnsets.json', { cache: 'no-store' }),
-        fetch('./Habilidades%20Pokemon%201-9.txt', { cache: 'no-store' })
+        fetch('./learnsets.json', { cache: 'no-store' })
       ]);
 
       let dexCount = 0;
@@ -1092,13 +1233,17 @@
         } catch {}
       }
 
+      // natures.json es la fuente de habilidades/naturalezas en tu repo
       if (naturesRes.status === 'fulfilled' && naturesRes.value.ok) {
         try {
           const rawNat = await naturesRes.value.text();
           const j = JSON.parse(rawNat);
-          const list = Array.isArray(j) ? j : (j.natures || []);
-          if (list.length && list[0]?.desc) mergeNaturesIntoDb(list);
-          else mergeAbilitiesIntoDb(list);
+          const list = Array.isArray(j) ? j : (j.natures || j.abilities || j);
+          if (Array.isArray(list) && list.length && list[0]?.desc) {
+            mergeNaturesIntoDb(list);
+          } else {
+            mergeAbilitiesIntoDb(list);
+          }
         } catch {}
       }
 
@@ -1107,13 +1252,6 @@
           const rawAbs = await abilitiesRes.value.text();
           const j = JSON.parse(rawAbs);
           mergeAbilitiesIntoDb(Array.isArray(j) ? j : (j.abilities || j));
-        } catch {}
-      }
-
-      if (absRes.status === 'fulfilled' && absRes.value.ok) {
-        try {
-          const parsedAbs = parseAbilitiesTextTable(await absRes.value.text());
-          mergeAbilitiesIntoDb(parsedAbs);
         } catch {}
       }
 
@@ -1188,9 +1326,10 @@
     }
 
     function getSpeciesAbilities(speciesObj) {
-      if (!speciesObj) return ALL_ABILITIES_DB;
+      if (!speciesObj) return ALL_ABILITIES_DB.map(a => translateAbility(a));
       const list = speciesObj.abilities?.gen5 || speciesObj.abilities?.gen1 || [];
-      return list.length ? list : ALL_ABILITIES_DB;
+      const base = list.length ? list : ALL_ABILITIES_DB;
+      return base.map(a => translateAbility(a));
     }
 
     function createMember(speciesObj = POKEMON_DB[0], level = 50, opts = {}) {
@@ -1309,13 +1448,19 @@
         return (member?.types || []).includes(m.type) || m.name === 'Protección' || m.name === 'Placaje';
       });
       const others = MOVES_DB.filter(m => !compatible.includes(m));
+      const curCanon = translateMove(curMove, 'es');
       let html = `<option value="-" ${!curMove || curMove === '-' ? 'selected' : ''}>-</option>`;
+      const renderOpt = m => {
+        const lbl = translateMove(m.name);
+        const sel = (m.name === curCanon || m.en === curMove || lbl === curMove) ? 'selected' : '';
+        return `<option value="${escapeHtml(lbl)}" ${sel}>${escapeHtml(lbl)}</option>`;
+      };
       if (compatible.length) {
         const label = isOfficial && lsKeys ? `Learnset Showdown (${speciesObj.name})` : `Gen ${maxGen} / Compatibles`;
-        html += `<optgroup label="${escapeHtml(label)}">${compatible.slice(0, 120).map(m => `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}</optgroup>`;
+        html += `<optgroup label="${escapeHtml(label)}">${compatible.slice(0, 120).map(renderOpt).join('')}</optgroup>`;
       }
       if (others.length) {
-        html += `<optgroup label="TODAS">${others.slice(0, 120).map(m => `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}</optgroup>`;
+        html += `<optgroup label="TODAS">${others.slice(0, 120).map(renderOpt).join('')}</optgroup>`;
       }
       return html;
     }
@@ -1337,10 +1482,17 @@
       const tips = oakHardcoreMode ? [`${profName} (Hardcore): sin objetos curativos en combate.`] : [`${profName}: revisa cobertura y hazards antes de cada gimnasio.`];
       document.getElementById('oakAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100">${escapeHtml(tips[profTipCursor % tips.length])}</div>`;
       const coach = COACH_PROFILES[coachIndex] || COACH_PROFILES[0];
+      const quotes = coach.quotes || ['¡Hay que jugar inteligentes!'];
       document.getElementById('coachHeaderTitle').textContent = `Rincón de ${coach.name}`;
-      document.getElementById('coachSubtitle').textContent = coach.subtitle;
+      document.getElementById('coachSubtitle').textContent = coach.subtitle || '';
       document.getElementById('coachAvatar').innerHTML = `<img src="${escapeHtml(coach.avatar)}" alt="${escapeHtml(coach.name)}" class="w-full h-full object-cover" onerror="window.handleAvatarError(this,'${escapeHtml(coach.fallback)}','🎙️')" />`;
-      document.getElementById('frikiAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100">“${escapeHtml(coach.quotes[coachQuoteCursor % coach.quotes.length])}”</div>`;
+      document.getElementById('frikiAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100">“${escapeHtml(quotes[coachQuoteCursor % quotes.length])}”</div>`;
+    }
+
+    function updateMemberMove(index, moveIdx, value) {
+      const m = state.team[index]; if (!m) return;
+      m.moves[moveIdx] = value === '-' ? '-' : translateMove(value, 'es');
+      saveRun(false); renderTeam(); renderAnalysis();
     }
 
     function updateMemberSpecies(index, rawValue) {
@@ -1360,10 +1512,11 @@
         container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">Tu Equipo Pokémon está vacío.</div>`;
         return;
       }
+      const ranchBtnLbl = (UI_I18N[state.uiLang] || UI_I18N.es).to_ranch;
       container.innerHTML = state.team.map((m, idx) => {
         const sp = findPokemonSpecies(m.name || m.speciesId);
         const spAbs = getSpeciesAbilities(sp);
-        const absOptions = Array.from(new Set([...spAbs, ...(m.ability ? [m.ability] : [])]));
+        const absOptions = Array.from(new Set([...spAbs, ...(m.ability ? [translateAbility(m.ability)] : [])]));
         const typeBadges = (m.types || ['Normal']).map(t => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${TYPE_COLORS[t] || 'bg-slate-700 text-white'}">${escapeHtml(t)}</span>`).join('');
         const movesHtml = [0, 1, 2, 3].map(mi => {
           const cur = m.moves?.[mi] || '-';
@@ -1371,6 +1524,7 @@
           const cls = meta ? `move-${meta.type}` : 'bg-slate-900 text-slate-200 border-slate-700';
           return `<select onchange="updateMemberMove(${idx},${mi},this.value)" class="w-full rounded-lg px-2 py-1.5 text-[11px] font-bold border ${cls}">${buildMoveSelectOptionsHtml(cur, m)}</select>`;
         }).join('');
+        const curAbTranslated = translateAbility(m.ability);
         return `
           <div class="glass-card rounded-2xl p-4 space-y-3 border border-slate-700/70">
             <div class="flex items-start justify-between gap-2">
@@ -1382,12 +1536,12 @@
                 </div>
               </div>
               <div class="flex gap-1">
-                <button onclick="moveTeamToBox(${idx})" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">→ Rancho</button>
+                <button onclick="moveTeamToBox(${idx})" class="px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">${ranchBtnLbl}</button>
                 <button onclick="removeTeamMember(${idx})" class="px-2 py-1 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs font-bold">✕</button>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2 text-[11px]">
-              <select onchange="updateMemberField(${idx},'ability',this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white"><option value="">-</option>${absOptions.map(ab => `<option value="${escapeHtml(ab)}" ${ab === m.ability ? 'selected' : ''}>${escapeHtml(ab)}</option>`).join('')}</select>
+              <select onchange="updateMemberField(${idx},'ability',this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white"><option value="">-</option>${absOptions.map(ab => `<option value="${escapeHtml(ab)}" ${ab === curAbTranslated ? 'selected' : ''}>${escapeHtml(ab)}</option>`).join('')}</select>
               <select onchange="updateMemberField(${idx},'nature',this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white">${NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}" ${n.name === m.nature ? 'selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}</select>
               <input type="number" min="1" max="100" value="${m.level}" onchange="updateMemberField(${idx},'level',this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-white text-center" />
             </div>
@@ -1420,7 +1574,7 @@
 
     function renderTrainerCard() {
       const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil;
-      const ranchTitle = `Rancho ${cfg.professor.split(' ').pop()}`;
+      const ranchTitle = state.uiLang === 'en' ? `Oak Ranch` : `Rancho ${cfg.professor.split(' ').pop()}`;
       document.getElementById('ranchNavLabel').textContent = ranchTitle; document.getElementById('ranchAddLabel').textContent = ranchTitle; document.getElementById('ranchSectionTitle').textContent = ranchTitle;
       document.getElementById('trainerGameSubtitle').textContent = cfg.name; document.getElementById('genIndicator').textContent = cfg.name;
       const [pName, pSprite] = cfg.protags[state.protagIdx % cfg.protags.length];
@@ -1430,7 +1584,8 @@
       document.getElementById('badgesCountText').textContent = `${state.badges} / ${cfg.badges}`;
       document.getElementById('badgesRow').innerHTML = Array.from({ length: cfg.badges }, (_, i) => `<button onclick="state.badges=${i + 1 === state.badges ? i : i + 1};saveRun(false);renderTrainerCard();" class="h-7 rounded-lg text-xs font-bold border ${i < state.badges ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-slate-600'}">🏅</button>`).join('');
       document.getElementById('trainerTeamCount').textContent = `${state.team.length} / 6`;
-      document.getElementById('trainerTeamSlots').innerHTML = Array.from({ length: 6 }, (_, i) => { const m = state.team[i]; return m ? `<div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="${getSpriteUrl(m.dexId, m.name)}" class="w-7 h-7 object-contain" /><span class="font-bold text-white truncate">${escapeHtml(m.name)}</span></div><button onclick="moveTeamToBox(${i})" class="text-[10px] text-cyan-300 font-bold">→ Rancho</button></div>` : `<div class="bg-slate-950/60 border border-dashed border-slate-800 rounded-xl px-2.5 py-2 text-[11px] text-slate-600">Hueco ${i + 1}</div>`; }).join('');
+      const ranchBtnLbl = (UI_I18N[state.uiLang] || UI_I18N.es).to_ranch;
+      document.getElementById('trainerTeamSlots').innerHTML = Array.from({ length: 6 }, (_, i) => { const m = state.team[i]; return m ? `<div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="${getSpriteUrl(m.dexId, m.name)}" class="w-7 h-7 object-contain" /><span class="font-bold text-white truncate">${escapeHtml(m.name)}</span></div><button onclick="moveTeamToBox(${i})" class="text-[10px] text-cyan-300 font-bold">${ranchBtnLbl}</button></div>` : `<div class="bg-slate-950/60 border border-dashed border-slate-800 rounded-xl px-2.5 py-2 text-[11px] text-slate-600">Hueco ${i + 1}</div>`; }).join('');
       const deadList = state.pc.filter(p => p.dead);
       document.getElementById('graveCountBadge').textContent = String(deadList.length);
       document.getElementById('graveContainer').innerHTML = deadList.map(p => `<button onclick="openPokeFloatModal('${p.uid}')" class="flex items-center gap-1.5 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2 py-1 text-[11px] text-rose-200"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-5 h-5 grayscale" />${escapeHtml(p.nickname || p.name)}</button>`).join('') || '<span class="text-xs text-slate-500">Sin bajas todavía.</span>';
@@ -1480,8 +1635,9 @@
       const p = state.pc.find(x => x.uid === uid); if (!p) return;
       const sp = findPokemonSpecies(p.name);
       const abs = getSpeciesAbilities(sp).join(', ');
+      const lbl = state.uiLang === 'en' ? 'Abilities' : 'Habilidades';
       document.getElementById('pokeFloatContent').innerHTML = `
-        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-14 h-14 bg-slate-900 rounded-xl p-1 object-contain" /><div><h3 class="text-base font-extrabold text-white">${escapeHtml(p.name)}</h3><p class="text-xs text-slate-400">Nv.${p.level} · ${(p.types || ['Normal']).join(' / ')} · ${escapeHtml(p.ability || '-')}</p><p class="text-[11px] text-amber-300">Habilidades: ${escapeHtml(abs)}</p></div></div><button onclick="closePokeFloatModal()" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-14 h-14 bg-slate-900 rounded-xl p-1 object-contain" /><div><h3 class="text-base font-extrabold text-white">${escapeHtml(p.name)}</h3><p class="text-xs text-slate-400">Nv.${p.level} · ${(p.types || ['Normal']).join(' / ')} · ${escapeHtml(translateAbility(p.ability) || '-')}</p><p class="text-[11px] text-amber-300">${lbl}: ${escapeHtml(abs)}</p></div></div><button onclick="closePokeFloatModal()" class="text-slate-400 hover:text-white text-lg">✕</button></div>
         <div class="flex justify-center bg-slate-950/70 rounded-xl border border-slate-800 p-2">${buildPcHexagonSvg(p)}</div>
         <div class="flex justify-end gap-2"><button onclick="togglePcDead('${p.uid}')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 text-xs font-bold">${p.dead ? 'Revivir' : 'Cementerio'}</button><button onclick="sendPcToTeam('${p.uid}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Enviar al equipo</button></div>`;
       const m = document.getElementById('pokeFloatModal'); m.classList.remove('hidden'); m.classList.add('flex');
@@ -1523,7 +1679,7 @@
     function openShowdownImportModal() { const m = document.getElementById('showdownImportModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeShowdownImportModal() { const m = document.getElementById('showdownImportModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
     function importShowdownTeam() { const raw = (document.getElementById('showdownImportText')?.value || '').trim(); if (!raw) return; state.team = raw.split(/\n\s*\n/).slice(0, 6).map(b => createMember(findPokemonSpecies(b.split('\n')[0].split('@')[0].trim()), 50)); closeShowdownImportModal(); saveRun(false); renderAll(); }
-    function copyTeamToShowdown() { const txt = state.team.map(m => `${m.name}\nAbility: ${m.ability}\nLevel: ${m.level}`).join('\n\n'); navigator.clipboard?.writeText(txt).catch(() => {}); showToast('Equipo copiado.', 'success'); }
+    function copyTeamToShowdown() { const txt = state.team.map(m => `${m.name}\nAbility: ${translateAbility(m.ability, 'en')}\nLevel: ${m.level}`).join('\n\n'); navigator.clipboard?.writeText(txt).catch(() => {}); showToast('Equipo copiado.', 'success'); }
 
     function startBattle() { if (!state.team.length) return; const size = Number(document.getElementById('enemySizeSelect')?.value || 3); battleState = { pIdx: 0, eIdx: 0, playerHp: state.team.map(() => 150), playerMaxHp: state.team.map(() => 150), enemies: Array.from({ length: size }, (_, i) => { const sp = POKEMON_DB[(i * 3) % POKEMON_DB.length]; return { name: sp.name, dexId: sp.dexId, level: 50, hp: 140, maxHp: 140 }; }) }; document.getElementById('battlePlaceholder').classList.add('hidden'); document.getElementById('battleActiveUI').classList.remove('hidden'); renderBattle(); }
     function renderBattle() { if (!battleState) return; const p = state.team[battleState.pIdx] || state.team[0]; const e = battleState.enemies[battleState.eIdx] || battleState.enemies[0]; if (!p || !e) return; document.getElementById('playerName').textContent = p.name; document.getElementById('playerLevel').textContent = `Nv.${p.level}`; document.getElementById('playerAvatar').innerHTML = `<img src="${getSpriteUrl(p.dexId, p.name)}" class="w-full h-full object-contain" />`; document.getElementById('enemyName').textContent = e.name; document.getElementById('enemyLevel').textContent = `Nv.${e.level}`; document.getElementById('enemyAvatar').innerHTML = `<img src="${getSpriteUrl(e.dexId, e.name)}" class="w-full h-full object-contain" />`; document.getElementById('battleMovesGrid').innerHTML = (p.moves || ['Placaje']).map(mv => `<button onclick="executeBattleTurn('${escapeHtml(mv)}')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white text-left">${escapeHtml(mv)}</button>`).join(''); }
@@ -1532,11 +1688,19 @@
 
     function initDamageCalc() {
       const mvSel = document.getElementById('dmgMoveSelect'); const tySel = document.getElementById('dmgMoveType');
-      if (mvSel && !mvSel.options.length) { mvSel.innerHTML = MOVES_DB.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${m.type})</option>`).join(''); mvSel.value = 'Rayo'; }
+      if (!mvSel || !tySel) return;
+      if (mvSel) {
+        const prev = mvSel.value;
+        mvSel.innerHTML = MOVES_DB.map(m => {
+          const lbl = translateMove(m.name);
+          return `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)} (${m.type})</option>`;
+        }).join('');
+        mvSel.value = prev ? translateMove(prev) : translateMove('Rayo');
+      }
       if (tySel && !tySel.options.length) { tySel.innerHTML = ALL_TYPES_GEN6.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join(''); tySel.value = 'Eléctrico'; }
       runDamageCalc();
     }
-    function syncDamageMoveMeta() { const meta = getMoveMeta(document.getElementById('dmgMoveSelect')?.value); if (!meta) return; document.getElementById('dmgMovePower').value = String(meta.power || 0); document.getElementById('dmgMoveType').value = meta.type; }
+    function syncDamageMoveMeta() { const meta = getMoveMeta(document.getElementById('dmgMoveSelect')?.value); if (!meta) return; const p = document.getElementById('dmgMovePower'); const t = document.getElementById('dmgMoveType'); if (p) p.value = String(meta.power || 0); if (t) t.value = meta.type; }
     function runDamageCalc() {
       const box = document.getElementById('dmgResultBox'); if (!box) return;
       const atkSp = findPokemonSpecies(document.getElementById('dmgAtkPoke')?.value || 'Pikachu');
@@ -1559,25 +1723,13 @@
     function switchTab(tab) { ['team', 'pc', 'routes', 'battle', 'calc'].forEach(t => { document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab); document.getElementById(`tab-${t}`).className = t === tab ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-brand-red text-white shadow-lg' : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-slate-900/70 text-slate-300 hover:bg-slate-800'; }); if (tab === 'calc') renderCalcHexagon(); if (tab === 'battle') initDamageCalc(); }
     function setGame(k) { state.game = GAME_CONFIG[k] ? k : 'anil'; state.protagIdx = 0; saveRun(false); renderAll(); }
     function setAnilMode(m) { state.anilMode = m; saveRun(false); }
-    function setUiLang(l) { state.uiLang = l === 'en' ? 'en' : 'es'; saveRun(false); }
-    function saveRun(notify = true) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (notify) showToast('Run guardada.', 'success'); } catch {} }
-    function loadRun(notify = true) { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) Object.assign(state, JSON.parse(raw)); if (notify) showToast('Run cargada.', 'success'); } catch {} }
-    function requestResetRun() { openConfirmModal('Reiniciar run', '¿Borrar equipo, rancho y rutas?', () => { state.team = []; state.pc = []; state.routes = []; saveRun(false); renderAll(); }); }
-    function getProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}'); } catch { return {}; } }
-    function refreshProfileSelect() { const sel = document.getElementById('profileSelect'); const p = getProfiles(); sel.innerHTML = '<option value="">-- Cargar una run guardada --</option>' + Object.keys(p).map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join(''); }
-    function saveNamedProfile() { const name = (document.getElementById('profileNameInput')?.value || '').trim(); if (!name) return; const p = getProfiles(); p[name] = JSON.parse(JSON.stringify(state)); localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); refreshProfileSelect(); }
-    function loadNamedProfile(name) { const p = getProfiles(); if (!p[name]) return; Object.assign(state, p[name]); saveRun(false); renderAll(); }
-    function deleteSelectedProfile() { const name = document.getElementById('profileSelect')?.value; if (!name) return; const p = getProfiles(); delete p[name]; localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); refreshProfileSelect(); }
-
-    function populateDatalists() {
-      const fill = (id, items) => { const el = document.getElementById(id); if (el) el.innerHTML = items.map(v => `<option value="${escapeHtml(v)}"></option>`).join(''); };
-      fill('dl-pokemon', POKEMON_DB.map(p => p.name));
-      fill('dl-abilities', ALL_ABILITIES_DB);
-      fill('dl-natures', NATURES_DB.map(n => `${n.name} (${n.desc})`));
-      fill('dl-moves', MOVES_DB.map(m => m.name));
-      fill('dl-routes', state.routes.map(r => r.name));
-      const calcNat = document.getElementById('calcNatureSelect');
-      if (calcNat && !calcNat.options.length) calcNat.innerHTML = NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}">${escapeHtml(n.name)} · ${escapeHtml(n.desc)}</option>`).join('');
+    function setUiLang(l) {
+      state.uiLang = l === 'en' ? 'en' : 'es';
+      saveRun(false);
+      applyUiTranslations();
+      setCalcPokemon(calcSpecies?.name || 'Pikachu');
+      initDamageCalc();
+      renderAll();
     }
 
     function getNatureModifiers(natureName) {
@@ -1602,7 +1754,8 @@
       const baseLine = document.getElementById('calcBaseStatsLine');
       if (baseLine) baseLine.textContent = `Base: HP ${base.hp} · Atk ${base.atk} · Def ${base.def} · SpA ${base.spa} · SpD ${base.spd} · Spe ${base.spe}`;
       const absLine = document.getElementById('calcAbilitiesLine');
-      if (absLine) absLine.textContent = `Habilidades: ${getSpeciesAbilities(calcSpecies).join(', ')}`;
+      const lbl = state.uiLang === 'en' ? 'Abilities' : 'Habilidades';
+      if (absLine) absLine.textContent = `${lbl}: ${getSpeciesAbilities(calcSpecies).join(', ')}`;
       fillCalcFromBaseStats(0);
     }
 
@@ -1706,6 +1859,7 @@
       document.getElementById('gameSelect').value = state.game;
       document.getElementById('uiLangSelect').value = state.uiLang;
       setBuilderMode(state.builderMode);
+      applyUiTranslations();
       refreshProfileSelect();
       switchTab('team');
       renderAll();
