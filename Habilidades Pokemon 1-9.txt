@@ -1,0 +1,703 @@
+HABILIDADES POKÉMON - ORDENADAS POR GENERACIÓN
+
+Leyenda: [EN] = Nombre en INGLÉS | [ES] = Nombre en ESPAÑOL
+
+===================================================================
+
+
+
+[TERCERA GENERACIÓN - GEN 3]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+-1   | Gen 3 | Cacophony                | Cacofonía
+
+001  | Gen 3 | Stench                   | Hedor
+
+002  | Gen 3 | Drizzle                  | Llovizna
+
+003  | Gen 3 | Speed Boost              | Impulso
+
+004  | Gen 3 | Battle Armor             | Armadura Batalla
+
+005  | Gen 3 | Sturdy                   | Robustez
+
+006  | Gen 3 | Damp                     | Humedad
+
+007  | Gen 3 | Limber                   | Flexibilidad
+
+008  | Gen 3 | Sand Veil                | Velo Arena
+
+009  | Gen 3 | Static                   | Electricidad Estática
+
+010  | Gen 3 | Volt Absorb              | Absorbe Electricidad
+
+011  | Gen 3 | Water Absorb             | Absorbe Agua
+
+012  | Gen 3 | Oblivious                | Despiste
+
+013  | Gen 3 | Cloud Nine               | Aclimatación
+
+014  | Gen 3 | Compound Eyes            | Ojo Compuesto
+
+015  | Gen 3 | Insomnia                 | Insomnio
+
+016  | Gen 3 | Color Change             | Cambio Color
+
+017  | Gen 3 | Immunity                 | Inmunidad
+
+018  | Gen 3 | Flash Fire               | Absorbe Fuego
+
+019  | Gen 3 | Shield Dust              | Polvo Escudo
+
+020  | Gen 3 | Own Tempo                | Ritmo Propio
+
+021  | Gen 3 | Suction Cups             | Ventosas
+
+022  | Gen 3 | Intimidate               | Intimidación
+
+023  | Gen 3 | Shadow Tag               | Sombra Trampa
+
+024  | Gen 3 | Rough Skin               | Piel Tosca
+
+025  | Gen 3 | Wonder Guard             | Superguarda
+
+026  | Gen 3 | Levitate                 | Levitación
+
+027  | Gen 3 | Effect Spore             | Efecto Espora
+
+028  | Gen 3 | Synchronize              | Sincronía
+
+029  | Gen 3 | Clear Body               | Cuerpo Puro
+
+030  | Gen 3 | Natural Cure             | Cura Natural
+
+031  | Gen 3 | Lightning Rod            | Pararrayos
+
+032  | Gen 3 | Serene Grace             | Dicha
+
+033  | Gen 3 | Swift Swim               | Nado Rápido
+
+034  | Gen 3 | Chlorophyll              | Clorofila
+
+035  | Gen 3 | Illuminate               | Iluminación
+
+036  | Gen 3 | Trace                    | Calco
+
+037  | Gen 3 | Huge Power               | Potencia
+
+038  | Gen 3 | Poison Point             | Punto Tóxico
+
+039  | Gen 3 | Inner Focus              | Fuerza Mental
+
+040  | Gen 3 | Magma Armor              | Escudo Magma
+
+041  | Gen 3 | Water Veil               | Velo Agua
+
+042  | Gen 3 | Magnet Pull              | Imán
+
+043  | Gen 3 | Soundproof               | Insonorizar
+
+044  | Gen 3 | Rain Dish                | Cura Lluvia
+
+045  | Gen 3 | Sand Stream              | Chorro Arena
+
+046  | Gen 3 | Pressure                 | Presión
+
+047  | Gen 3 | Thick Fat                | Sebo
+
+048  | Gen 3 | Early Bird               | Madrugar
+
+049  | Gen 3 | Flame Body               | Cuerpo Llama
+
+050  | Gen 3 | Run Away                 | Fuga
+
+051  | Gen 3 | Keen Eye                 | Vista Lince
+
+052  | Gen 3 | Hyper Cutter             | Corte Fuerte
+
+053  | Gen 3 | Pickup                   | Recogida
+
+054  | Gen 3 | Truant                   | Pereza
+
+055  | Gen 3 | Hustle                   | Entusiasmo
+
+056  | Gen 3 | Cute Charm               | Gran Encanto
+
+057  | Gen 3 | Plus                     | Más
+
+058  | Gen 3 | Minus                    | Menos
+
+059  | Gen 3 | Forecast                 | Predicción
+
+060  | Gen 3 | Sticky Hold              | Viscosidad
+
+061  | Gen 3 | Shed Skin                | Mudar
+
+062  | Gen 3 | Guts                     | Agallas
+
+063  | Gen 3 | Marvel Scale             | Escama Especial
+
+064  | Gen 3 | Liquid Ooze              | Viscosecreción
+
+065  | Gen 3 | Overgrow                 | Espesura
+
+066  | Gen 3 | Blaze                    | Mar Llamas
+
+067  | Gen 3 | Torrent                  | Torrente
+
+068  | Gen 3 | Swarm                    | Enjambre
+
+069  | Gen 3 | Rock Head                | Cabeza Roca
+
+070  | Gen 3 | Drought                  | Sequía
+
+071  | Gen 3 | Arena Trap               | Trampa Arena
+
+072  | Gen 3 | Vital Spirit             | Espíritu Vital
+
+073  | Gen 3 | White Smoke              | Humo Blanco
+
+074  | Gen 3 | Pure Power               | Energía Pura
+
+075  | Gen 3 | Shell Armor              | Caparazón
+
+0762 | Gen 3 | Air Lock                 | Esclusa de Aire
+
+
+
+[CUARTA GENERACIÓN - GEN 4]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+077  | Gen 4 | Tangled Feet             | Tumbos
+
+078  | Gen 4 | Motor Drive              | Electromotor
+
+079  | Gen 4 | Rivalry                  | Rivalidad
+
+080  | Gen 4 | Steadfast                | Impasible
+
+081  | Gen 4 | Snow Cloak               | Manto Níveo
+
+082  | Gen 4 | Gluttony                 | Gula
+
+083  | Gen 4 | Anger Point              | Irascible
+
+084  | Gen 4 | Unburden                 | Liviano
+
+085  | Gen 4 | Heatproof                | Ignífugo
+
+086  | Gen 4 | Simple                   | Simple
+
+087  | Gen 4 | Dry Skin                 | Piel Seca
+
+088  | Gen 4 | Download                 | Descarga
+
+089  | Gen 4 | Iron Fist                | Puño Férreo
+
+090  | Gen 4 | Poison Heal              | Antídoto
+
+091  | Gen 4 | Adaptability             | Adaptable
+
+092  | Gen 4 | Skill Link               | Encadenado
+
+093  | Gen 4 | Hydration                | Hidratación
+
+094  | Gen 4 | Solar Power              | Poder Solar
+
+095  | Gen 4 | Quick Feet               | Pies Rápidos
+
+096  | Gen 4 | Normalize                | Normalidad
+
+097  | Gen 4 | Sniper                   | Francotirador
+
+098  | Gen 4 | Magic Guard              | Muro Mágico
+
+099  | Gen 4 | No Guard                 | Indefenso
+
+100  | Gen 4 | Stall                    | Rezagado
+
+101  | Gen 4 | Technician               | Experto
+
+102  | Gen 4 | Leaf Guard               | Defensa Hoja
+
+103  | Gen 4 | Klutz                    | Zoquete
+
+104  | Gen 4 | Mold Breaker             | Rompemoldes
+
+105  | Gen 4 | Super Luck               | Afortunado
+
+106  | Gen 4 | Aftermath                | Detonación
+
+107  | Gen 4 | Anticipation             | Anticipación
+
+108  | Gen 4 | Forewarn                 | Alerta
+
+109  | Gen 4 | Unaware                  | Ignorante
+
+110  | Gen 4 | Tinted Lens              | Cromolente
+
+111  | Gen 4 | Filter                   | Filtro
+
+112  | Gen 4 | Slow Start               | Inicio Lento
+
+113  | Gen 4 | Scrappy                  | Intrépido
+
+114  | Gen 4 | Storm Drain              | Colector
+
+115  | Gen 4 | Ice Body                 | Gélido
+
+116  | Gen 4 | Solid Rock               | Roca Sólida
+
+117  | Gen 4 | Snow Warning             | Nevada
+
+118  | Gen 4 | Honey Gather             | Recogemiel
+
+119  | Gen 4 | Frisk                    | Cacheo
+
+120  | Gen 4 | Reckless                 | Audaz
+
+121  | Gen 4 | Multitype                | Multitipo
+
+122  | Gen 4 | Flower Gift              | Don Floral
+
+123  | Gen 4 | Bad Dreams               | Mal Sueño
+
+
+
+[QUINTA GENERACIÓN - GEN 5]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+124  | Gen 5 | Pickpocket               | Hurto
+
+125  | Gen 5 | Sheer Force              | Potencia Bruta
+
+126  | Gen 5 | Contrary                 | Respondón
+
+127  | Gen 5 | Unnerve                  | Nerviosismo
+
+128  | Gen 5 | Defiant                  | Competitivo
+
+129  | Gen 5 | Defeatist                | Flaqueza
+
+130  | Gen 5 | Cursed Body              | Cuerpo Maldito
+
+131  | Gen 5 | Healer                   | Alma Cura
+
+132  | Gen 5 | Friend Guard             | Compiescolta
+
+133  | Gen 5 | Weak Armor               | Armadura Frágil
+
+134  | Gen 5 | Heavy Metal              | Metal Pesado
+
+135  | Gen 5 | Light Metal              | Metal Liviano
+
+136  | Gen 5 | Multiscale               | Multiescamas
+
+137  | Gen 5 | Toxic Boost              | Ímpetu Tóxico
+
+138  | Gen 5 | Flare Boost              | Ímpetu Ardiente
+
+139  | Gen 5 | Harvest                  | Cosecha
+
+140  | Gen 5 | Telepathy                | Telepatía
+
+141  | Gen 5 | Moody                    | Veleta
+
+142  | Gen 5 | Overcoat                 | Funda
+
+143  | Gen 5 | Poison Touch             | Toque Tóxico
+
+144  | Gen 5 | Regenerator              | Regeneración
+
+145  | Gen 5 | Big Pecks                | Sacapecho
+
+146  | Gen 5 | Sand Rush                | Ímpetu Arena
+
+147  | Gen 5 | Wonder Skin              | Piel Milagro
+
+148  | Gen 5 | Analytic                 | Cálculo Final
+
+149  | Gen 5 | Illusion                 | Ilusión
+
+150  | Gen 5 | Imposter                 | Impostor
+
+151  | Gen 5 | Infiltrator              | Allanamiento
+
+152  | Gen 5 | Mummy                    | Momia
+
+153  | Gen 5 | Moxie                    | Autoestima
+
+154  | Gen 5 | Justified                | Justiciero
+
+155  | Gen 5 | Rattled                  | Cobardía
+
+156  | Gen 5 | Magic Bounce             | Espejo Mágico
+
+157  | Gen 5 | Sap Sipper               | Herbívoro
+
+158  | Gen 5 | Prankster                | Bromista
+
+159  | Gen 5 | Sand Force               | Poder Arena
+
+160  | Gen 5 | Iron Barbs               | Punta Acero
+
+161  | Gen 5 | Zen Mode                 | Modo Daruma
+
+162  | Gen 5 | Victory Star             | Tinovictoria
+
+163  | Gen 5 | Turboblaze               | Turbollama
+
+164  | Gen 5 | Teravolt                 | Terravoltaje
+
+
+
+[SEXTA GENERACIÓN - GEN 6]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+165  | Gen 6 | Aroma Veil               | Velo Aroma
+
+166  | Gen 6 | Flower Veil              | Velo Flor
+
+167  | Gen 6 | Cheek Pouch              | Carrillo
+
+168  | Gen 6 | Protean                  | Mutatipo
+
+169  | Gen 6 | Fur Coat                 | Pelaje Recio
+
+170  | Gen 6 | Magician                 | Prestidigitador
+
+171  | Gen 6 | Bulletproof              | Antibalas
+
+172  | Gen 6 | Competitive              | Tenacidad
+
+173  | Gen 6 | Strong Jaw               | Mandíbula Fuerte
+
+174  | Gen 6 | Refrigerate              | Piel Helada
+
+175  | Gen 6 | Sweet Veil               | Velo Dulce
+
+176  | Gen 6 | Stance Change            | Cambio Táctico
+
+177  | Gen 6 | Gale Wings               | Alas Vendaval
+
+178  | Gen 6 | Mega Launcher            | Megadisparador
+
+179  | Gen 6 | Grass Pelt               | Manto Frondoso
+
+180  | Gen 6 | Symbiosis                | Simbiosis
+
+181  | Gen 6 | Tough Claws              | Garra Dura
+
+182  | Gen 6 | Pixilate                 | Piel Feérica
+
+183  | Gen 6 | Gooey                    | Baba
+
+184  | Gen 6 | Aerilate                 | Piel Celeste
+
+185  | Gen 6 | Parental Bond            | Amor Filial
+
+186  | Gen 6 | Dark Aura                | Aura Oscura
+
+187  | Gen 6 | Fairy Aura               | Aura Feérica
+
+188  | Gen 6 | Aura Break               | Rompeaura
+
+189  | Gen 6 | Primordial Sea           | Mar del Albor
+
+190  | Gen 6 | Desolate Land            | Tierra del Ocaso
+
+191  | Gen 6 | Delta Stream             | Ráfaga Delta
+
+
+
+[SÉPTIMA GENERACIÓN - GEN 7]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+192  | Gen 7 | Stamina                  | Firmeza
+
+193  | Gen 7 | Wimp Out                 | Huida
+
+194  | Gen 7 | Emergency Exit           | Retirada
+
+195  | Gen 7 | Water Compaction         | Hidrorrefuerzo
+
+196  | Gen 7 | Merciless                | Ensañamiento
+
+197  | Gen 7 | Shields Down             | Escudo Limitado
+
+198  | Gen 7 | Stakeout                 | Vigilante
+
+199  | Gen 7 | Water Bubble             | Pompa
+
+200  | Gen 7 | Steelworker              | Acero Templado
+
+201  | Gen 7 | Berserk                  | Cólera
+
+202  | Gen 7 | Slush Rush               | Quitanieves
+
+203  | Gen 7 | Long Reach               | Remoto
+
+204  | Gen 7 | Liquid Voice             | Voz Fluida
+
+205  | Gen 7 | Triage                   | Primer auxilio
+
+206  | Gen 7 | Galvanize                | Piel Eléctrica
+
+207  | Gen 7 | Surge Surfer             | Cola Surf
+
+208  | Gen 7 | Schooling                | Banco
+
+209  | Gen 7 | Disguise                 | Disfraz
+
+210  | Gen 7 | Battle Bond              | Fuerte Afecto
+
+211  | Gen 7 | Power Construct          | Agrupamiento
+
+212  | Gen 7 | Corrosion                | Corrosión
+
+213  | Gen 7 | Comatose                 | Letargo Perenne
+
+214  | Gen 7 | Queenly Majesty          | Regia Presencia
+
+215  | Gen 7 | Innards Out              | Revés
+
+216  | Gen 7 | Dancer                   | Pareja de Baile
+
+217  | Gen 7 | Battery                  | Batería
+
+218  | Gen 7 | Fluffy                   | Peluche
+
+219  | Gen 7 | Dazzling                 | Cuerpo Vívido
+
+220  | Gen 7 | Soul-Heart               | Coránima
+
+221  | Gen 7 | Tangling Hair            | Rizos Rebeldes
+
+222  | Gen 7 | Receiver                 | Receptor
+
+223  | Gen 7 | Power of Alchemy         | Reacción Química
+
+224  | Gen 7 | Beast Boost              | Ultraimpulso
+
+225  | Gen 7 | RKS System               | Sistema Alfa
+
+226  | Gen 7 | Electric Surge           | Electrogénesis
+
+227  | Gen 7 | Psychic Surge            | Psicogénesis
+
+228  | Gen 7 | Misty Surge              | Nebulogénesis
+
+229  | Gen 7 | Grassy Surge             | Herbogénesis
+
+230  | Gen 7 | Full Metal Body          | Guardia Metálica
+
+231  | Gen 7 | Shadow Shield            | Guardia Espectro
+
+232  | Gen 7 | Prism Armor              | Armadura Prisma
+
+233  | Gen 7 | Neuroforce               | Fuerza Cerebral
+
+
+
+[OCTAVA GENERACIÓN - GEN 8]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+234  | Gen 8 | Intrepid Sword           | Espada Indómita
+
+235  | Gen 8 | Dauntless Shield         | Escudo Recio
+
+236  | Gen 8 | Libero                   | Líbero
+
+237  | Gen 8 | Ball Fetch               | Recogebolas
+
+238  | Gen 8 | Cotton Down              | Pelusa
+
+239  | Gen 8 | Propeller Tail           | Hélice Caudal
+
+240  | Gen 8 | Mirror Armor             | Coraza Reflejo
+
+241  | Gen 8 | Gulp Missile             | Tragamisil
+
+242  | Gen 8 | Stalwart                 | Acérrimo
+
+243  | Gen 8 | Steam Engine             | Combustible
+
+244  | Gen 8 | Punk Rock                | Punk Rock
+
+245  | Gen 8 | Sand Spit                | Expulsarena
+
+246  | Gen 8 | Ice Scales               | Escama de Hielo
+
+247  | Gen 8 | Ripen                    | Maduración
+
+248  | Gen 8 | Ice Face                 | Cara de Hielo
+
+249  | Gen 8 | Power Spot               | Fuente Energía
+
+250  | Gen 8 | Mimicry                  | Mimetismo
+
+251  | Gen 8 | Screen Cleaner           | Antibarrera
+
+252  | Gen 8 | Steely Spirit            | Alma Acerada
+
+253  | Gen 8 | Perish Body              | Cuerpo Mortal
+
+254  | Gen 8 | Wandering Spirit         | Alma Errante
+
+255  | Gen 8 | Gorilla Tactics          | Monotema
+
+256  | Gen 8 | Neutralizing Gas         | Gas Reactivo
+
+257  | Gen 8 | Pastel Veil              | Velo Pastel
+
+258  | Gen 8 | Hunger Switch            | Mutapetito
+
+259  | Gen 8 | Quick Draw               | Mano Rápida
+
+260  | Gen 8 | Unseen Fist              | Puño Invisible
+
+261  | Gen 8 | Curious Medicine         | Medicina Extraña
+
+262  | Gen 8 | Transistor               | Transistor
+
+263  | Gen 8 | —                        | Mandíbula Dragón
+
+264  | Gen 8 | Chilling Neigh           | Relincho Blanco
+
+265  | Gen 8 | Grim Neigh               | Relincho Negro
+
+266  | Gen 8 | As One                   | Unidad Ecuestre
+
+267  | Gen 8 | As One                   | Unidad Ecuestre
+
+
+
+[NOVENA GENERACIÓN - GEN 9]
+
+ID   | GEN   | [EN] INGLÉS              | [ES] ESPAÑOL
+
+-------------------------------------------------------------------
+
+268  | Gen 9 | Lingering Aroma          | Olor Persistente
+
+269  | Gen 9 | Seed Sower               | Disemillar
+
+270  | Gen 9 | Thermal Exchange         | Termoconversión
+
+271  | Gen 9 | Anger Shell              | Coraza Ira
+
+272  | Gen 9 | Purifying Salt           | Sal Purificadora
+
+273  | Gen 9 | Well-Baked Body          | Cuerpo Horneado
+
+274  | Gen 9 | Wind Rider               | Surcavientos
+
+275  | Gen 9 | Guard Dog                | Perro Guardián
+
+276  | Gen 9 | Rocky Payload            | Transportarrocas
+
+277  | Gen 9 | Wind Power               | Energía Eólica
+
+278  | Gen 9 | Zero to Hero             | Cambio Heroico
+
+279  | Gen 9 | Commander                | Comandar
+
+280  | Gen 9 | Electromorphosis         | Dinamo
+
+281  | Gen 9 | Protosynthesis           | Paleosíntesis
+
+282  | Gen 9 | Quark Drive              | Carga Cuark
+
+283  | Gen 9 | Good as Gold             | Cuerpo Áureo
+
+284  | Gen 9 | Vessel of Ruin           | Caldero Debacle
+
+285  | Gen 9 | Sword of Ruin            | Espada Debacle
+
+286  | Gen 9 | Tablets of Ruin          | Tablilla Debacle
+
+287  | Gen 9 | Beads of Ruin            | Abalorio Debacle
+
+288  | Gen 9 | Orichalcum Pulse         | Latido Oricalco
+
+289  | Gen 9 | Hadron Engine            | Motor Hadrónico
+
+290  | Gen 9 | Opportunist              | Oportunista
+
+291  | Gen 9 | Cud Chew                 | Rumia
+
+292  | Gen 9 | Sharpness                | Cortante
+
+293  | Gen 9 | Supreme Overlord         | General Supremo
+
+294  | Gen 9 | Costar                   | Unísono
+
+295  | Gen 9 | Toxic Debris             | Capa Tóxica
+
+296  | Gen 9 | Armor Tail               | Cola Armadura
+
+297  | Gen 9 | Earth Eater              | Geofagia
+
+298  | Gen 9 | Mycelium Might           | Poder Fúngico
+
+299  | Gen 9 | Hospitality              | Hospitalidad
+
+300  | Gen 9 | Mind's Eye               | Ojo Mental
+
+301  | Gen 9 | Embody Aspect            | Evocarrecuerdos
+
+302  | Gen 9 | Embody Aspect            | Evocarrecuerdos
+
+303  | Gen 9 | Embody Aspect            | Evocarrecuerdos
+
+304  | Gen 9 | Embody Aspect            | Evocarrecuerdos
+
+305  | Gen 9 | Toxic Chain              | Cadena Tóxica
+
+306  | Gen 9 | Supersweet Syrup         | Néctar Dulce
+
+307  | Gen 9 | Tera Shift               | Teracambio
+
+308  | Gen 9 | Tera Shell               | Teracaparazón
+
+309  | Gen 9 | Teraform Zero            | Teraformación 0
+
+310  | Gen 9 | Poison Puppeteer         | Títere Tóxico
+
+311  | Gen 9 | Piercing Drill           | Turbotaladro
+
+312  | Gen 9 | Dragonize                | Piel Dragontina
+
+313  | Gen 9 | Eelevate                 | Impulso Anguila
+
+314  | Gen 9 | —                        | —
+
+315  | Gen 9 | Mega Sol                 | Megasolar
+
+316  | Gen 9 | Fire Mane                | Crin de Fuego
+
+317  | Gen 9 | —                        | —
+
+318  | Gen 9 | Spicy Spray              | Salpicante
+
+319  | Gen 9 | Aura Guard               | Aura Protectora
+
+320  | Gen 9 | Special Order            | Comanda Especial

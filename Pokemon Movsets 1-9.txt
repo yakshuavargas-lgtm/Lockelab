@@ -1,0 +1,906 @@
+POKEMON - TODOS LOS MOVIMIENTOS (GEN 1-9)
+Fuente: WikiDex (con Generacion asignada por rango de ID)
+ID   | GEN   | INGLES                               | ESPANOL                              | POT
+----------------------------------------------------------------------------------------------------
+0001 | Gen 1 | Pound                                | Destructor                           | 40
+0002 | Gen 1 | Karate Chop                          | Golpe Kárate                         | 50
+0003 | Gen 1 | Double Slap                          | Doble Bofetón                        | 15
+0004 | Gen 1 | Comet Punch                          | Puño Cometa                          | 18
+0005 | Gen 1 | Mega Punch                           | Megapuño                             | 80
+0006 | Gen 1 | Pay Day                              | Día de Pago                          | 40
+0007 | Gen 1 | Fire Punch                           | Puño Fuego                           | 75
+0008 | Gen 1 | Ice Punch                            | Puño Hielo                           | 75
+0009 | Gen 1 | Thunder Punch                        | Puño Trueno                          | 75
+0010 | Gen 1 | Scratch                              | Arañazo                              | 40
+0011 | Gen 1 | Vise Grip                            | Agarre                               | 55
+0012 | Gen 1 | Guillotine                           | Guillotina                           | -
+0013 | Gen 1 | Razor Wind                           | Viento Cortante                      | 80
+0014 | Gen 1 | Swords Dance                         | Danza Espada                         | -
+0015 | Gen 1 | Cut                                  | Corte                                | 50
+0016 | Gen 1 | Gust                                 | Tornado                              | 40
+0017 | Gen 1 | Wing Attack                          | Ataque Ala                           | 60
+0018 | Gen 1 | Whirlwind                            | Remolino                             | -
+0019 | Gen 1 | Fly                                  | Vuelo                                | 90
+0020 | Gen 1 | Bind                                 | Atadura                              | 15
+0021 | Gen 1 | Slam                                 | Atizar                               | 80
+0022 | Gen 1 | Vine Whip                            | Látigo Cepa                          | 45
+0023 | Gen 1 | Stomp                                | Pisotón                              | 65
+0024 | Gen 1 | Double Kick                          | Doble Patada                         | 30
+0025 | Gen 1 | Mega Kick                            | Megapatada                           | 120
+0026 | Gen 1 | Jump Kick                            | Patada Salto                         | 100
+0027 | Gen 1 | Rolling Kick                         | Patada Giro                          | 60
+0028 | Gen 1 | Sand Attack                          | Ataque Arena                         | -
+0029 | Gen 1 | Headbutt                             | Golpe Cabeza                         | 70
+0030 | Gen 1 | Horn Attack                          | Cornada                              | 65
+0031 | Gen 1 | Fury Attack                          | Ataque Furia                         | 15
+0032 | Gen 1 | Horn Drill                           | Perforador                           | -
+0033 | Gen 1 | Tackle                               | Placaje                              | 40
+0034 | Gen 1 | Body Slam                            | Golpe Cuerpo                         | 85
+0035 | Gen 1 | Wrap                                 | Constricción                         | 15
+0036 | Gen 1 | Take Down                            | Derribo                              | 90
+0037 | Gen 1 | Thrash                               | Saña                                 | 120
+0038 | Gen 1 | Double-Edge                          | Doble Filo                           | 120
+0039 | Gen 1 | Tail Whip                            | Agitacola                            | -
+0040 | Gen 1 | Poison Sting                         | Picotazo Veneno                      | 15
+0041 | Gen 1 | Twineedle                            | Doble Ataque                         | 25
+0042 | Gen 1 | Pin Missile                          | Pin Misil                            | 25
+0043 | Gen 1 | Leer                                 | Malicioso                            | -
+0044 | Gen 1 | Bite                                 | Mordisco                             | 60
+0045 | Gen 1 | Growl                                | Gruñido                              | -
+0046 | Gen 1 | Roar                                 | Rugido                               | -
+0047 | Gen 1 | Sing                                 | Canto                                | -
+0048 | Gen 1 | Supersonic                           | Supersónico                          | -
+0049 | Gen 1 | Sonic Boom                           | Bomba Sónica                         | -
+0050 | Gen 1 | Disable                              | Anulación                            | -
+0051 | Gen 1 | Acid                                 | Ácido                                | 40
+0052 | Gen 1 | Ember                                | Ascuas                               | 40
+0053 | Gen 1 | Flamethrower                         | Lanzallamas                          | 90
+0054 | Gen 1 | Mist                                 | Neblina                              | -
+0055 | Gen 1 | Water Gun                            | Pistola Agua                         | 40
+0056 | Gen 1 | Hydro Pump                           | Hidrobomba                           | 110
+0057 | Gen 1 | Surf                                 | Surf                                 | 90
+0058 | Gen 1 | Ice Beam                             | Rayo Hielo                           | 90
+0059 | Gen 1 | Blizzard                             | Ventisca                             | 110
+0060 | Gen 1 | Psybeam                              | Psicorrayo                           | 65
+0061 | Gen 1 | Bubble Beam                          | Rayo Burbuja                         | 65
+0062 | Gen 1 | Aurora Beam                          | Rayo Aurora                          | 65
+0063 | Gen 1 | Hyper Beam                           | Hiperrayo                            | 150
+0064 | Gen 1 | Peck                                 | Picotazo                             | 35
+0065 | Gen 1 | Drill Peck                           | Pico Taladro                         | 80
+0066 | Gen 1 | Submission                           | Sumisión                             | 80
+0067 | Gen 1 | Low Kick                             | Patada Baja                          | Varía
+0068 | Gen 1 | Counter                              | Contraataque                         | Varía
+0069 | Gen 1 | Seismic Toss                         | Sísmico                              | Varía
+0070 | Gen 1 | Strength                             | Fuerza                               | 80
+0071 | Gen 1 | Absorb                               | Absorber                             | 20
+0072 | Gen 1 | Mega Drain                           | Megaagotar                           | 40
+0073 | Gen 1 | Leech Seed                           | Drenadoras                           | -
+0074 | Gen 1 | Growth                               | Desarrollo                           | -
+0075 | Gen 1 | Razor Leaf                           | Hoja Afilada                         | 55
+0076 | Gen 1 | Solar Beam                           | Rayo Solar                           | 120
+0077 | Gen 1 | Poison Powder                        | Polvo Veneno                         | -
+0078 | Gen 1 | Stun Spore                           | Paralizador                          | -
+0079 | Gen 1 | Sleep Powder                         | Somnífero                            | -
+0080 | Gen 1 | Petal Dance                          | Danza Pétalo                         | 120
+0081 | Gen 1 | String Shot                          | Disparo Demora                       | -
+0082 | Gen 1 | Dragon Rage                          | Furia Dragón                         | -
+0083 | Gen 1 | Fire Spin                            | Giro Fuego                           | 35
+0084 | Gen 1 | Thunder Shock                        | Impactrueno                          | 40
+0085 | Gen 1 | Thunderbolt                          | Rayo                                 | 90
+0086 | Gen 1 | Thunder Wave                         | Onda Trueno                          | -
+0087 | Gen 1 | Thunder                              | Trueno                               | 110
+0088 | Gen 1 | Rock Throw                           | Lanzarrocas                          | 50
+0089 | Gen 1 | Earthquake                           | Terremoto                            | 100
+0090 | Gen 1 | Fissure                              | Fisura                               | -
+0091 | Gen 1 | Dig                                  | Excavar                              | 80
+0092 | Gen 1 | Toxic                                | Tóxico                               | -
+0093 | Gen 1 | Confusion                            | Confusión                            | 50
+0094 | Gen 1 | Psychic                              | Psíquico                             | 90
+0095 | Gen 1 | Hypnosis                             | Hipnosis                             | -
+0096 | Gen 1 | Meditate                             | Meditación                           | -
+0097 | Gen 1 | Agility                              | Agilidad                             | -
+0098 | Gen 1 | Quick Attack                         | Ataque Rápido                        | 40
+0099 | Gen 1 | Rage                                 | Furia                                | 20
+0100 | Gen 1 | Teleport                             | Teletransporte                       | -
+0101 | Gen 1 | Night Shade                          | Tinieblas                            | Varía
+0102 | Gen 1 | Mimic                                | Mimético                             | -
+0103 | Gen 1 | Screech                              | Chirrido                             | -
+0104 | Gen 1 | Double Team                          | Doble Equipo                         | -
+0105 | Gen 1 | Recover                              | Recuperación                         | -
+0106 | Gen 1 | Harden                               | Fortaleza                            | -
+0107 | Gen 1 | Minimize                             | Reducción                            | -
+0108 | Gen 1 | Smokescreen                          | Pantalla de Humo                     | -
+0109 | Gen 1 | Confuse Ray                          | Rayo Confuso                         | -
+0110 | Gen 1 | Withdraw                             | Refugio                              | -
+0111 | Gen 1 | Defense Curl                         | Rizo Defensa                         | -
+0112 | Gen 1 | Barrier                              | Barrera                              | -
+0113 | Gen 1 | Light Screen                         | Pantalla de Luz                      | -
+0114 | Gen 1 | Haze                                 | Niebla                               | -
+0115 | Gen 1 | Reflect                              | Reflejo                              | -
+0116 | Gen 1 | Focus Energy                         | Foco Energía                         | -
+0117 | Gen 1 | Bide                                 | Venganza                             | Varía
+0118 | Gen 1 | Metronome                            | Metrónomo                            | -
+0119 | Gen 1 | Mirror Move                          | Espejo                               | -
+0120 | Gen 1 | Self-Destruct                        | Autodestrucción                      | 200
+0121 | Gen 1 | Egg Bomb                             | Bomba Huevo                          | 100
+0122 | Gen 1 | Lick                                 | Lengüetazo                           | 30
+0123 | Gen 1 | Smog                                 | Polución                             | 30
+0124 | Gen 1 | Sludge                               | Residuos                             | 65
+0125 | Gen 1 | Bone Club                            | Hueso Palo                           | 65
+0126 | Gen 1 | Fire Blast                           | Llamarada                            | 110
+0127 | Gen 1 | Waterfall                            | Cascada                              | 80
+0128 | Gen 1 | Clamp                                | Tenaza                               | 35
+0129 | Gen 1 | Swift                                | Meteoros                             | 60
+0130 | Gen 1 | Skull Bash                           | Cabezazo                             | 130
+0131 | Gen 1 | Spike Cannon                         | Clavo Cañón                          | 20
+0132 | Gen 1 | Constrict                            | Restricción                          | 10
+0133 | Gen 1 | Amnesia                              | Amnesia                              | -
+0134 | Gen 1 | Kinesis                              | Kinético                             | -
+0135 | Gen 1 | Soft-Boiled                          | Ovocuración                          | -
+0136 | Gen 1 | High Jump Kick                       | Patada Salto Alta                    | 130
+0137 | Gen 1 | Glare                                | Deslumbrar                           | -
+0138 | Gen 1 | Dream Eater                          | Comesueños                           | 100
+0139 | Gen 1 | Poison Gas                           | Gas Venenoso                         | -
+0140 | Gen 1 | Barrage                              | Bombardeo                            | 15
+0141 | Gen 1 | Leech Life                           | Chupavidas                           | 80
+0142 | Gen 1 | Lovely Kiss                          | Beso Amoroso                         | -
+0143 | Gen 1 | Sky Attack                           | Ataque Aéreo                         | 140
+0144 | Gen 1 | Transform                            | Transformación                       | -
+0145 | Gen 1 | Bubble                               | Burbuja                              | 40
+0146 | Gen 1 | Dizzy Punch                          | Puño Mareo                           | 70
+0147 | Gen 1 | Spore                                | Espora                               | -
+0148 | Gen 1 | Flash                                | Destello                             | -
+0149 | Gen 1 | Psywave                              | Psicoonda                            | Varía
+0150 | Gen 1 | Splash                               | Salpicadura                          | -
+0151 | Gen 1 | Acid Armor                           | Armadura Ácida                       | -
+0152 | Gen 1 | Crabhammer                           | Martillazo                           | 100
+0153 | Gen 1 | Explosion                            | Explosión                            | 250
+0154 | Gen 1 | Fury Swipes                          | Golpes Furia                         | 18
+0155 | Gen 1 | Bonemerang                           | Huesomerang                          | 50
+0156 | Gen 1 | Rest                                 | Descanso                             | -
+0157 | Gen 1 | Rock Slide                           | Avalancha                            | 75
+0158 | Gen 1 | Hyper Fang                           | Hipercolmillo                        | 80
+0159 | Gen 1 | Sharpen                              | Afilar                               | -
+0160 | Gen 1 | Conversion                           | Conversión                           | -
+0161 | Gen 1 | Tri Attack                           | Triataque                            | 80
+0162 | Gen 1 | Super Fang                           | Superdiente                          | Varía
+0163 | Gen 1 | Slash                                | Cuchillada                           | 70
+0164 | Gen 1 | Substitute                           | Sustituto                            | -
+0165 | Gen 1 | Struggle                             | Forcejeo                             | 50
+0166 | Gen 2 | Sketch                               | Esquema                              | -
+0167 | Gen 2 | Triple Kick                          | Triple Patada                        | 10
+0168 | Gen 2 | Thief                                | Ladrón                               | 60
+0169 | Gen 2 | Spider Web                           | Telaraña                             | -
+0170 | Gen 2 | Mind Reader                          | Telépata                             | -
+0171 | Gen 2 | Nightmare                            | Pesadilla                            | -
+0172 | Gen 2 | Flame Wheel                          | Rueda Fuego                          | 60
+0173 | Gen 2 | Snore                                | Ronquido                             | 50
+0174 | Gen 2 | Curse                                | Maldición                            | -
+0175 | Gen 2 | Flail                                | Azote                                | Varía
+0176 | Gen 2 | Conversion 2                         | Conversión 2                         | -
+0177 | Gen 2 | Aeroblast                            | Aerochorro                           | 100
+0178 | Gen 2 | Cotton Spore                         | Esporagodón                          | -
+0179 | Gen 2 | Reversal                             | Inversión                            | Varía
+0180 | Gen 2 | Spite                                | Rencor                               | -
+0181 | Gen 2 | Powder Snow                          | Nieve Polvo                          | 40
+0182 | Gen 2 | Protect                              | Protección                           | -
+0183 | Gen 2 | Mach Punch                           | Ultrapuño                            | 40
+0184 | Gen 2 | Scary Face                           | Cara Susto                           | -
+0185 | Gen 2 | Feint Attack                         | Finta                                | 60
+0186 | Gen 2 | Sweet Kiss                           | Beso Dulce                           | -
+0187 | Gen 2 | Belly Drum                           | Tambor                               | -
+0188 | Gen 2 | Sludge Bomb                          | Bomba Lodo                           | 90
+0189 | Gen 2 | Mud-Slap                             | Bofetón Lodo                         | 20
+0190 | Gen 2 | Octazooka                            | Pulpocañón                           | 65
+0191 | Gen 2 | Spikes                               | Púas                                 | -
+0192 | Gen 2 | Zap Cannon                           | Electrocañón                         | 120
+0193 | Gen 2 | Foresight                            | Profecía                             | -
+0194 | Gen 2 | Destiny Bond                         | Mismo Destino                        | -
+0195 | Gen 2 | Perish Song                          | Canto Mortal                         | -
+0196 | Gen 2 | Icy Wind                             | Viento Hielo                         | 55
+0197 | Gen 2 | Detect                               | Detección                            | -
+0198 | Gen 2 | Bone Rush                            | Ataque Óseo                          | 30
+0199 | Gen 2 | Lock-On                              | Fijar Blanco                         | -
+0200 | Gen 2 | Outrage                              | Enfado                               | 120
+0201 | Gen 2 | Sandstorm                            | Tormenta de Arena                    | -
+0202 | Gen 2 | Giga Drain                           | Gigadrenado                          | 75
+0203 | Gen 2 | Endure                               | Aguante                              | -
+0204 | Gen 2 | Charm                                | Encanto                              | -
+0205 | Gen 2 | Rollout                              | Rodar                                | 30
+0206 | Gen 2 | False Swipe                          | Falso Tortazo                        | 40
+0207 | Gen 2 | Swagger                              | Fanfarronear                         | -
+0208 | Gen 2 | Milk Drink                           | Batido                               | -
+0209 | Gen 2 | Spark                                | Chispa                               | 65
+0210 | Gen 2 | Fury Cutter                          | Corte Furia                          | 40
+0211 | Gen 2 | Steel Wing                           | Ala de Acero                         | 70
+0212 | Gen 2 | Mean Look                            | Mal de Ojo                           | -
+0213 | Gen 2 | Attract                              | Atracción                            | -
+0214 | Gen 2 | Sleep Talk                           | Sonámbulo                            | -
+0215 | Gen 2 | Heal Bell                            | Cascabel Cura                        | -
+0216 | Gen 2 | Return                               | Retribución                          | Varía
+0217 | Gen 2 | Present                              | Presente                             | Varía
+0218 | Gen 2 | Frustration                          | Frustración                          | Varía
+0219 | Gen 2 | Safeguard                            | Velo Sagrado                         | -
+0220 | Gen 2 | Pain Split                           | Divide Dolor                         | -
+0221 | Gen 2 | Sacred Fire                          | Fuego Sagrado                        | 100
+0222 | Gen 2 | Magnitude                            | Magnitud                             | Varía
+0223 | Gen 2 | Dynamic Punch                        | Puño Dinámico                        | 100
+0224 | Gen 2 | Megahorn                             | Megacuerno                           | 120
+0225 | Gen 2 | Dragon Breath                        | Dragoaliento                         | 60
+0226 | Gen 2 | Baton Pass                           | Relevo                               | -
+0227 | Gen 2 | Encore                               | Otra Vez                             | -
+0228 | Gen 2 | Pursuit                              | Persecución                          | 40
+0229 | Gen 2 | Rapid Spin                           | Giro Rápido                          | 50
+0230 | Gen 2 | Sweet Scent                          | Dulce Aroma                          | -
+0231 | Gen 2 | Iron Tail                            | Cola Férrea                          | 100
+0232 | Gen 2 | Metal Claw                           | Garra Metal                          | 50
+0233 | Gen 2 | Vital Throw                          | Llave Vital                          | 70
+0234 | Gen 2 | Morning Sun                          | Sol Matinal                          | -
+0235 | Gen 2 | Synthesis                            | Fotosíntesis                         | -
+0236 | Gen 2 | Moonlight                            | Luz Lunar                            | -
+0237 | Gen 2 | Hidden Power                         | Poder Oculto                         | 60
+0238 | Gen 2 | Cross Chop                           | Tajo Cruzado                         | 100
+0239 | Gen 2 | Twister                              | Ciclón                               | 40
+0240 | Gen 2 | Rain Dance                           | Danza Lluvia                         | -
+0241 | Gen 2 | Sunny Day                            | Día Soleado                          | -
+0242 | Gen 2 | Crunch                               | Triturar                             | 80
+0243 | Gen 2 | Mirror Coat                          | Manto Espejo                         | Varía
+0244 | Gen 2 | Psych Up                             | Autosugestión                        | -
+0245 | Gen 2 | Extreme Speed                        | Velocidad Extrema                    | 80
+0246 | Gen 2 | Ancient Power                        | Poder Pasado                         | 60
+0247 | Gen 2 | Shadow Ball                          | Bola Sombra                          | 80
+0248 | Gen 2 | Future Sight                         | Premonición                          | 120
+0249 | Gen 2 | Rock Smash                           | Golpe Roca                           | 40
+0250 | Gen 2 | Whirlpool                            | Torbellino                           | 35
+0251 | Gen 2 | Beat Up                              | Paliza                               | Varía
+0252 | Gen 3 | Fake Out                             | Sorpresa                             | 40
+0253 | Gen 3 | Uproar                               | Alboroto                             | 90
+0254 | Gen 3 | Stockpile                            | Reserva                              | -
+0255 | Gen 3 | Spit Up                              | Escupir                              | Varía
+0256 | Gen 3 | Swallow                              | Tragar                               | -
+0257 | Gen 3 | Heat Wave                            | Onda Ígnea                           | 95
+0258 | Gen 3 | Hail                                 | Granizo                              | -
+0259 | Gen 3 | Torment                              | Tormento                             | -
+0260 | Gen 3 | Flatter                              | Camelo                               | -
+0261 | Gen 3 | Will-O-Wisp                          | Fuego Fatuo                          | -
+0262 | Gen 3 | Memento                              | Legado                               | -
+0263 | Gen 3 | Facade                               | Fachada                              | 70
+0264 | Gen 3 | Focus Punch                          | Puño Certero                         | 150
+0265 | Gen 3 | Smelling Salts                       | Estímulo                             | 70
+0266 | Gen 3 | Follow Me                            | Señuelo                              | -
+0267 | Gen 3 | Nature Power                         | Adaptación                           | -
+0268 | Gen 3 | Charge                               | Carga                                | -
+0269 | Gen 3 | Taunt                                | Mofa                                 | -
+0270 | Gen 3 | Helping Hand                         | Refuerzo                             | -
+0271 | Gen 3 | Trick                                | Truco                                | -
+0272 | Gen 3 | Role Play                            | Imitación                            | -
+0273 | Gen 3 | Wish                                 | Deseo                                | -
+0274 | Gen 3 | Assist                               | Ayuda                                | -
+0275 | Gen 3 | Ingrain                              | Arraigo                              | -
+0276 | Gen 3 | Superpower                           | Fuerza Bruta                         | 120
+0277 | Gen 3 | Magic Coat                           | Capa Mágica                          | -
+0278 | Gen 3 | Recycle                              | Reciclaje                            | -
+0279 | Gen 3 | Revenge                              | Desquite                             | 60
+0280 | Gen 3 | Brick Break                          | Demolición                           | 75
+0281 | Gen 3 | Yawn                                 | Bostezo                              | -
+0282 | Gen 3 | Knock Off                            | Desarme                              | 65
+0283 | Gen 3 | Endeavor                             | Esfuerzo                             | Varía
+0284 | Gen 3 | Eruption                             | Estallido                            | 150
+0285 | Gen 3 | Skill Swap                           | Intercambio                          | -
+0286 | Gen 3 | Imprison                             | Sellar                               | -
+0287 | Gen 3 | Refresh                              | Alivio                               | -
+0288 | Gen 3 | Grudge                               | Rabia                                | -
+0289 | Gen 3 | Snatch                               | Robo                                 | -
+0290 | Gen 3 | Secret Power                         | Daño Secreto                         | 70
+0291 | Gen 3 | Dive                                 | Buceo                                | 80
+0292 | Gen 3 | Arm Thrust                           | Empujón                              | 15
+0293 | Gen 3 | Camouflage                           | Camuflaje                            | -
+0294 | Gen 3 | Tail Glow                            | Luminicola                           | -
+0295 | Gen 3 | Luster Purge                         | Resplandor                           | 95
+0296 | Gen 3 | Mist Ball                            | Bola Neblina                         | 95
+0297 | Gen 3 | Feather Dance                        | Danza Pluma                          | -
+0298 | Gen 3 | Teeter Dance                         | Danza Caos                           | -
+0299 | Gen 3 | Blaze Kick                           | Patada Ígnea                         | 85
+0300 | Gen 3 | Mud Sport                            | Chapoteo Lodo                        | -
+0301 | Gen 3 | Ice Ball                             | Bola Hielo                           | 30
+0302 | Gen 3 | Needle Arm                           | Brazo Pincho                         | 60
+0303 | Gen 3 | Slack Off                            | Relajo                               | -
+0304 | Gen 3 | Hyper Voice                          | Vozarrón                             | 90
+0305 | Gen 3 | Poison Fang                          | Colmillo Veneno                      | 50
+0306 | Gen 3 | Crush Claw                           | Garra Brutal                         | 75
+0307 | Gen 3 | Blast Burn                           | Anillo Ígneo                         | 150
+0308 | Gen 3 | Hydro Cannon                         | Hidrocañón                           | 150
+0309 | Gen 3 | Meteor Mash                          | Puño Meteoro                         | 90
+0310 | Gen 3 | Astonish                             | Impresionar                          | 30
+0311 | Gen 3 | Weather Ball                         | Meteorobola                          | 50
+0312 | Gen 3 | Aromatherapy                         | Aromaterapia                         | -
+0313 | Gen 3 | Fake Tears                           | Llanto Falso                         | -
+0314 | Gen 3 | Air Cutter                           | Aire Afilado                         | 60
+0315 | Gen 3 | Overheat                             | Sofoco                               | 130
+0316 | Gen 3 | Odor Sleuth                          | Rastreo                              | -
+0317 | Gen 3 | Rock Tomb                            | Tumba Rocas                          | 60
+0318 | Gen 3 | Silver Wind                          | Viento Plata                         | 60
+0319 | Gen 3 | Metal Sound                          | Eco Metálico                         | -
+0320 | Gen 3 | Grass Whistle                        | Silbato                              | -
+0321 | Gen 3 | Tickle                               | Cosquillas                           | -
+0322 | Gen 3 | Cosmic Power                         | Masa Cósmica                         | -
+0323 | Gen 3 | Water Spout                          | Salpicar                             | 150
+0324 | Gen 3 | Signal Beam                          | Rayo Señal                           | 75
+0325 | Gen 3 | Shadow Punch                         | Puño Sombra                          | 60
+0326 | Gen 3 | Extrasensory                         | Paranormal                           | 80
+0327 | Gen 3 | Sky Uppercut                         | Gancho Alto                          | 85
+0328 | Gen 3 | Sand Tomb                            | Bucle Arena                          | 35
+0329 | Gen 3 | Sheer Cold                           | Frío Polar                           | -
+0330 | Gen 3 | Muddy Water                          | Agua Lodosa                          | 90
+0331 | Gen 3 | Bullet Seed                          | Semilladora                          | 25
+0332 | Gen 3 | Aerial Ace                           | Golpe Aéreo                          | 60
+0333 | Gen 3 | Icicle Spear                         | Carámbano                            | 25
+0334 | Gen 3 | Iron Defense                         | Defensa Férrea                       | -
+0335 | Gen 3 | Block                                | Bloqueo                              | -
+0336 | Gen 3 | Howl                                 | Aullido                              | -
+0337 | Gen 3 | Dragon Claw                          | Garra Dragón                         | 80
+0338 | Gen 3 | Frenzy Plant                         | Planta Feroz                         | 150
+0339 | Gen 3 | Bulk Up                              | Corpulencia                          | -
+0340 | Gen 3 | Bounce                               | Bote                                 | 85
+0341 | Gen 3 | Mud Shot                             | Disparo Lodo                         | 55
+0342 | Gen 3 | Poison Tail                          | Cola Veneno                          | 50
+0343 | Gen 3 | Covet                                | Antojo                               | 60
+0344 | Gen 3 | Volt Tackle                          | Placaje Eléctrico                    | 120
+0345 | Gen 3 | Magical Leaf                         | Hoja Mágica                          | 60
+0346 | Gen 3 | Water Sport                          | Hidrochorro                          | -
+0347 | Gen 3 | Calm Mind                            | Paz Mental                           | -
+0348 | Gen 3 | Leaf Blade                           | Hoja Aguda                           | 90
+0349 | Gen 3 | Dragon Dance                         | Danza Dragón                         | -
+0350 | Gen 3 | Rock Blast                           | Pedrada                              | 25
+0351 | Gen 3 | Shock Wave                           | Onda Voltio                          | 60
+0352 | Gen 3 | Water Pulse                          | Hidropulso                           | 60
+0353 | Gen 3 | Doom Desire                          | Deseo Oculto                         | 140
+0354 | Gen 3 | Psycho Boost                         | Psicoataque                          | 140
+0355 | Gen 4 | Roost                                | Respiro                              | -
+0356 | Gen 4 | Gravity                              | Gravedad                             | -
+0357 | Gen 4 | Miracle Eye                          | Gran Ojo                             | -
+0358 | Gen 4 | Wake-Up Slap                         | Espabila                             | 70
+0359 | Gen 4 | Hammer Arm                           | Machada                              | 100
+0360 | Gen 4 | Gyro Ball                            | Giro Bola                            | Varía
+0361 | Gen 4 | Healing Wish                         | Deseo Cura                           | -
+0362 | Gen 4 | Brine                                | Salmuera                             | 65
+0363 | Gen 4 | Natural Gift                         | Don Natural                          | Varía
+0364 | Gen 4 | Feint                                | Amago                                | 30
+0365 | Gen 4 | Pluck                                | Picoteo                              | 60
+0366 | Gen 4 | Tailwind                             | Viento Afín                          | -
+0367 | Gen 4 | Acupressure                          | Acupresión                           | -
+0368 | Gen 4 | Metal Burst                          | Represión                            | Varía
+0369 | Gen 4 | U-turn                               | Ida y Vuelta                         | 70
+0370 | Gen 4 | Close Combat                         | A Bocajarro                          | 120
+0371 | Gen 4 | Payback                              | Vendetta                             | 50
+0372 | Gen 4 | Assurance                            | Buena Baza                           | 60
+0373 | Gen 4 | Embargo                              | Embargo                              | -
+0374 | Gen 4 | Fling                                | Lanzamiento                          | Varía
+0375 | Gen 4 | Psycho Shift                         | Psicocambio                          | -
+0376 | Gen 4 | Trump Card                           | As Oculto                            | Varía
+0377 | Gen 4 | Heal Block                           | Anticura                             | -
+0378 | Gen 4 | Wring Out                            | Estrujón                             | Varía
+0379 | Gen 4 | Power Trick                          | Truco Fuerza                         | -
+0380 | Gen 4 | Gastro Acid                          | Bilis                                | -
+0381 | Gen 4 | Lucky Chant                          | Conjuro                              | -
+0382 | Gen 4 | Me First                             | Yo Primero                           | -
+0383 | Gen 4 | Copycat                              | Copión                               | -
+0384 | Gen 4 | Power Swap                           | Cambiafuerza                         | -
+0385 | Gen 4 | Guard Swap                           | Cambiadefensa                        | -
+0386 | Gen 4 | Punishment                           | Castigo                              | Varía
+0387 | Gen 4 | Last Resort                          | Última Baza                          | 140
+0388 | Gen 4 | Worry Seed                           | Abatidoras                           | -
+0389 | Gen 4 | Sucker Punch                         | Golpe Bajo                           | 70
+0390 | Gen 4 | Toxic Spikes                         | Púas Tóxicas                         | -
+0391 | Gen 4 | Heart Swap                           | Cambiaalmas                          | -
+0392 | Gen 4 | Aqua Ring                            | Acua Aro                             | -
+0393 | Gen 4 | Magnet Rise                          | Levitón                              | -
+0394 | Gen 4 | Flare Blitz                          | Envite Ígneo                         | 120
+0395 | Gen 4 | Force Palm                           | Palmeo                               | 60
+0396 | Gen 4 | Aura Sphere                          | Esfera Aural                         | 80
+0397 | Gen 4 | Rock Polish                          | Pulimento                            | -
+0398 | Gen 4 | Poison Jab                           | Puya Nociva                          | 80
+0399 | Gen 4 | Dark Pulse                           | Pulso Umbrío                         | 80
+0400 | Gen 4 | Night Slash                          | Tajo Umbrío                          | 70
+0401 | Gen 4 | Aqua Tail                            | Acua Cola                            | 90
+0402 | Gen 4 | Seed Bomb                            | Bomba Germen                         | 80
+0403 | Gen 4 | Air Slash                            | Tajo Aéreo                           | 75
+0404 | Gen 4 | X-Scissor                            | Tijera X                             | 80
+0405 | Gen 4 | Bug Buzz                             | Zumbido                              | 90
+0406 | Gen 4 | Dragon Pulse                         | Pulso Dragón                         | 85
+0407 | Gen 4 | Dragon Rush                          | Carga Dragón                         | 100
+0408 | Gen 4 | Power Gem                            | Joya de Luz                          | 80
+0409 | Gen 4 | Drain Punch                          | Puño Drenaje                         | 75
+0410 | Gen 4 | Vacuum Wave                          | Onda Vacío                           | 40
+0411 | Gen 4 | Focus Blast                          | Onda Certera                         | 120
+0412 | Gen 4 | Energy Ball                          | Energibola                           | 90
+0413 | Gen 4 | Brave Bird                           | Pájaro Osado                         | 120
+0414 | Gen 4 | Earth Power                          | Tierra Viva                          | 90
+0415 | Gen 4 | Switcheroo                           | Trapicheo                            | -
+0416 | Gen 4 | Giga Impact                          | Gigaimpacto                          | 150
+0417 | Gen 4 | Nasty Plot                           | Maquinación                          | -
+0418 | Gen 4 | Bullet Punch                         | Puño Bala                            | 40
+0419 | Gen 4 | Avalanche                            | Alud                                 | 60
+0420 | Gen 4 | Ice Shard                            | Esquirla Helada                      | 40
+0421 | Gen 4 | Shadow Claw                          | Garra Umbría                         | 70
+0422 | Gen 4 | Thunder Fang                         | Colmillo Rayo                        | 65
+0423 | Gen 4 | Ice Fang                             | Colmillo Hielo                       | 65
+0424 | Gen 4 | Fire Fang                            | Colmillo Ígneo                       | 65
+0425 | Gen 4 | Shadow Sneak                         | Sombra Vil                           | 40
+0426 | Gen 4 | Mud Bomb                             | Bomba Fango                          | 65
+0427 | Gen 4 | Psycho Cut                           | Psicocorte                           | 70
+0428 | Gen 4 | Zen Headbutt                         | Cabezazo Zen                         | 80
+0429 | Gen 4 | Mirror Shot                          | Disparo Espejo                       | 65
+0430 | Gen 4 | Flash Cannon                         | Cañón Resplandor                     | 80
+0431 | Gen 4 | Rock Climb                           | Treparrocas                          | 90
+0432 | Gen 4 | Defog                                | Despejar                             | -
+0433 | Gen 4 | Trick Room                           | Espacio Raro                         | -
+0434 | Gen 4 | Draco Meteor                         | Cometa Draco                         | 130
+0435 | Gen 4 | Discharge                            | Chispazo                             | 80
+0436 | Gen 4 | Lava Plume                           | Humareda                             | 80
+0437 | Gen 4 | Leaf Storm                           | Lluevehojas                          | 130
+0438 | Gen 4 | Power Whip                           | Latigazo                             | 120
+0439 | Gen 4 | Rock Wrecker                         | Romperrocas                          | 150
+0440 | Gen 4 | Cross Poison                         | Veneno X                             | 70
+0441 | Gen 4 | Gunk Shot                            | Lanzamugre                           | 120
+0442 | Gen 4 | Iron Head                            | Cabeza de Hierro                     | 80
+0443 | Gen 4 | Magnet Bomb                          | Bomba Imán                           | 60
+0444 | Gen 4 | Stone Edge                           | Roca Afilada                         | 100
+0445 | Gen 4 | Captivate                            | Seducción                            | -
+0446 | Gen 4 | Stealth Rock                         | Trampa Rocas                         | -
+0447 | Gen 4 | Grass Knot                           | Hierba Lazo                          | Varía
+0448 | Gen 4 | Chatter                              | Cháchara                             | 65
+0449 | Gen 4 | Judgment                             | Sentencia                            | 100
+0450 | Gen 4 | Bug Bite                             | Picadura                             | 60
+0451 | Gen 4 | Charge Beam                          | Rayo Carga                           | 50
+0452 | Gen 4 | Wood Hammer                          | Mazazo                               | 120
+0453 | Gen 4 | Aqua Jet                             | Acua Jet                             | 40
+0454 | Gen 4 | Attack Order                         | Al Ataque                            | 90
+0455 | Gen 4 | Defend Order                         | A Defender                           | -
+0456 | Gen 4 | Heal Order                           | Auxilio                              | -
+0457 | Gen 4 | Head Smash                           | Testarazo                            | 150
+0458 | Gen 4 | Double Hit                           | Doble Golpe                          | 35
+0459 | Gen 4 | Roar of Time                         | Distorsión                           | 150
+0460 | Gen 4 | Spacial Rend                         | Corte Vacío                          | 100
+0461 | Gen 4 | Lunar Dance                          | Danza Lunar                          | -
+0462 | Gen 4 | Crush Grip                           | Agarrón                              | Varía
+0463 | Gen 4 | Magma Storm                          | Lluvia Ígnea                         | 100
+0464 | Gen 4 | Dark Void                            | Brecha Negra                         | -
+0465 | Gen 4 | Seed Flare                           | Fulgor Semilla                       | 120
+0466 | Gen 4 | Ominous Wind                         | Viento Aciago                        | 60
+0467 | Gen 4 | Shadow Force                         | Golpe Umbrío                         | 120
+0468 | Gen 5 | Hone Claws                           | Afilagarras                          | -
+0469 | Gen 5 | Wide Guard                           | Vasta Guardia                        | -
+0470 | Gen 5 | Guard Split                          | Isoguardia                           | -
+0471 | Gen 5 | Power Split                          | Isofuerza                            | -
+0472 | Gen 5 | Wonder Room                          | Zona Extraña                         | -
+0473 | Gen 5 | Psyshock                             | Psicocarga                           | 80
+0474 | Gen 5 | Venoshock                            | Carga Tóxica                         | 65
+0475 | Gen 5 | Autotomize                           | Aligerar                             | -
+0476 | Gen 5 | Rage Powder                          | Polvo Ira                            | -
+0477 | Gen 5 | Telekinesis                          | Telequinesis                         | -
+0478 | Gen 5 | Magic Room                           | Zona Mágica                          | -
+0479 | Gen 5 | Smack Down                           | Antiaéreo                            | 50
+0480 | Gen 5 | Storm Throw                          | Llave Corsé                          | 60
+0481 | Gen 5 | Flame Burst                          | Pirotecnia                           | 70
+0482 | Gen 5 | Sludge Wave                          | Onda Tóxica                          | 95
+0483 | Gen 5 | Quiver Dance                         | Danza Aleteo                         | -
+0484 | Gen 5 | Heavy Slam                           | Cuerpo Pesado                        | Varía
+0485 | Gen 5 | Synchronoise                         | Sincrorruido                         | 120
+0486 | Gen 5 | Electro Ball                         | Bola Voltio                          | Varía
+0487 | Gen 5 | Soak                                 | Empapar                              | -
+0488 | Gen 5 | Flame Charge                         | Nitrocarga                           | 50
+0489 | Gen 5 | Coil                                 | Enrosque                             | -
+0490 | Gen 5 | Low Sweep                            | Puntapié                             | 65
+0491 | Gen 5 | Acid Spray                           | Bomba Ácida                          | 40
+0492 | Gen 5 | Foul Play                            | Juego Sucio                          | 95
+0493 | Gen 5 | Simple Beam                          | Onda Simple                          | -
+0494 | Gen 5 | Entrainment                          | Danza Amiga                          | -
+0495 | Gen 5 | After You                            | Cede Paso                            | -
+0496 | Gen 5 | Round                                | Canon                                | 60
+0497 | Gen 5 | Echoed Voice                         | Eco Voz                              | 40
+0498 | Gen 5 | Chip Away                            | Guardia Baja                         | 70
+0499 | Gen 5 | Clear Smog                           | Niebla Clara                         | 50
+0500 | Gen 5 | Stored Power                         | Poder Reserva                        | 20
+0501 | Gen 5 | Quick Guard                          | Anticipo                             | -
+0502 | Gen 5 | Ally Switch                          | Cambio de Banda                      | -
+0503 | Gen 5 | Scald                                | Escaldar                             | 80
+0504 | Gen 5 | Shell Smash                          | Rompecoraza                          | -
+0505 | Gen 5 | Heal Pulse                           | Pulso Cura                           | -
+0506 | Gen 5 | Hex                                  | Infortunio                           | 65
+0507 | Gen 5 | Sky Drop                             | Caída Libre                          | 60
+0508 | Gen 5 | Shift Gear                           | Cambio de Marcha                     | -
+0509 | Gen 5 | Circle Throw                         | Llave Giro                           | 60
+0510 | Gen 5 | Incinerate                           | Calcinación                          | 60
+0511 | Gen 5 | Quash                                | Último Lugar                         | -
+0512 | Gen 5 | Acrobatics                           | Acróbata                             | 55
+0513 | Gen 5 | Reflect Type                         | Clonatipo                            | -
+0514 | Gen 5 | Retaliate                            | Represalia                           | 70
+0515 | Gen 5 | Final Gambit                         | Sacrificio                           | Varía
+0516 | Gen 5 | Bestow                               | Ofrenda                              | -
+0517 | Gen 5 | Inferno                              | Infierno                             | 100
+0518 | Gen 5 | Water Pledge                         | Voto Agua                            | 80
+0519 | Gen 5 | Fire Pledge                          | Voto Fuego                           | 80
+0520 | Gen 5 | Grass Pledge                         | Voto Planta                          | 80
+0521 | Gen 5 | Volt Switch                          | Voltiocambio                         | 70
+0522 | Gen 5 | Struggle Bug                         | Estoicismo                           | 50
+0523 | Gen 5 | Bulldoze                             | Terratemblor                         | 60
+0524 | Gen 5 | Frost Breath                         | Vaho Gélido                          | 60
+0525 | Gen 5 | Dragon Tail                          | Cola Dragón                          | 60
+0526 | Gen 5 | Work Up                              | Avivar                               | -
+0527 | Gen 5 | Electroweb                           | Electrotela                          | 55
+0528 | Gen 5 | Wild Charge                          | Voltio Cruel                         | 90
+0529 | Gen 5 | Drill Run                            | Taladradora                          | 80
+0530 | Gen 5 | Dual Chop                            | Golpe Bis                            | 40
+0531 | Gen 5 | Heart Stamp                          | Arrumaco                             | 60
+0532 | Gen 5 | Horn Leech                           | Asta Drenaje                         | 75
+0533 | Gen 5 | Sacred Sword                         | Espada Santa                         | 90
+0534 | Gen 5 | Razor Shell                          | Concha Filo                          | 75
+0535 | Gen 5 | Heat Crash                           | Golpe Calor                          | Varía
+0536 | Gen 5 | Leaf Tornado                         | Ciclón de Hojas                      | 65
+0537 | Gen 5 | Steamroller                          | Rodillo de Púas                      | 65
+0538 | Gen 5 | Cotton Guard                         | Rizo Algodón                         | -
+0539 | Gen 5 | Night Daze                           | Pulso Noche                          | 90
+0540 | Gen 5 | Psystrike                            | Onda Mental                          | 100
+0541 | Gen 5 | Tail Slap                            | Plumerazo                            | 25
+0542 | Gen 5 | Hurricane                            | Vendaval                             | 110
+0543 | Gen 5 | Head Charge                          | Ariete                               | 120
+0544 | Gen 5 | Gear Grind                           | Rueda Doble                          | 60
+0545 | Gen 5 | Searing Shot                         | Bomba Ígnea                          | 100
+0546 | Gen 5 | Techno Blast                         | Tecno Shock                          | 120
+0547 | Gen 5 | Relic Song                           | Canto Arcaico                        | 75
+0548 | Gen 5 | Secret Sword                         | Sable Místico                        | 85
+0549 | Gen 5 | Glaciate                             | Mundo Gélido                         | 65
+0550 | Gen 5 | Bolt Strike                          | Ataque Fulgor                        | 130
+0551 | Gen 5 | Blue Flare                           | Llama Azul                           | 130
+0552 | Gen 5 | Fiery Dance                          | Danza Llama                          | 80
+0553 | Gen 5 | Freeze Shock                         | Rayo Gélido                          | 140
+0554 | Gen 5 | Ice Burn                             | Llama Gélida                         | 140
+0555 | Gen 5 | Snarl                                | Alarido                              | 55
+0556 | Gen 5 | Icicle Crash                         | Chuzos                               | 85
+0557 | Gen 5 | V-create                             | V de Fuego                           | 180
+0558 | Gen 5 | Fusion Flare                         | Llama Fusión                         | 100
+0559 | Gen 5 | Fusion Bolt                          | Rayo Fusión                          | 100
+0560 | Gen 6 | Flying Press                         | Plancha Voladora                     | 100
+0561 | Gen 6 | Mat Block                            | Escudo Tatami                        | -
+0562 | Gen 6 | Belch                                | Eructo                               | 120
+0563 | Gen 6 | Rototiller                           | Fertilizante                         | -
+0564 | Gen 6 | Sticky Web                           | Red Viscosa                          | -
+0565 | Gen 6 | Fell Stinger                         | Aguijón Letal                        | 50
+0566 | Gen 6 | Phantom Force                        | Golpe Fantasma                       | 90
+0567 | Gen 6 | Trick-or-Treat                       | Halloween                            | -
+0568 | Gen 6 | Noble Roar                           | Rugido de Guerra                     | -
+0569 | Gen 6 | Ion Deluge                           | Cortina Plasma                       | -
+0570 | Gen 6 | Parabolic Charge                     | Carga Parábola                       | 65
+0571 | Gen 6 | Forest's Curse                       | Condena Silvana                      | -
+0572 | Gen 6 | Petal Blizzard                       | Tormenta Floral                      | 90
+0573 | Gen 6 | Freeze-Dry                           | Liofilización                        | 70
+0574 | Gen 6 | Disarming Voice                      | Voz Cautivadora                      | 40
+0575 | Gen 6 | Parting Shot                         | Última Palabra                       | -
+0576 | Gen 6 | Topsy-Turvy                          | Reversión                            | -
+0577 | Gen 6 | Draining Kiss                        | Beso Drenaje                         | 50
+0578 | Gen 6 | Crafty Shield                        | Truco Defensa                        | -
+0579 | Gen 6 | Flower Shield                        | Defensa Floral                       | -
+0580 | Gen 6 | Grassy Terrain                       | Campo de Hierba                      | -
+0581 | Gen 6 | Misty Terrain                        | Campo de Niebla                      | -
+0582 | Gen 6 | Electrify                            | Electrificación                      | -
+0583 | Gen 6 | Play Rough                           | Carantoña                            | 90
+0584 | Gen 6 | Fairy Wind                           | Viento Feérico                       | 40
+0585 | Gen 6 | Moonblast                            | Fuerza Lunar                         | 95
+0586 | Gen 6 | Boomburst                            | Estruendo                            | 140
+0587 | Gen 6 | Fairy Lock                           | Cerrojo Feérico                      | -
+0588 | Gen 6 | King's Shield                        | Escudo Real                          | -
+0589 | Gen 6 | Play Nice                            | Camaradería                          | -
+0590 | Gen 6 | Confide                              | Confidencia                          | -
+0591 | Gen 6 | Diamond Storm                        | Tormenta de Diamantes                | 100
+0592 | Gen 6 | Steam Eruption                       | Chorro de Vapor                      | 110
+0593 | Gen 6 | Hyperspace Hole                      | Paso Dimensional                     | 80
+0594 | Gen 6 | Water Shuriken                       | Shuriken de Agua                     | 15
+0595 | Gen 6 | Mystical Fire                        | Llama Embrujada                      | 75
+0596 | Gen 6 | Spiky Shield                         | Barrera Espinosa                     | -
+0597 | Gen 6 | Aromatic Mist                        | Niebla Aromática                     | -
+0598 | Gen 6 | Eerie Impulse                        | Onda Anómala                         | -
+0599 | Gen 6 | Venom Drench                         | Trampa Venenosa                      | -
+0600 | Gen 6 | Powder                               | Polvo Explosivo                      | -
+0601 | Gen 6 | Geomancy                             | Geocontrol                           | -
+0602 | Gen 6 | Magnetic Flux                        | Aura Magnética                       | -
+0603 | Gen 6 | Happy Hour                           | Paga Extra                           | -
+0604 | Gen 6 | Electric Terrain                     | Campo Eléctrico                      | -
+0605 | Gen 6 | Dazzling Gleam                       | Brillo Mágico                        | 80
+0606 | Gen 6 | Celebrate                            | Celebración                          | -
+0607 | Gen 6 | Hold Hands                           | Manos Juntas                         | -
+0608 | Gen 6 | Baby-Doll Eyes                       | Ojitos Tiernos                       | -
+0609 | Gen 6 | Nuzzle                               | Moflete Estático                     | 20
+0610 | Gen 6 | Hold Back                            | Clemencia                            | 40
+0611 | Gen 6 | Infestation                          | Acoso                                | 20
+0612 | Gen 6 | Power-Up Punch                       | Puño Incremento                      | 40
+0613 | Gen 6 | Oblivion Wing                        | Ala Mortífera                        | 80
+0614 | Gen 6 | Thousand Arrows                      | Mil Flechas                          | 90
+0615 | Gen 6 | Thousand Waves                       | Mil Temblores                        | 90
+0616 | Gen 6 | Land's Wrath                         | Fuerza Telúrica                      | 90
+0617 | Gen 6 | Light of Ruin                        | Luz Aniquiladora                     | 140
+0618 | Gen 6 | Origin Pulse                         | Pulso Primigenio                     | 110
+0619 | Gen 6 | Precipice Blades                     | Filo del Abismo                      | 120
+0620 | Gen 6 | Dragon Ascent                        | Ascenso Draco                        | 120
+0621 | Gen 6 | Hyperspace Fury                      | Cerco Dimensión                      | 100
+0622 | Gen 7 | Breakneck Blitz                      | Carrera Arrolladora                  | Varía
+0624 | Gen 7 | All-Out Pummeling                    | Ráfaga Demoledora                    | Varía
+0626 | Gen 7 | Supersonic Skystrike                 | Picado Supersónico                   | Varía
+0628 | Gen 7 | Acid Downpour                        | Diluvio Corrosivo                    | Varía
+0630 | Gen 7 | Tectonic Rage                        | Barrena Telúrica                     | Varía
+0632 | Gen 7 | Continental Crush                    | Aplastamiento Gigalítico             | Varía
+0634 | Gen 7 | Savage Spin-Out                      | Guadaña Sedosa                       | Varía
+0636 | Gen 7 | Never-Ending Nightmare               | Presa Espectral                      | Varía
+0638 | Gen 7 | Corkscrew Crash                      | Hélice Trepanadora                   | Varía
+0640 | Gen 7 | Inferno Overdrive                    | Hecatombe Pírica                     | Varía
+0642 | Gen 7 | Hydro Vortex                         | Hidrovórtice Abisal                  | Varía
+0644 | Gen 7 | Bloom Doom                           | Megatón Floral                       | Varía
+0646 | Gen 7 | Gigavolt Havoc                       | Gigavoltio Destructor                | Varía
+0648 | Gen 7 | Shattered Psyche                     | Disruptor Psíquico                   | Varía
+0650 | Gen 7 | Subzero Slammer                      | Crioaliento Despiadado               | Varía
+0652 | Gen 7 | Devastating Drake                    | Dracoaliento Devastador              | Varía
+0654 | Gen 7 | Black Hole Eclipse                   | Agujero Negro Aniquilador            | Varía
+0656 | Gen 7 | Twinkle Tackle                       | Arrumaco Sideral                     | Varía
+0658 | Gen 7 | Catastropika                         | Pikavoltio Letal                     | 210
+0659 | Gen 7 | Shore Up                             | Recogearena                          | -
+0660 | Gen 7 | First Impression                     | Escaramuza                           | 100
+0661 | Gen 7 | Baneful Bunker                       | Búnker                               | -
+0662 | Gen 7 | Spirit Shackle                       | Puntada Sombría                      | 90
+0663 | Gen 7 | Darkest Lariat                       | Lariat Oscuro                        | 85
+0664 | Gen 7 | Sparkling Aria                       | Aria Burbuja                         | 90
+0665 | Gen 7 | Ice Hammer                           | Martillo Hielo                       | 100
+0666 | Gen 7 | Floral Healing                       | Cura Floral                          | -
+0667 | Gen 7 | High Horsepower                      | Fuerza Equina                        | 95
+0668 | Gen 7 | Strength Sap                         | Absorbefuerza                        | -
+0669 | Gen 7 | Solar Blade                          | Cuchilla Solar                       | 125
+0670 | Gen 7 | Leafage                              | Follaje                              | 40
+0671 | Gen 7 | Spotlight                            | Foco                                 | -
+0672 | Gen 7 | Toxic Thread                         | Hilo Venenoso                        | -
+0673 | Gen 7 | Laser Focus                          | Aguzar                               | -
+0674 | Gen 7 | Gear Up                              | Piñón Auxiliar                       | -
+0675 | Gen 7 | Throat Chop                          | Golpe Mordaza                        | 80
+0676 | Gen 7 | Pollen Puff                          | Bola de Polen                        | 90
+0677 | Gen 7 | Anchor Shot                          | Anclaje                              | 90
+0678 | Gen 7 | Psychic Terrain                      | Campo Psíquico                       | -
+0679 | Gen 7 | Lunge                                | Plancha                              | 80
+0680 | Gen 7 | Fire Lash                            | Látigo Ígneo                         | 90
+0681 | Gen 7 | Power Trip                           | Chulería                             | 20
+0682 | Gen 7 | Burn Up                              | Llama Final                          | 130
+0683 | Gen 7 | Speed Swap                           | Cambiavelocidad                      | -
+0684 | Gen 7 | Smart Strike                         | Cuerno Certero                       | 70
+0685 | Gen 7 | Purify                               | Purificación                         | -
+0686 | Gen 7 | Revelation Dance                     | Danza Despertar                      | 100
+0687 | Gen 7 | Core Enforcer                        | Núcleo Castigo                       | 100
+0688 | Gen 7 | Trop Kick                            | Patada Tropical                      | 85
+0689 | Gen 7 | Instruct                             | Mandato                              | -
+0690 | Gen 7 | Beak Blast                           | Pico Cañón                           | 120
+0691 | Gen 7 | Clanging Scales                      | Fragor Escamas                       | 110
+0692 | Gen 7 | Dragon Hammer                        | Martillo Dragón                      | 100
+0693 | Gen 7 | Brutal Swing                         | Giro Vil                             | 60
+0694 | Gen 7 | Aurora Veil                          | Velo Aurora                          | -
+0695 | Gen 7 | Sinister Arrow Raid                  | Aluvión de Flechas Sombrías          | 180
+0696 | Gen 7 | Malicious Moonsault                  | Hiperplancha Oscura                  | 180
+0697 | Gen 7 | Oceanic Operetta                     | Sinfonía de la Diva Marina           | 195
+0698 | Gen 7 | Guardian of Alola                    | Cólera del Guardián                  | -
+0699 | Gen 7 | Soul-Stealing 7-Star Strike          | Constelación Robaalmas               | 195
+0700 | Gen 7 | Stoked Sparksurfer                   | Surfeo Galvánico                     | 175
+0701 | Gen 7 | Pulverizing Pancake                  | Arrojo Intempestivo                  | 210
+0702 | Gen 7 | Extreme Evoboost                     | Novena Potencia                      | -
+0703 | Gen 7 | Genesis Supernova                    | Supernova Original                   | 185
+0704 | Gen 7 | Shell Trap                           | Coraza Trampa                        | 150
+0705 | Gen 7 | Fleur Cannon                         | Cañón Floral                         | 130
+0706 | Gen 7 | Psychic Fangs                        | Psicocolmillo                        | 85
+0707 | Gen 7 | Stomping Tantrum                     | Pataleta                             | 75
+0708 | Gen 7 | Shadow Bone                          | Hueso Sombrío                        | 85
+0709 | Gen 7 | Accelerock                           | Roca Veloz                           | 40
+0710 | Gen 7 | Liquidation                          | Hidroariete                          | 85
+0711 | Gen 7 | Prismatic Laser                      | Láser Prisma                         | 160
+0712 | Gen 7 | Spectral Thief                       | Robasombra                           | 90
+0713 | Gen 7 | Sunsteel Strike                      | Meteoimpacto                         | 100
+0714 | Gen 7 | Moongeist Beam                       | Rayo Umbrío                          | 100
+0715 | Gen 7 | Tearful Look                         | Ojos Llorosos                        | -
+0716 | Gen 7 | Zing Zap                             | Electropunzada                       | 80
+0717 | Gen 7 | Nature's Madness                     | Furia Natural                        | -
+0718 | Gen 7 | Multi-Attack                         | Multiataque                          | 120
+0719 | Gen 7 | 10,000,000 Volt Thunderbolt          | Gigarrayo Fulminante                 | 195
+0720 | Gen 7 | Mind Blown                           | Cabeza Sorpresa                      | 150
+0721 | Gen 7 | Plasma Fists                         | Puños Plasma                         | 100
+0722 | Gen 7 | Photon Geyser                        | Géiser Fotónico                      | 100
+0723 | Gen 7 | Light That Burns the Sky             | Fotodestrucción Apocalíptica         | 200
+0724 | Gen 7 | Searing Sunraze Smash                | Embestida Solar                      | 200
+0725 | Gen 7 | Menacing Moonraze Maelstrom          | Deflagración Lunar                   | 200
+0726 | Gen 7 | Let's Snuggle Forever                | Somanta Amistosa                     | 190
+0727 | Gen 7 | Splintered Stormshards               | Tempestad Rocosa                     | 190
+0728 | Gen 7 | Clangorous Soulblaze                 | Estruendo Implacable                 | 185
+0729 | Gen 7 | Zippy Zap                            | Pikaturbo                            | 50
+0730 | Gen 7 | Splishy Splash                       | Salpikasurf                          | 90
+0731 | Gen 7 | Floaty Fall                          | Pikapicado                           | 90
+0732 | Gen 7 | Pika Papow                           | Pikatormenta                         | Varía
+0733 | Gen 7 | Bouncy Bubble                        | Vapodrenaje                          | 90
+0734 | Gen 7 | Buzzy Buzz                           | Joltioparálisis                      | 90
+0735 | Gen 7 | Sizzly Slide                         | Flarembestida                        | 90
+0736 | Gen 7 | Glitzy Glow                          | Espeaura                             | 90
+0737 | Gen 7 | Baddy Bad                            | Umbreozona                           | 90
+0738 | Gen 7 | Sappy Seed                           | Leafitobombas                        | 90
+0739 | Gen 7 | Freezy Frost                         | Glaceoprisma                         | 90
+0740 | Gen 7 | Sparkly Swirl                        | Sylveotornado                        | 90
+0741 | Gen 7 | Veevee Volley                        | Eevimpacto                           | Varía
+0742 | Gen 7 | Double Iron Bash                     | Ferropuño Doble                      | 60
+0743 | Gen 8 | Max Guard                            | Maxibarrera                          | -
+0744 | Gen 8 | Dynamax Cannon                       | Cañón Dinamax                        | 100
+0745 | Gen 8 | Snipe Shot                           | Disparo Certero                      | 85
+0746 | Gen 8 | Jaw Lock                             | Presa Maxilar                        | 80
+0747 | Gen 8 | Stuff Cheeks                         | Atiborramiento                       | -
+0748 | Gen 8 | No Retreat                           | Bastión Final                        | -
+0749 | Gen 8 | Tar Shot                             | Alquitranazo                         | -
+0750 | Gen 8 | Magic Powder                         | Polvo Mágico                         | -
+0751 | Gen 8 | Dragon Darts                         | Dracoflechas                         | 50
+0752 | Gen 8 | Teatime                              | Hora del Té                          | -
+0753 | Gen 8 | Octolock                             | Octopresa                            | -
+0754 | Gen 8 | Bolt Beak                            | Electropico                          | 80
+0755 | Gen 8 | Fishious Rend                        | Branquibocado                        | 80
+0756 | Gen 8 | Court Change                         | Cambio de Cancha                     | -
+0757 | Gen 8 | Max Flare                            | Maxignición                          | Varía
+0758 | Gen 8 | Max Flutterby                        | Maxinsecto                           | Varía
+0759 | Gen 8 | Max Lightning                        | Maxitormenta                         | Varía
+0760 | Gen 8 | Max Strike                           | Maxiataque                           | Varía
+0761 | Gen 8 | Max Knuckle                          | Maxipuño                             | Varía
+0762 | Gen 8 | Max Phantasm                         | Maxiespectro                         | Varía
+0763 | Gen 8 | Max Hailstorm                        | Maxihelada                           | Varía
+0764 | Gen 8 | Max Ooze                             | Maxiácido                            | Varía
+0765 | Gen 8 | Max Geyser                           | Maxichorro                           | Varía
+0766 | Gen 8 | Max Airstream                        | Maxiciclón                           | Varía
+0767 | Gen 8 | Max Starfall                         | Maxiestela                           | Varía
+0768 | Gen 8 | Max Wyrmwind                         | Maxidraco                            | Varía
+0769 | Gen 8 | Max Mindstorm                        | Maxionda                             | Varía
+0770 | Gen 8 | Max Rockfall                         | Maxilito                             | Varía
+0771 | Gen 8 | Max Quake                            | Maxitemblor                          | Varía
+0772 | Gen 8 | Max Darkness                         | Maxisombra                           | Varía
+0773 | Gen 8 | Max Overgrowth                       | Maxiflora                            | Varía
+0774 | Gen 8 | Max Steelspike                       | Maximetal                            | Varía
+0775 | Gen 8 | Clangorous Soul                      | Estruendo Escama                     | -
+0776 | Gen 8 | Body Press                           | Plancha Corporal                     | 80
+0777 | Gen 8 | Decorate                             | Decoración                           | -
+0778 | Gen 8 | Drum Beating                         | Batería Asalto                       | 80
+0779 | Gen 8 | Snap Trap                            | Cepo                                 | 35
+0780 | Gen 8 | Pyro Ball                            | Balón Ígneo                          | 120
+0781 | Gen 8 | Behemoth Blade                       | Tajo Supremo                         | 100
+0782 | Gen 8 | Behemoth Bash                        | Embate Supremo                       | 100
+0783 | Gen 8 | Aura Wheel                           | Rueda Aural                          | 110
+0784 | Gen 8 | Breaking Swipe                       | Vasto Impacto                        | 60
+0785 | Gen 8 | Branch Poke                          | Punzada Rama                         | 40
+0786 | Gen 8 | Overdrive                            | Amplificador                         | 80
+0787 | Gen 8 | Apple Acid                           | Ácido Málico                         | 90
+0788 | Gen 8 | Grav Apple                           | Fuerza G                             | 90
+0789 | Gen 8 | Spirit Break                         | Choque Anímico                       | 75
+0790 | Gen 8 | Strange Steam                        | Cautivapor                           | 90
+0791 | Gen 8 | Life Dew                             | Gota Vital                           | -
+0792 | Gen 8 | Obstruct                             | Obstrucción                          | -
+0793 | Gen 8 | False Surrender                      | Irreverencia                         | 80
+0794 | Gen 8 | Meteor Assault                       | Asalto Estelar                       | 150
+0795 | Gen 8 | Eternabeam                           | Rayo Infinito                        | 160
+0796 | Gen 8 | Steel Beam                           | Metaláser                            | 140
+0797 | Gen 8 | Expanding Force                      | Vasta Fuerza                         | 80
+0798 | Gen 8 | Steel Roller                         | Allanador Férreo                     | 130
+0799 | Gen 8 | Scale Shot                           | Ráfaga Escamas                       | 25
+0800 | Gen 8 | Meteor Beam                          | Rayo Meteórico                       | 120
+0801 | Gen 8 | Shell Side Arm                       | Moluscañón                           | 90
+0802 | Gen 8 | Misty Explosion                      | Bruma Explosiva                      | 100
+0803 | Gen 8 | Grassy Glide                         | Fitoimpulso                          | 55
+0804 | Gen 8 | Rising Voltage                       | Alto Voltaje                         | 70
+0805 | Gen 8 | Terrain Pulse                        | Pulso de Campo                       | 50
+0806 | Gen 8 | Skitter Smack                        | Golpe Rastrero                       | 70
+0807 | Gen 8 | Burning Jealousy                     | Envidia Ardiente                     | 70
+0808 | Gen 8 | Lash Out                             | Desahogo                             | 75
+0809 | Gen 8 | Poltergeist                          | Poltergeist                          | 110
+0810 | Gen 8 | Corrosive Gas                        | Gas Corrosivo                        | -
+0811 | Gen 8 | Coaching                             | Motivación                           | -
+0812 | Gen 8 | Flip Turn                            | Viraje                               | 60
+0813 | Gen 8 | Triple Axel                          | Triple Axel                          | 20
+0814 | Gen 8 | Dual Wingbeat                        | Ala Bis                              | 40
+0815 | Gen 8 | Scorching Sands                      | Arenas Ardientes                     | 70
+0816 | Gen 8 | Jungle Healing                       | Cura Selvática                       | -
+0817 | Gen 8 | Wicked Blow                          | Golpe Oscuro                         | 75
+0818 | Gen 8 | Surging Strikes                      | Azote Torrencial                     | 25
+0819 | Gen 8 | Thunder Cage                         | Electrojaula                         | 80
+0820 | Gen 8 | Dragon Energy                        | Dracoenergía                         | 150
+0821 | Gen 8 | Freezing Glare                       | Mirada Heladora                      | 90
+0822 | Gen 8 | Fiery Wrath                          | Furia Candente                       | 90
+0823 | Gen 8 | Thunderous Kick                      | Patada Relámpago                     | 90
+0824 | Gen 8 | Glacial Lance                        | Lanza Glacial                        | 120
+0825 | Gen 8 | Astral Barrage                       | Orbes Espectro                       | 110
+0826 | Gen 8 | Eerie Spell                          | Conjuro Funesto                      | 80
+0827 | Gen 8 | Dire Claw                            | Garra Nociva                         | 80
+0828 | Gen 8 | Psyshield Bash                       | Asalto Barrera                       | 90
+0829 | Gen 8 | Power Shift                          | Cambiapoder                          | -
+0830 | Gen 8 | Stone Axe                            | Hachazo Pétreo                       | 65
+0831 | Gen 8 | Springtide Storm                     | Ciclón Primavera                     | 100
+0832 | Gen 8 | Mystical Power                       | Poder Místico                        | 70
+0833 | Gen 8 | Raging Fury                          | Erupción de Ira                      | 120
+0834 | Gen 8 | Wave Crash                           | Envite Acuático                      | 120
+0835 | Gen 8 | Chloroblast                          | Clorofiláser                         | 150
+0836 | Gen 8 | Mountain Gale                        | Viento Carámbano                     | 120
+0837 | Gen 8 | Victory Dance                        | Danza Triunfal                       | -
+0838 | Gen 8 | Headlong Rush                        | Arremetida                           | 120
+0839 | Gen 8 | Barb Barrage                         | Mil Púas Tóxicas                     | 60
+0840 | Gen 8 | Esper Wing                           | Ala Aural                            | 80
+0841 | Gen 8 | Bitter Malice                        | Rencor Reprimido                     | 75
+0842 | Gen 8 | Shelter                              | Retracción                           | -
+0843 | Gen 8 | Triple Arrows                        | Triple Flecha                        | 90
+0844 | Gen 8 | Infernal Parade                      | Marcha Espectral                     | 65
+0845 | Gen 8 | Ceaseless Edge                       | Tajo Metralla                        | 65
+0846 | Gen 8 | Bleakwind Storm                      | Vendaval Gélido                      | 100
+0847 | Gen 8 | Wildbolt Storm                       | Electormenta                         | 100
+0848 | Gen 8 | Sandsear Storm                       | Simún de Arena                       | 100
+0849 | Gen 8 | Lunar Blessing                       | Plegaria Lunar                       | -
+0850 | Gen 8 | Take Heart                           | Bálsamo Osado                        | -
+0851 | Gen 9 | Tera Blast                           | Teraexplosión                        | 80
+0852 | Gen 9 | Silk Trap                            | Telatrampa                           | -
+0853 | Gen 9 | Axe Kick                             | Patada Hacha                         | 120
+0854 | Gen 9 | Last Respects                        | Homenaje Póstumo                     | 50
+0855 | Gen 9 | Lumina Crash                         | Fotocolisión                         | 80
+0856 | Gen 9 | Order Up                             | Oído Cocina                          | 80
+0857 | Gen 9 | Jet Punch                            | Puño Jet                             | 60
+0858 | Gen 9 | Spicy Extract                        | Extracto Picante                     | -
+0859 | Gen 9 | Spin Out                             | Quemarrueda                          | 100
+0860 | Gen 9 | Population Bomb                      | Proliferación                        | 20
+0861 | Gen 9 | Ice Spinner                          | Pirueta Helada                       | 80
+0862 | Gen 9 | Glaive Rush                          | Asalto Espadón                       | 120
+0863 | Gen 9 | Revival Blessing                     | Plegaria Vital                       | -
+0864 | Gen 9 | Salt Cure                            | Salazón                              | 40
+0865 | Gen 9 | Triple Dive                          | Triple Inmersión                     | 35
+0866 | Gen 9 | Mortal Spin                          | Giro Mortífero                       | 30
+0867 | Gen 9 | Doodle                               | Decalcomanía                         | -
+0868 | Gen 9 | Fillet Away                          | Deslome                              | -
+0869 | Gen 9 | Kowtow Cleave                        | Genufendiente                        | 85
+0870 | Gen 9 | Flower Trick                         | Truco Floral                         | 70
+0871 | Gen 9 | Torch Song                           | Canto Ardiente                       | 80
+0872 | Gen 9 | Aqua Step                            | Danza Acuática                       | 80
+0873 | Gen 9 | Raging Bull                          | Furia Taurina                        | 90
+0874 | Gen 9 | Make It Rain                         | Fiebre Dorada                        | 120
+0875 | Gen 9 | Psyblade                             | Psicohojas                           | 80
+0876 | Gen 9 | Hydro Steam                          | Hidrovapor                           | 80
+0877 | Gen 9 | Ruination                            | Calamidad                            | -
+0878 | Gen 9 | Collision Course                     | Nitrochoque                          | 100
+0879 | Gen 9 | Electro Drift                        | Electroderrape                       | 100
+0880 | Gen 9 | Shed Tail                            | Autotomía                            | -
+0881 | Gen 9 | Chilly Reception                     | Fría Acogida                         | -
+0882 | Gen 9 | Tidy Up                              | Limpieza General                     | -
+0883 | Gen 9 | Snowscape                            | Paisaje Nevado                       | -
+0884 | Gen 9 | Pounce                               | Brinco                               | 50
+0885 | Gen 9 | Trailblaze                           | Abrecaminos                          | 50
+0886 | Gen 9 | Chilling Water                       | Agua Fría                            | 50
+0887 | Gen 9 | Hyper Drill                          | Hipertaladro                         | 120
+0888 | Gen 9 | Twin Beam                            | Láser Doble                          | 40
+0889 | Gen 9 | Rage Fist                            | Puño Furia                           | 50
+0890 | Gen 9 | Armor Cannon                         | Cañón Armadura                       | 120
+0891 | Gen 9 | Bitter Blade                         | Espada Lamento                       | 90
+0892 | Gen 9 | Double Shock                         | Electropalmas                        | 120
+0893 | Gen 9 | Gigaton Hammer                       | Martillo Colosal                     | 160
+0894 | Gen 9 | Comeuppance                          | Resarcimiento                        | -
+0895 | Gen 9 | Aqua Cutter                          | Tajo Acuático                        | 70
+0896 | Gen 9 | Blazing Torque                       | Pirochoque                           | 80
+0897 | Gen 9 | Wicked Torque                        | Ominochoque                          | 80
+0898 | Gen 9 | Noxious Torque                       | Ponzochoque                          | 100
+0899 | Gen 9 | Combat Torque                        | Pugnachoque                          | 100
+0900 | Gen 9 | Magical Torque                       | Feerichoque                          | 100
+0901 | Gen 9 | Blood Moon                           | Luna Roja                            | 130
+0902 | Gen 9 | Matcha Gotcha                        | Cañón Batidor                        | 80
+0903 | Gen 9 | Syrup Bomb                           | Bomba Caramelo                       | 60
+0904 | Gen 9 | Ivy Cudgel                           | Garrote Liana                        | 100
+0905 | Gen 9 | Electro Shot                         | Electrorrayo                         | 130
+0906 | Gen 9 | Tera Starstorm                       | Teraclúster                          | 120
+0907 | Gen 9 | Fickle Beam                          | Láser Veleidoso                      | 80
+0908 | Gen 9 | Burning Bulwark                      | Llama Protectora                     | -
+0909 | Gen 9 | Thunderclap                          | Relámpago Súbito                     | 70
+0910 | Gen 9 | Mighty Cleave                        | Filo Potente                         | 95
+0911 | Gen 9 | Tachyon Cutter                       | Tajo Taquión                         | 50
+0912 | Gen 9 | Hard Press                           | Prensa Metálica                      | -
+0913 | Gen 9 | Dragon Cheer                         | Bramido Dragón                       | -
+0914 | Gen 9 | Alluring Voice                       | Canto Encantador                     | 80
+0915 | Gen 9 | Temper Flare                         | Cólera Ardiente                      | 75
+0916 | Gen 9 | Supercell Slam                       | Plancha Voltaica                     | 100
+0917 | Gen 9 | Psychic Noise                        | Psicorruido                          | 75
+0918 | Gen 9 | Upper Hand                           | Palma Rauda                          | 65
+0919 | Gen 9 | Malignant Chain                      | Cadena Virulenta                     | 100
+0920 | Gen 9 | Nihil Light                          | Luz Devastadora                      | 200
