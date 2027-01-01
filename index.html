@@ -52,7 +52,6 @@
     }
     .animate-pop { animation: popIn 0.22s ease-out forwards; }
 
-    /* Colores de tipo sin paréntesis en selectores */
     .move-Normal { background: #57534e; color: #f8fafc; border-color: #78716c; }
     .move-Fuego { background: #ea580c; color: #ffffff; border-color: #fb923c; }
     .move-Agua { background: #2563eb; color: #ffffff; border-color: #60a5fa; }
@@ -100,6 +99,7 @@
         class="px-2 py-0.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/40 border border-indigo-400/40 text-indigo-200 font-semibold transition">
         💬 Enviar sugerencia
       </a>
+      <span id="dexStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-600 text-slate-300 font-semibold">Dex: Base</span>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -237,7 +237,6 @@
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
     <!-- SECCIÓN 1: EQUIPO POKÉMON -->
     <section id="section-team" class="space-y-6">
       <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-30">
@@ -272,10 +271,8 @@
         </div>
       </div>
 
-      <!-- Equipo -->
       <div id="teamContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
 
-      <!-- Bloque inferior: Profesor, Rincones, Debilidades, Cobertura -->
       <div class="space-y-6 pt-2">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="glass-card rounded-2xl p-5 space-y-4 border border-amber-500/30">
@@ -423,7 +420,6 @@
       </div>
     </section>
 
-    <!-- Modal Tarjeta Flotante Pokémon -->
     <div id="pokeFloatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closePokeFloatModal()">
       <div id="pokeFloatContent" class="glass-card rounded-2xl p-5 max-w-lg w-full shadow-2xl border border-slate-600/80 animate-pop space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar"></div>
     </div>
@@ -553,6 +549,48 @@
           <div id="battleLog" class="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1 text-sm"></div>
         </div>
       </div>
+
+      <!-- Calculadora de daño -->
+      <div class="glass-card rounded-2xl p-5 border border-amber-500/30 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-amber-300">💥 Calculadora de Daño (STAB · Efectividad · Crítico)</h3>
+            <p class="text-xs text-slate-400">Estima el rango de daño aproximado antes de arriesgar un cambio en tu locke.</p>
+          </div>
+          <button onclick="runDamageCalc()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Calcular</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <label class="space-y-1">
+            <span class="text-slate-400 font-semibold">Atacante</span>
+            <input id="dmgAtkPoke" list="dl-pokemon" value="Pikachu" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-slate-400 font-semibold">Defensor</span>
+            <input id="dmgDefPoke" list="dl-pokemon" value="Garchomp" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-slate-400 font-semibold">Movimiento</span>
+            <select id="dmgMoveSelect" onchange="syncDamageMoveMeta();runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-slate-400 font-semibold">Tipo</span>
+            <select id="dmgMoveType" onchange="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
+          </label>
+          <label class="space-y-1">
+            <span class="text-slate-400 font-semibold">Potencia</span>
+            <input id="dmgMovePower" type="number" min="0" max="250" value="90" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-center" />
+          </label>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 text-xs items-end">
+          <label class="space-y-1"><span class="text-slate-400">Nv. Atk</span><input id="dmgAtkLv" type="number" min="1" max="100" value="50" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
+          <label class="space-y-1"><span class="text-slate-400">Stat Atk</span><input id="dmgAtkStat" type="number" min="1" max="999" value="110" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
+          <label class="space-y-1"><span class="text-slate-400">Def Rival</span><input id="dmgDefStat" type="number" min="1" max="999" value="105" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
+          <label class="space-y-1"><span class="text-slate-400">PS Rival</span><input id="dmgDefHp" type="number" min="1" max="999" value="183" oninput="runDamageCalc()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-center" /></label>
+          <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 cursor-pointer"><input id="dmgCrit" type="checkbox" onchange="runDamageCalc()" /> Crítico</label>
+          <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 cursor-pointer"><input id="dmgBurn" type="checkbox" onchange="runDamageCalc()" /> Quemado</label>
+        </div>
+        <div id="dmgResultBox" class="rounded-xl bg-slate-950/90 border border-slate-800 px-4 py-3 text-xs sm:text-sm text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
     </section>
 
     <!-- SECCIÓN 5: CALCULADORA DE EVs / IVs -->
@@ -560,24 +598,17 @@
       <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-cyan-500/30">
         <div>
           <h2 class="text-lg font-bold text-white">🧮 Calculadora &amp; Deductor de EVs / IVs</h2>
-          <p class="text-xs text-slate-400">Introduce las estadísticas visibles de tu Pokémon y su naturaleza para deducir sus EVs e IVs probables, o importa una captura propia.</p>
+          <p class="text-xs text-slate-400">Introduce las estadísticas visibles de tu Pokémon y su naturaleza para deducir sus EVs e IVs probables.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="document.getElementById('calcPhotoInput')?.click()" class="px-3.5 py-2 rounded-xl bg-violet-600/35 hover:bg-violet-600/55 border border-violet-400/50 text-xs font-semibold text-violet-100 transition">
-            📷 Importar foto de EVs / IVs
-          </button>
+          <button onclick="document.getElementById('calcPhotoInput')?.click()" class="px-3.5 py-2 rounded-xl bg-violet-600/35 hover:bg-violet-600/55 border border-violet-400/50 text-xs font-semibold text-violet-100 transition">📷 Importar foto de EVs / IVs</button>
           <input id="calcPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleCalcPhotoImport(this)" />
-          <button onclick="deduceEvsIvsFromStats()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">
-            🔍 Deducir EVs e IVs
-          </button>
-          <button onclick="applyDeducedStatsToTeam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-            🛡️ Aplicar al Equipo
-          </button>
+          <button onclick="deduceEvsIvsFromStats()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">🔍 Deducir EVs e IVs</button>
+          <button onclick="applyDeducedStatsToTeam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">🛡️ Aplicar al Equipo</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Sprite grande + selector -->
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col items-center justify-between gap-4 border border-slate-700/70">
           <div class="w-full space-y-3">
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Pokémon objetivo</label>
@@ -609,7 +640,6 @@
           </div>
         </div>
 
-        <!-- Hexágono de estadísticas estilo captura -->
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col items-center justify-between gap-4 border border-emerald-500/25">
           <div class="w-full flex items-center justify-between">
             <h3 class="text-sm font-bold text-white">Hexágono de Stats</h3>
@@ -643,34 +673,15 @@
           <p id="calcNatureHint" class="text-xs text-slate-400 text-center">Naturaleza: Sin cambios</p>
         </div>
 
-        <!-- Entradas de stats + resultado deducido -->
         <div class="lg:col-span-4 glass-card rounded-2xl p-5 space-y-4 border border-slate-700/70">
           <h3 class="text-sm font-bold text-white">Estadísticas visibles en pantalla</h3>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <label class="space-y-1">
-              <span class="text-lime-300 font-bold">HP (PS)</span>
-              <input id="calcStatHp" type="number" min="1" max="999" value="142" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-cyan-300 font-bold">Attack (Atk)</span>
-              <input id="calcStatAtk" type="number" min="1" max="999" value="110" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-emerald-300 font-bold">Defense (Def)</span>
-              <input id="calcStatDef" type="number" min="1" max="999" value="85" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-yellow-300 font-bold">Sp. Atk (SpA)</span>
-              <input id="calcStatSpa" type="number" min="1" max="999" value="116" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-sky-300 font-bold">Sp. Def (SpD)</span>
-              <input id="calcStatSpd" type="number" min="1" max="999" value="97" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-rose-300 font-bold">Speed (Spe)</span>
-              <input id="calcStatSpe" type="number" min="1" max="999" value="188" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" />
-            </label>
+            <label class="space-y-1"><span class="text-lime-300 font-bold">HP (PS)</span><input id="calcStatHp" type="number" min="1" max="999" value="142" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
+            <label class="space-y-1"><span class="text-cyan-300 font-bold">Attack (Atk)</span><input id="calcStatAtk" type="number" min="1" max="999" value="110" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
+            <label class="space-y-1"><span class="text-emerald-300 font-bold">Defense (Def)</span><input id="calcStatDef" type="number" min="1" max="999" value="85" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
+            <label class="space-y-1"><span class="text-yellow-300 font-bold">Sp. Atk (SpA)</span><input id="calcStatSpa" type="number" min="1" max="999" value="116" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
+            <label class="space-y-1"><span class="text-sky-300 font-bold">Sp. Def (SpD)</span><input id="calcStatSpd" type="number" min="1" max="999" value="97" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
+            <label class="space-y-1"><span class="text-rose-300 font-bold">Speed (Spe)</span><input id="calcStatSpe" type="number" min="1" max="999" value="188" oninput="renderCalcHexagon()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold" /></label>
           </div>
 
           <div id="calcDeductionBox" class="rounded-xl bg-slate-950/90 border border-cyan-500/30 p-3.5 text-xs space-y-1.5 text-slate-200">
@@ -713,6 +724,13 @@
       'Roca', 'Fantasma', 'Dragón', 'Siniestro', 'Acero', 'Hada'
     ];
 
+    const EN_TO_ES_TYPE = {
+      Normal: 'Normal', Fire: 'Fuego', Water: 'Agua', Grass: 'Planta', Electric: 'Eléctrico',
+      Ice: 'Hielo', Fighting: 'Lucha', Poison: 'Veneno', Ground: 'Tierra', Flying: 'Volador',
+      Psychic: 'Psíquico', Bug: 'Bicho', Rock: 'Roca', Ghost: 'Fantasma', Dragon: 'Dragón',
+      Dark: 'Siniestro', Steel: 'Acero', Fairy: 'Hada'
+    };
+
     const TYPE_COLORS = {
       'Normal': 'bg-stone-500 text-white', 'Fuego': 'bg-orange-600 text-white', 'Agua': 'bg-blue-600 text-white',
       'Planta': 'bg-emerald-600 text-white', 'Eléctrico': 'bg-yellow-500 text-slate-950', 'Hielo': 'bg-cyan-400 text-slate-950',
@@ -744,54 +762,26 @@
     };
 
     const POKEMON_DB = [
-      { id: 'pikachu', dexId: 25, name: 'Pikachu', types: ['Eléctrico'], baseHp: 35, abilities: { gen1: ['Electricidad Estática'], gen5: ['Electricidad Estática', 'Pararrayos'] } },
-      { id: 'raichu', dexId: 26, name: 'Raichu', types: ['Eléctrico'], baseHp: 60, abilities: { gen1: ['Electricidad Estática'], gen5: ['Electricidad Estática', 'Pararrayos'] } },
-      { id: 'venusaur', dexId: 3, name: 'Venusaur', types: ['Planta', 'Veneno'], baseHp: 80, abilities: { gen1: ['Espesura'], gen5: ['Espesura', 'Clorofila'] } },
-      { id: 'charizard', dexId: 6, name: 'Charizard', types: ['Fuego', 'Volador'], baseHp: 78, abilities: { gen1: ['Mar Llamas'], gen5: ['Mar Llamas', 'Poder Solar'] } },
-      { id: 'blastoise', dexId: 9, name: 'Blastoise', types: ['Agua'], baseHp: 79, abilities: { gen1: ['Torrente'], gen5: ['Torrente', 'Cura Lluvia'] } },
-      { id: 'butterfree', dexId: 12, name: 'Butterfree', types: ['Bicho', 'Volador'], baseHp: 60, abilities: { gen1: ['Polvo Escudo'], gen5: ['Ojo Compuesto', 'Cromolente'] } },
-      { id: 'beedrill', dexId: 15, name: 'Beedrill', types: ['Bicho', 'Veneno'], baseHp: 65, abilities: { gen1: ['Enjambre'], gen5: ['Enjambre', 'Francotirador'] } },
-      { id: 'pidgeot', dexId: 18, name: 'Pidgeot', types: ['Normal', 'Volador'], baseHp: 83, abilities: { gen1: ['Vista Lince'], gen5: ['Vista Lince', 'Tumbos', 'Sacapecho'] } },
-      { id: 'arbok', dexId: 24, name: 'Arbok', types: ['Veneno'], baseHp: 60, abilities: { gen1: ['Mudar'], gen5: ['Intimidación', 'Mudar', 'Nerviosismo'] } },
-      { id: 'nidoking', dexId: 34, name: 'Nidoking', types: ['Veneno', 'Tierra'], baseHp: 81, abilities: { gen1: ['Punto Tóxico'], gen5: ['Punto Tóxico', 'Rivalidad', 'Potencia Bruta'] } },
-      { id: 'ninetales', dexId: 38, name: 'Ninetales', types: ['Fuego'], baseHp: 73, abilities: { gen1: ['Absorbe Fuego'], gen5: ['Absorbe Fuego', 'Sequía'] } },
-      { id: 'arcanine', dexId: 59, name: 'Arcanine', types: ['Fuego'], baseHp: 90, abilities: { gen1: ['Intimidación'], gen5: ['Intimidación', 'Absorbe Fuego', 'Justiciero'] } },
-      { id: 'alakazam', dexId: 65, name: 'Alakazam', types: ['Psíquico'], baseHp: 55, abilities: { gen1: ['Sincronía'], gen5: ['Sincronía', 'Fuerza Mental', 'Muro Mágico'] } },
-      { id: 'machamp', dexId: 68, name: 'Machamp', types: ['Lucha'], baseHp: 90, abilities: { gen1: ['Agallas'], gen5: ['Agallas', 'Indefenso', 'Impasible'] } },
-      { id: 'gengar', dexId: 94, name: 'Gengar', types: ['Fantasma', 'Veneno'], baseHp: 60, abilities: { gen1: ['Levitación'], gen5: ['Levitación', 'Cuerpo Maldito'] } },
-      { id: 'gyarados', dexId: 130, name: 'Gyarados', types: ['Agua', 'Volador'], baseHp: 95, abilities: { gen1: ['Intimidación'], gen5: ['Intimidación', 'Autoestima'] } },
-      { id: 'lapras', dexId: 131, name: 'Lapras', types: ['Agua', 'Hielo'], baseHp: 130, abilities: { gen1: ['Absorbe Agua'], gen5: ['Absorbe Agua', 'Caparazón', 'Hidratación'] } },
-      { id: 'vaporeon', dexId: 134, name: 'Vaporeon', types: ['Agua'], baseHp: 130, abilities: { gen1: ['Absorbe Agua'], gen5: ['Absorbe Agua', 'Hidratación'] } },
-      { id: 'jolteon', dexId: 135, name: 'Jolteon', types: ['Eléctrico'], baseHp: 65, abilities: { gen1: ['Absorbe Elec'], gen5: ['Absorbe Elec', 'Pies Rápidos'] } },
-      { id: 'flareon', dexId: 136, name: 'Flareon', types: ['Fuego'], baseHp: 65, abilities: { gen1: ['Absorbe Fuego'], gen5: ['Absorbe Fuego', 'Agallas'] } },
-      { id: 'aerodactyl', dexId: 142, name: 'Aerodactyl', types: ['Roca', 'Volador'], baseHp: 80, abilities: { gen1: ['Cabeza Roca'], gen5: ['Cabeza Roca', 'Presión', 'Nerviosismo'] } },
-      { id: 'snorlax', dexId: 143, name: 'Snorlax', types: ['Normal'], baseHp: 160, abilities: { gen1: ['Inmunidad'], gen5: ['Inmunidad', 'Sebo', 'Gula'] } },
-      { id: 'dragonite', dexId: 149, name: 'Dragonite', types: ['Dragón', 'Volador'], baseHp: 91, abilities: { gen1: ['Foco Interno'], gen5: ['Foco Interno', 'Compensación'] } },
-      { id: 'crobat', dexId: 169, name: 'Crobat', types: ['Veneno', 'Volador'], baseHp: 85, abilities: { gen1: ['Foco Interno'], gen5: ['Foco Interno', 'Allanamiento'] } },
-      { id: 'ampharos', dexId: 181, name: 'Ampharos', types: ['Eléctrico'], baseHp: 90, abilities: { gen1: ['Electricidad Estática'], gen5: ['Electricidad Estática', 'Armadura Frágil'] } },
-      { id: 'espeon', dexId: 196, name: 'Espeon', types: ['Psíquico'], baseHp: 65, abilities: { gen1: ['Sincronía'], gen5: ['Sincronía', 'Espejo Mágico'] } },
-      { id: 'umbreon', dexId: 197, name: 'Umbreon', types: ['Siniestro'], baseHp: 95, abilities: { gen1: ['Sincronía'], gen5: ['Sincronía', 'Foco Interno'] } },
-      { id: 'scizor', dexId: 212, name: 'Scizor', types: ['Bicho', 'Acero'], baseHp: 70, abilities: { gen1: ['Enjambre'], gen5: ['Enjambre', 'Experto', 'Metal Liviano'] } },
-      { id: 'heracross', dexId: 214, name: 'Heracross', types: ['Bicho', 'Lucha'], baseHp: 80, abilities: { gen1: ['Enjambre'], gen5: ['Enjambre', 'Agallas', 'Autoestima'] } },
-      { id: 'tyranitar', dexId: 248, name: 'Tyranitar', types: ['Roca', 'Siniestro'], baseHp: 100, abilities: { gen1: ['Chorro Arena'], gen5: ['Chorro Arena', 'Nerviosismo'] } },
-      { id: 'blaziken', dexId: 257, name: 'Blaziken', types: ['Fuego', 'Lucha'], baseHp: 80, abilities: { gen1: ['Mar Llamas'], gen5: ['Mar Llamas', 'Impulso'] } },
-      { id: 'swampert', dexId: 260, name: 'Swampert', types: ['Agua', 'Tierra'], baseHp: 100, abilities: { gen1: ['Torrente'], gen5: ['Torrente', 'Humedad'] } },
-      { id: 'gardevoir', dexId: 282, name: 'Gardevoir', types: ['Psíquico', 'Hada'], baseHp: 68, abilities: { gen1: ['Sincronía'], gen5: ['Sincronía', 'Rastro', 'Telepatía'] } },
-      { id: 'breloom', dexId: 286, name: 'Breloom', types: ['Planta', 'Lucha'], baseHp: 60, abilities: { gen1: ['Efecto Espora'], gen5: ['Efecto Espora', 'Antídoto', 'Experto'] } },
-      { id: 'milotic', dexId: 350, name: 'Milotic', types: ['Agua'], baseHp: 95, abilities: { gen1: ['Escama Especial'], gen5: ['Escama Especial', 'Tenacidad', 'Cuerno Alterno'] } },
-      { id: 'metagross', dexId: 376, name: 'Metagross', types: ['Acero', 'Psíquico'], baseHp: 80, abilities: { gen1: ['Cuerpo Puro'], gen5: ['Cuerpo Puro', 'Metal Liviano'] } },
-      { id: 'garchomp', dexId: 445, name: 'Garchomp', types: ['Dragón', 'Tierra'], baseHp: 108, abilities: { gen1: ['Velo Arena'], gen5: ['Velo Arena', 'Piel Tosca'] } },
-      { id: 'lucario', dexId: 448, name: 'Lucario', types: ['Lucha', 'Acero'], baseHp: 70, abilities: { gen1: ['Foco Interno'], gen5: ['Foco Interno', 'Impasible', 'Justiciero'] } },
-      { id: 'weavile', dexId: 461, name: 'Weavile', types: ['Siniestro', 'Hielo'], baseHp: 70, abilities: { gen1: ['Presión'], gen5: ['Presión', 'Hurto'] } },
-      { id: 'electivire', dexId: 466, name: 'Electivire', types: ['Eléctrico'], baseHp: 75, abilities: { gen1: ['Electromotor'], gen5: ['Electromotor', 'Espíritu Vital'] } },
-      { id: 'togekiss', dexId: 468, name: 'Togekiss', types: ['Hada', 'Volador'], baseHp: 85, abilities: { gen1: ['Entusiasmo'], gen5: ['Entusiasmo', 'Dicha', 'Superfortune'] } },
-      { id: 'excadrill', dexId: 530, name: 'Excadrill', types: ['Tierra', 'Acero'], baseHp: 110, abilities: { gen1: ['Ímpetu Arena'], gen5: ['Ímpetu Arena', 'Poder Arena', 'Rompemoldes'] } },
-      { id: 'volcarona', dexId: 637, name: 'Volcarona', types: ['Bicho', 'Fuego'], baseHp: 85, abilities: { gen1: ['Cuerpo Llama'], gen5: ['Cuerpo Llama', 'Enjambre'] } },
-      { id: 'hydreigon', dexId: 635, name: 'Hydreigon', types: ['Siniestro', 'Dragón'], baseHp: 92, abilities: { gen1: ['Levitación'], gen5: ['Levitación'] } },
-      { id: 'greninja', dexId: 658, name: 'Greninja', types: ['Agua', 'Siniestro'], baseHp: 72, abilities: { gen1: ['Torrente'], gen5: ['Torrente', 'Mutatipo'] } },
-      { id: 'mimikyu', dexId: 778, name: 'Mimikyu', types: ['Fantasma', 'Hada'], baseHp: 55, abilities: { gen1: ['Disfraz'], gen5: ['Disfraz'] } },
-      { id: 'corviknight', dexId: 823, name: 'Corviknight', types: ['Volador', 'Acero'], baseHp: 98, abilities: { gen1: ['Presión'], gen5: ['Presión', 'Dermis', 'Enervación'] } },
-      { id: 'dragapult', dexId: 887, name: 'Dragapult', types: ['Dragón', 'Fantasma'], baseHp: 88, abilities: { gen1: ['Allanamiento'], gen5: ['Allanamiento', 'Cuerpo Puro', 'Cuerpo Maldito'] } }
+      { id: 'pikachu', dexId: 25, name: 'Pikachu', types: ['Eléctrico'], baseHp: 35, baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 }, learnset: ['Rayo', 'Surf', 'Golpe Cuerpo', 'Protección', 'Placaje'], abilities: { gen1: ['Electricidad Estática'], gen5: ['Electricidad Estática', 'Pararrayos'] } },
+      { id: 'raichu', dexId: 26, name: 'Raichu', types: ['Eléctrico'], baseHp: 60, baseStats: { hp: 60, atk: 90, def: 55, spa: 90, spd: 80, spe: 110 }, learnset: ['Rayo', 'Surf', 'Golpe Cuerpo', 'Protección', 'Placaje'], abilities: { gen1: ['Electricidad Estática'], gen5: ['Electricidad Estática', 'Pararrayos'] } },
+      { id: 'venusaur', dexId: 3, name: 'Venusaur', types: ['Planta', 'Veneno'], baseHp: 80, baseStats: { hp: 80, atk: 82, def: 83, spa: 100, spd: 100, spe: 80 }, learnset: ['Energibola', 'Bomba Lodo', 'Terremoto', 'Protección', 'Placaje'], abilities: { gen1: ['Espesura'], gen5: ['Espesura', 'Clorofila'] } },
+      { id: 'charizard', dexId: 6, name: 'Charizard', types: ['Fuego', 'Volador'], baseHp: 78, baseStats: { hp: 78, atk: 84, def: 78, spa: 109, spd: 85, spe: 100 }, learnset: ['Lanzallamas', 'Pájaro Osado', 'Garra Dragón', 'Terremoto', 'Despejar', 'Protección'], abilities: { gen1: ['Mar Llamas'], gen5: ['Mar Llamas', 'Poder Solar'] } },
+      { id: 'blastoise', dexId: 9, name: 'Blastoise', types: ['Agua'], baseHp: 79, baseStats: { hp: 79, atk: 83, def: 100, spa: 85, spd: 105, spe: 78 }, learnset: ['Hidrobomba', 'Surf', 'Rayo Hielo', 'Giro Rápido', 'Protección'], abilities: { gen1: ['Torrente'], gen5: ['Torrente', 'Cura Lluvia'] } },
+      { id: 'gengar', dexId: 94, name: 'Gengar', types: ['Fantasma', 'Veneno'], baseHp: 60, baseStats: { hp: 60, atk: 65, def: 60, spa: 130, spd: 75, spe: 110 }, learnset: ['Bola Sombra', 'Bomba Lodo', 'Rayo', 'Energibola', 'Púas Tóxicas', 'Protección'], abilities: { gen1: ['Levitación'], gen5: ['Levitación', 'Cuerpo Maldito'] } },
+      { id: 'gyarados', dexId: 130, name: 'Gyarados', types: ['Agua', 'Volador'], baseHp: 95, baseStats: { hp: 95, atk: 125, def: 79, spa: 60, spd: 100, spe: 81 }, learnset: ['Hidrobomba', 'Surf', 'Pájaro Osado', 'Terremoto', 'Avalancha', 'Protección'], abilities: { gen1: ['Intimidación'], gen5: ['Intimidación', 'Autoestima'] } },
+      { id: 'vaporeon', dexId: 134, name: 'Vaporeon', types: ['Agua'], baseHp: 130, baseStats: { hp: 130, atk: 65, def: 60, spa: 110, spd: 95, spe: 65 }, learnset: ['Surf', 'Hidrobomba', 'Rayo Hielo', 'Bola Sombra', 'Protección'], abilities: { gen1: ['Absorbe Agua'], gen5: ['Absorbe Agua', 'Hidratación'] } },
+      { id: 'snorlax', dexId: 143, name: 'Snorlax', types: ['Normal'], baseHp: 160, baseStats: { hp: 160, atk: 110, def: 65, spa: 65, spd: 110, spe: 30 }, learnset: ['Golpe Cuerpo', 'Terremoto', 'Avalancha', 'Surf', 'Protección'], abilities: { gen1: ['Inmunidad'], gen5: ['Inmunidad', 'Sebo', 'Gula'] } },
+      { id: 'dragonite', dexId: 149, name: 'Dragonite', types: ['Dragón', 'Volador'], baseHp: 91, baseStats: { hp: 91, atk: 134, def: 95, spa: 100, spd: 100, spe: 80 }, learnset: ['Garra Dragón', 'Cometa Draco', 'Pájaro Osado', 'Terremoto', 'Rayo Hielo', 'Lanzallamas', 'Rayo', 'Protección'], abilities: { gen1: ['Foco Interno'], gen5: ['Foco Interno', 'Compensación'] } },
+      { id: 'tyranitar', dexId: 248, name: 'Tyranitar', types: ['Roca', 'Siniestro'], baseHp: 100, baseStats: { hp: 100, atk: 134, def: 110, spa: 95, spd: 100, spe: 61 }, learnset: ['Avalancha', 'Pulso Umbrío', 'Terremoto', 'Rayo Hielo', 'Lanzallamas', 'Trampa Rocas', 'Protección'], abilities: { gen1: ['Chorro Arena'], gen5: ['Chorro Arena', 'Nerviosismo'] } },
+      { id: 'gardevoir', dexId: 282, name: 'Gardevoir', types: ['Psíquico', 'Hada'], baseHp: 68, baseStats: { hp: 68, atk: 65, def: 65, spa: 125, spd: 115, spe: 80 }, learnset: ['Psíquico', 'Fuerza Lunar', 'Brillo Mágico', 'Bola Sombra', 'Rayo', 'Energibola', 'Protección'], abilities: { gen1: ['Sincronía'], gen5: ['Sincronía', 'Rastro', 'Telepatía'] } },
+      { id: 'metagross', dexId: 376, name: 'Metagross', types: ['Acero', 'Psíquico'], baseHp: 80, baseStats: { hp: 80, atk: 135, def: 130, spa: 95, spd: 90, spe: 70 }, learnset: ['Foco Resplandor', 'Psíquico', 'Terremoto', 'Avalancha', 'Trampa Rocas', 'Protección'], abilities: { gen1: ['Cuerpo Puro'], gen5: ['Cuerpo Puro', 'Metal Liviano'] } },
+      { id: 'garchomp', dexId: 445, name: 'Garchomp', types: ['Dragón', 'Tierra'], baseHp: 108, baseStats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 }, learnset: ['Garra Dragón', 'Cometa Draco', 'Terremoto', 'Avalancha', 'Lanzallamas', 'Trampa Rocas', 'Protección'], abilities: { gen1: ['Velo Arena'], gen5: ['Velo Arena', 'Piel Tosca'] } },
+      { id: 'lucario', dexId: 448, name: 'Lucario', types: ['Lucha', 'Acero'], baseHp: 70, baseStats: { hp: 70, atk: 110, def: 70, spa: 115, spd: 70, spe: 90 }, learnset: ['A Bocajarro', 'Foco Resplandor', 'Terremoto', 'Bola Sombra', 'Psíquico', 'Protección'], abilities: { gen1: ['Foco Interno'], gen5: ['Foco Interno', 'Impasible', 'Justiciero'] } },
+      { id: 'volcarona', dexId: 637, name: 'Volcarona', types: ['Bicho', 'Fuego'], baseHp: 85, baseStats: { hp: 85, atk: 60, def: 65, spa: 135, spd: 105, spe: 100 }, learnset: ['Lanzallamas', 'Ida y Vuelta', 'Psíquico', 'Protección'], abilities: { gen1: ['Cuerpo Llama'], gen5: ['Cuerpo Llama', 'Enjambre'] } },
+      { id: 'greninja', dexId: 658, name: 'Greninja', types: ['Agua', 'Siniestro'], baseHp: 72, baseStats: { hp: 72, atk: 95, def: 67, spa: 103, spd: 71, spe: 122 }, learnset: ['Surf', 'Hidrobomba', 'Pulso Umbrío', 'Rayo Hielo', 'Ida y Vuelta', 'Púas', 'Púas Tóxicas', 'Protección'], abilities: { gen1: ['Torrente'], gen5: ['Torrente', 'Mutatipo'] } },
+      { id: 'mimikyu', dexId: 778, name: 'Mimikyu', types: ['Fantasma', 'Hada'], baseHp: 55, baseStats: { hp: 55, atk: 90, def: 80, spa: 50, spd: 105, spe: 96 }, learnset: ['Bola Sombra', 'Carantoña', 'Protección'], abilities: { gen1: ['Disfraz'], gen5: ['Disfraz'] } },
+      { id: 'corviknight', dexId: 823, name: 'Corviknight', types: ['Volador', 'Acero'], baseHp: 98, baseStats: { hp: 98, atk: 87, def: 105, spa: 53, spd: 85, spe: 67 }, learnset: ['Pájaro Osado', 'Ida y Vuelta', 'Despejar', 'Protección'], abilities: { gen1: ['Presión'], gen5: ['Presión', 'Dermis', 'Enervación'] } },
+      { id: 'dragapult', dexId: 887, name: 'Dragapult', types: ['Dragón', 'Fantasma'], baseHp: 88, baseStats: { hp: 88, atk: 120, def: 75, spa: 100, spd: 75, spe: 142 }, learnset: ['Garra Dragón', 'Cometa Draco', 'Bola Sombra', 'Lanzallamas', 'Rayo', 'Surf', 'Ida y Vuelta', 'Protección'], abilities: { gen1: ['Allanamiento'], gen5: ['Allanamiento', 'Cuerpo Puro', 'Cuerpo Maldito'] } }
     ];
 
     const MOVES_DB = [
@@ -829,9 +819,7 @@
     const ALL_ABILITIES_DB = [
       'Intimidación', 'Levitación', 'Impulso', 'Absorbe Agua', 'Absorbe Elec',
       'Absorbe Fuego', 'Experto', 'Piel Tosca', 'Regeneración', 'Foco Interno',
-      'Robustez', 'Mutatipo', 'Velo Arena', 'Presión', 'Sincronía', 'Chorro Arena',
-      'Nerviosismo', 'Mar Llamas', 'Torrente', 'Espesura', 'Sequía', 'Cuerpo Llama',
-      'Potencia', 'Energía Pura', 'Compensación', 'Pararrayos', 'Muro Mágico', 'Agallas'
+      'Robustez', 'Mutatipo', 'Velo Arena', 'Presión', 'Sincronía', 'Chorro Arena'
     ];
 
     const NATURES_DB = [
@@ -886,145 +874,80 @@
     };
 
     const COACH_PROFILES = [
-      { name: 'Folagor', subtitle: 'Nuzlocke & Randomlocke', avatar: 'folagor.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/red.png', quotes: ['¡Hay que jugar inteligentes!', '¡Era Cascada!', 'No arriesgues el run por un golpe de 80% de precisión.', 'Ten siempre un plan B para el as del gimnasio.', 'Los cambios limpios ganan combates.', 'La información previa vale más que un crítico.', 'No des un turno gratis al setup rival.', 'Cuida a tu pivot defensivo.'] },
-      { name: 'Sekiam', subtitle: 'Locke & Retos', avatar: 'Sekiam.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/blue.png', quotes: ['Si el locke toca, el locke toca.', 'Aquí el locke sucede cuando menos te lo esperas.', 'Ese crítico rozó el locke por milímetros.', 'No digas que está ganado hasta que caiga el último.', 'Un mal cambio y el locke se acomoda.', 'Respeta los hazards o el locke pasa factura.', 'Si sobrevive con 1 PS, el locke sonríe.', 'Mantén la calma en el último turno.'] },
-      { name: 'PokeAlex', subtitle: 'Campeón Internacional NAIC 2023 · VGC & Showdown', avatar: 'pokealex.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/red.png', quotes: ['Miau.', 'El posicionamiento decide más partidas que el daño bruto.', 'No regales información de tus sets.', 'Si cubres el doble cambio, controlas el ritmo.', 'EVs con propósito: aguanta el golpe exacto y pega.', 'Respeta los movimientos de prioridad.', 'Un buen soporte convierte un equipo normal en campeón.', 'Calcula el rango antes de comprometerte.'] },
-      { name: 'Jimcarona', subtitle: 'Nuzlocke · Meme mexicano', avatar: 'Jimcarona.jpeg', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/ethan.png', quotes: ['Duele Alola.', 'Me molestan con ser la copia de Folagor pero mexicano, y ahí seguimos.', 'El nivel de la ruta siempre miente un poquito.', 'Si huele a trampa, es trampa.', 'Nunca subestimes un movimiento de estado.', 'Un buen cambio salva el día.', 'A veces la mejor jugada es dormir al rival.', 'Hoy toca sufrir con estilo.'] },
-      { name: 'EricLostie', subtitle: 'Crónica & Estilo Clásico', avatar: 'ericlostie.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/gentleman.png', quotes: ['Obra de calidad excelsa; jamás conviene presuponer sin cotejo.', 'Se respeta la presunción de inocencia hasta que hable el daño.', 'Las presunciones temerarias son la perdición del estratega.', 'No incurramos en sofismas frente a un rival acorazado.', 'La mesura en el cambio es virtud de caballeros.', 'Toda hazaña exige prudencia y no mero arrojo.', 'El veredicto del combate es inapelable.', 'Honremos la partida con elegancia y cálculo.'] },
-      { name: 'Xamork', subtitle: 'Runs & Suerte', avatar: 'Xamork.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/hilbert.png', quotes: ['A veces la suerte acompaña, pero el plan tiene que sostenerse.', 'Hoy el RNG está de nuestro lado, no lo desperdicies.', 'Si sale el flinch, se celebra; si no, hay respaldo.', 'Construye un equipo que no dependa de un milagro.', 'La fortuna ayuda al que prepara los cambios.', 'Un buen movimiento de cobertura abre el combate.', 'No te confíes por una racha buena.', 'Aprovecha el momentum mientras dure.'] },
-      { name: 'Maikiki', subtitle: 'Editor de ROMs & Fangames', avatar: 'Maikiki.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/brendan.png', quotes: ['En ROMs y fangames, revisa siempre los cambios de tabla y movepool.', 'No asumas que un jefe mantiene su set original.', 'Los tipos secundarios custom cambian todo el core.', 'Aprovecha los nuevos movimientos de tutela.', 'Una buena habilidad oculta rompe el formato.', 'Mira bien las resistencias antes de entrar.', 'La documentación es tu mejor objeto equipado.', 'Adapta el equipo al meta del fangame.'] },
-      { name: 'Oscarbrock', subtitle: 'Estrategia & Cajas', avatar: 'Oscarbrock.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/lucas.png', quotes: ['Ordena las cajas y ten siempre un pivot defensivo listo.', 'El Rancho existe para rotar, no para acumular polvo.', 'Un Pokémon de nivel medio con buen tipo gana duelos.', 'Revisa la cobertura física y especial por separado.', 'No lleves cuatro atacantes sin utilidad.', 'La gestión de recursos gana la liga.', 'Prepara un switch para Tierra y Roca.', 'Cada captura puede ser tu pieza clave.'] },
-      { name: 'Wolfey', subtitle: 'Campeón Mundial · Análisis Competitivo', avatar: 'Wolfey.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/cynthia.png', quotes: ['Si el rival tiene ventaja de turno, gana un turno gratis: respétalo.', 'La consistencia vence a los sets de un solo truco.', 'Piensa dos turnos por delante en cada cambio.', 'Protección te da información gratis.', 'Identifica qué Pokémon del rival gana el endgame.', 'No pierdas tu respuesta a la amenaza principal.', 'La naturaleza correcta cambia umbrales de KO.', 'Juega el porcentaje más alto.'] }
+      { name: 'Folagor', subtitle: 'Nuzlocke & Randomlocke', avatar: 'folagor.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/red.png', quotes: ['¡Hay que jugar inteligentes!', '¡Era Cascada!', 'No arriesgues el run por un golpe de 80% de precisión.'] },
+      { name: 'Sekiam', subtitle: 'Locke & Retos', avatar: 'Sekiam.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/blue.png', quotes: ['Si el locke toca, el locke toca.', 'Aquí el locke sucede cuando menos te lo esperas.'] },
+      { name: 'PokeAlex', subtitle: 'Campeón Internacional NAIC 2023', avatar: 'pokealex.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/red.png', quotes: ['Miau.', 'El posicionamiento decide más partidas que el daño bruto.'] },
+      { name: 'Jimcarona', subtitle: 'Nuzlocke', avatar: 'Jimcarona.jpeg', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/ethan.png', quotes: ['Duele Alola.', 'El nivel de la ruta siempre miente un poquito.'] },
+      { name: 'EricLostie', subtitle: 'Crónica & Estilo Clásico', avatar: 'ericlostie.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/gentleman.png', quotes: ['Obra de calidad excelsa; jamás conviene presuponer sin cotejo.'] },
+      { name: 'Xamork', subtitle: 'Runs & Suerte', avatar: 'Xamork.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/hilbert.png', quotes: ['A veces la suerte acompaña, pero el plan tiene que sostenerse.'] },
+      { name: 'Maikiki', subtitle: 'Editor de ROMs & Fangames', avatar: 'Maikiki.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/brendan.png', quotes: ['En ROMs y fangames, revisa siempre los cambios de tabla y movepool.'] },
+      { name: 'Oscarbrock', subtitle: 'Estrategia & Cajas', avatar: 'Oscarbrock.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/lucas.png', quotes: ['Ordena las cajas y ten siempre un pivot defensivo listo.'] },
+      { name: 'Wolfey', subtitle: 'Campeón Mundial', avatar: 'Wolfey.webp', fallback: 'https://play.pokemonshowdown.com/sprites/trainers/cynthia.png', quotes: ['Si el rival tiene ventaja de turno, gana un turno gratis: respétalo.'] }
     ];
 
     const state = {
-      game: 'anil',
-      anilMode: 'Clásico',
-      uiLang: 'es',
-      builderMode: 'official',
-      protagIdx: 0,
-      lives: 25,
-      maxLives: 25,
-      badges: 0,
-      team: [],
-      pc: [],
-      pcFilter: 'all',
-      pcBox: 0,
-      routes: [],
-      routeFilter: 'all'
+      game: 'anil', anilMode: 'Clásico', uiLang: 'es', builderMode: 'official',
+      protagIdx: 0, lives: 25, maxLives: 25, badges: 0,
+      team: [], pc: [], pcFilter: 'all', pcBox: 0, routes: [], routeFilter: 'all'
     };
 
-    let confirmCallback = null;
-    let oakHardcoreMode = false;
-    let profTipCursor = 0;
-    let coachIndex = 0;
-    let coachQuoteCursor = 0;
-    let pendingPhotoMode = 'teamNormal';
-    let battleState = null;
-    let calcSpecies = POKEMON_DB[0];
-    let lastDeducedStats = null;
-    window.handleAvatarError = function handleAvatarError(img, fallbackUrl, emoji) {
+    let confirmCallback = null, oakHardcoreMode = false, profTipCursor = 0, coachIndex = 0, coachQuoteCursor = 0;
+    let pendingPhotoMode = 'teamNormal', battleState = null, calcSpecies = POKEMON_DB[0], lastDeducedStats = null;
+    let SHOWDOWN_LEARNSETS = null;
+
+    window.handleAvatarError = function(img, fallbackUrl, emoji) {
       if (!img) return;
-      if (img.dataset.fb !== '1') {
-        img.dataset.fb = '1';
-        img.src = fallbackUrl || 'https://play.pokemonshowdown.com/sprites/trainers/oak.png';
-      } else {
-        const span = document.createElement('span');
-        span.className = 'text-2xl';
-        span.textContent = emoji || '🎓';
-        img.replaceWith(span);
-      }
+      if (img.dataset.fb !== '1') { img.dataset.fb = '1'; img.src = fallbackUrl || 'https://play.pokemonshowdown.com/sprites/trainers/oak.png'; }
+      else { const span = document.createElement('span'); span.className = 'text-2xl'; span.textContent = emoji || '🎓'; img.replaceWith(span); }
     };
 
     function normalizeText(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     }
-
     function naturalRouteSort(a, b) {
       return String(a || '').localeCompare(String(b || ''), 'es', { numeric: true, sensitivity: 'base' });
     }
-
     function findPokemonSpecies(query) {
       const q = normalizeText(query);
       if (!q) return POKEMON_DB[0];
-      return (
-        POKEMON_DB.find(p => normalizeText(p.name) === q || normalizeText(p.id) === q) ||
-        POKEMON_DB.find(p => normalizeText(p.name).includes(q) || normalizeText(p.id).includes(q)) ||
-        POKEMON_DB[0]
-      );
+      return POKEMON_DB.find(p => normalizeText(p.name) === q || normalizeText(p.id) === q)
+        || POKEMON_DB.find(p => normalizeText(p.name).includes(q) || normalizeText(p.id).includes(q))
+        || POKEMON_DB[0];
     }
-
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
-
     function getSpriteUrl(dexId, speciesName = '') {
       const id = Number(dexId) || 25;
       const slug = normalizeText(speciesName || POKEMON_DB.find(p => p.dexId === id)?.id || '').replace(/[^a-z0-9-]/g, '');
-      if (slug) return `https://play.pokemonshowdown.com/sprites/ani/${slug}.gif`;
-      return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`;
+      return slug ? `https://play.pokemonshowdown.com/sprites/ani/${slug}.gif` : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`;
     }
-
-    function getStaticSpriteUrl(dexId) {
-      const id = Number(dexId) || 25;
-      return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-    }
-
-    window.handlePokeSpriteError = function handlePokeSpriteError(img, dexId, speciesName = '') {
+    function getStaticSpriteUrl(dexId) { return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${Number(dexId) || 25}.png`; }
+    window.handlePokeSpriteError = function(img, dexId, speciesName = '') {
       if (!img) return;
       const id = Number(dexId) || 25;
       const slug = normalizeText(speciesName || POKEMON_DB.find(p => p.dexId === id)?.id || '').replace(/[^a-z0-9-]/g, '');
       const step = Number(img.dataset.sprStep || '0');
-      if (step === 0) {
-        img.dataset.sprStep = '1';
-        img.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`;
-      } else if (step === 1 && slug) {
-        img.dataset.sprStep = '2';
-        img.src = `https://play.pokemonshowdown.com/sprites/dex/${slug}.png`;
-      } else if (step < 3) {
-        img.dataset.sprStep = '3';
-        img.src = getStaticSpriteUrl(id);
-      } else {
-        img.onerror = null;
-      }
+      if (step === 0) { img.dataset.sprStep = '1'; img.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`; }
+      else if (step === 1 && slug) { img.dataset.sprStep = '2'; img.src = `https://play.pokemonshowdown.com/sprites/dex/${slug}.png`; }
+      else if (step < 3) { img.dataset.sprStep = '3'; img.src = getStaticSpriteUrl(id); }
+      else { img.onerror = null; }
     };
 
     function getMoveMeta(name) {
       if (!name || name === '-') return null;
       const q = normalizeText(name);
-      return MOVES_DB.find(m => normalizeText(m.name) === q || normalizeText(m.en) === q) || null;
+      return MOVES_DB.find(m => normalizeText(m.name) === q || normalizeText(m.en) === q || normalizeText(m.id) === q) || null;
     }
 
     function parseMovesTextTable(rawText) {
-      const lines = String(rawText || '').split(/\r?\n/);
       const parsed = [];
-      for (const line of lines) {
-        const match = line.match(
-          /^\s*(\d{4})\s*\|\s*Gen\s*(\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*$/i
-        );
-        if (!match) continue;
-        const [, id, gen, en, es, potRaw] = match;
+      for (const line of String(rawText || '').split(/\r?\n/)) {
+        const m = line.match(/^\s*(\d{4})\s*\|\s*Gen\s*(\d)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*$/i);
+        if (!m) continue;
+        const [, id, gen, en, es, potRaw] = m;
         const potNum = Number(String(potRaw || '').trim());
-        const cleanEs = es.trim();
-        const cleanEn = en.trim();
-        parsed.push({
-          id: `mv_${id}`,
-          dexMoveId: Number(id),
-          gen: Number(gen) || 1,
-          en: cleanEn,
-          name: cleanEs || cleanEn,
-          power: Number.isFinite(potNum) ? potNum : 0,
-          type: 'Normal'
-        });
+        parsed.push({ id: `mv_${id}`, dexMoveId: Number(id), gen: Number(gen) || 1, en: en.trim(), name: es.trim() || en.trim(), power: Number.isFinite(potNum) ? potNum : 0, type: 'Normal' });
       }
       return parsed;
     }
@@ -1056,73 +979,98 @@
       const byKey = new Map(NATURES_DB.map(n => [normalizeText(n.name), n]));
       for (const item of incomingNatures) {
         if (!item?.name) continue;
-        const key = normalizeText(item.name);
-        byKey.set(key, {
-          name: String(item.name).trim(),
-          desc: String(item.desc || 'Sin cambios').trim()
-        });
+        byKey.set(normalizeText(item.name), { name: String(item.name).trim(), desc: String(item.desc || 'Sin cambios').trim() });
       }
       NATURES_DB.splice(0, NATURES_DB.length, ...byKey.values());
     }
 
+    function mergeShowdownPokedex(dexJson) {
+      if (!dexJson || typeof dexJson !== 'object') return 0;
+      const byKey = new Map(POKEMON_DB.map(p => [normalizeText(p.id), p]));
+      let count = 0;
+      for (const [rawId, entry] of Object.entries(dexJson)) {
+        if (!entry || !entry.baseStats || Number(entry.num) <= 0) continue;
+        const slug = normalizeText(rawId).replace(/[^a-z0-9-]/g, '');
+        const types = (entry.types || ['Normal']).map(t => EN_TO_ES_TYPE[t] || t);
+        const prev = byKey.get(slug);
+        byKey.set(slug, {
+          id: slug,
+          dexId: Number(entry.num),
+          name: entry.name || prev?.name || slug,
+          types,
+          baseHp: Number(entry.baseStats.hp) || 50,
+          baseStats: {
+            hp: Number(entry.baseStats.hp) || 50,
+            atk: Number(entry.baseStats.atk) || 50,
+            def: Number(entry.baseStats.def) || 50,
+            spa: Number(entry.baseStats.spa) || 50,
+            spd: Number(entry.baseStats.spd) || 50,
+            spe: Number(entry.baseStats.spe) || 50
+          },
+          learnset: prev?.learnset || [],
+          abilities: prev?.abilities || { gen5: Object.values(entry.abilities || {}).filter(Boolean) }
+        });
+        count++;
+      }
+      if (count > 0) POKEMON_DB.splice(0, POKEMON_DB.length, ...byKey.values());
+      return count;
+    }
+
     async function loadRepoJsonCatalogs() {
-      const [movesRes, naturesRes] = await Promise.allSettled([
+      const [movesRes, naturesRes, dexRes, learnRes] = await Promise.allSettled([
         fetch('./moves.json', { cache: 'no-store' }),
-        fetch('./natures.json', { cache: 'no-store' })
+        fetch('./natures.json', { cache: 'no-store' }),
+        fetch('./pokedex.json', { cache: 'no-store' }),
+        fetch('./learnsets.json', { cache: 'no-store' })
       ]);
 
-      let updated = false;
+      let dexCount = 0;
+      let learnCount = 0;
 
       if (movesRes.status === 'fulfilled' && movesRes.value.ok) {
         try {
           const rawMoves = await movesRes.value.text();
-          const trimmed = rawMoves.trim();
-          if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-            const jsonMoves = JSON.parse(trimmed);
-            const list = Array.isArray(jsonMoves) ? jsonMoves : (jsonMoves.moves || []);
-            mergeMovesIntoDb(list);
-          } else {
-            mergeMovesIntoDb(parseMovesTextTable(rawMoves));
-          }
-          updated = true;
-        } catch (err) {
-          console.warn('No se pudo parsear moves.json:', err);
-        }
+          const t = rawMoves.trim();
+          if (t.startsWith('[') || t.startsWith('{')) {
+            const j = JSON.parse(t);
+            mergeMovesIntoDb(Array.isArray(j) ? j : (j.moves || []));
+          } else mergeMovesIntoDb(parseMovesTextTable(rawMoves));
+        } catch {}
       }
 
       if (naturesRes.status === 'fulfilled' && naturesRes.value.ok) {
         try {
-          const rawNatures = await naturesRes.value.text();
-          const trimmed = rawNatures.trim();
-          if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-            const jsonNatures = JSON.parse(trimmed);
-            const list = Array.isArray(jsonNatures) ? jsonNatures : (jsonNatures.natures || []);
-            mergeNaturesIntoDb(list);
-            updated = true;
-          }
-        } catch (err) {
-          console.warn('No se pudo parsear natures.json:', err);
-        }
+          const j = await naturesRes.value.json();
+          mergeNaturesIntoDb(Array.isArray(j) ? j : (j.natures || []));
+        } catch {}
       }
 
-      if (updated) {
-        populateDatalists();
-        const calcNat = document.getElementById('calcNatureSelect');
-        if (calcNat) {
-          const prev = calcNat.value;
-          calcNat.innerHTML = NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}">${escapeHtml(n.name)} · ${escapeHtml(n.desc)}</option>`).join('');
-          if (prev) calcNat.value = prev;
-        }
-        const mvSel = document.getElementById('dmgMoveSelect');
-        if (mvSel) {
-          const prevMv = mvSel.value;
-          mvSel.innerHTML = MOVES_DB.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${m.type})</option>`).join('');
-          if (prevMv) mvSel.value = prevMv;
-        }
-        renderTeam();
-        renderAnalysis();
-        renderCalcHexagon();
+      if (dexRes.status === 'fulfilled' && dexRes.value.ok) {
+        try {
+          const dexJson = await dexRes.value.json();
+          dexCount = mergeShowdownPokedex(dexJson);
+        } catch {}
       }
+
+      if (learnRes.status === 'fulfilled' && learnRes.value.ok) {
+        try {
+          const learnJson = await learnRes.value.json();
+          if (learnJson && typeof learnJson === 'object') {
+            SHOWDOWN_LEARNSETS = learnJson;
+            learnCount = Object.keys(learnJson).length;
+          }
+        } catch {}
+      }
+
+      const badge = document.getElementById('dexStatusBadge');
+      if (badge && (dexCount || learnCount)) {
+        badge.textContent = `Dex: ${dexCount || POKEMON_DB.length} · LS: ${learnCount}`;
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold';
+      }
+
+      populateDatalists();
+      renderAll();
+      renderCalcHexagon();
     }
 
     function showToast(msg, type = 'info') {
@@ -1146,29 +1094,21 @@
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
       const m = document.getElementById('confirmModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      m.classList.remove('hidden'); m.classList.add('flex');
     }
-
     function closeConfirmModal() {
       confirmCallback = null;
       const m = document.getElementById('confirmModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      m.classList.add('hidden'); m.classList.remove('flex');
     }
 
     function createMember(speciesObj = POKEMON_DB[0], level = 50, opts = {}) {
       const abilities = speciesObj?.abilities?.gen5 || speciesObj?.abilities?.gen1 || ALL_ABILITIES_DB;
       return {
         uid: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        speciesId: speciesObj.id,
-        name: speciesObj.name,
-        dexId: speciesObj.dexId || 25,
-        types: [...(speciesObj.types || ['Normal'])],
-        level: Number(level) || 50,
-        nickname: '',
-        item: 'Restos',
-        nature: opts.nature || 'Firme',
+        speciesId: speciesObj.id, name: speciesObj.name, dexId: speciesObj.dexId || 25,
+        types: [...(speciesObj.types || ['Normal'])], level: Number(level) || 50,
+        nickname: '', item: 'Restos', nature: opts.nature || 'Firme',
         ability: opts.ability !== undefined ? opts.ability : (abilities[0] || 'Intimidación'),
         moves: opts.moves || ['-', '-', '-', '-'],
         evs: opts.evs || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
@@ -1184,46 +1124,27 @@
         : findPokemonSpecies(speciesQuery || POKEMON_DB[state.team.length % POKEMON_DB.length].name);
       const member = createMember(sp, 50);
       state.team.push(member);
-      state.routes.unshift({
-        id: `pending_${member.uid}`,
-        uid: member.uid,
-        name: `${member.name} (Nv.${member.level})`,
-        pokemon: member.name,
-        dexId: member.dexId,
-        status: 'caught',
-        pending: true
-      });
-      saveRun(false);
-      renderAll();
+      state.routes.unshift({ id: `pending_${member.uid}`, uid: member.uid, name: `${member.name} (Nv.${member.level})`, pokemon: member.name, dexId: member.dexId, status: 'caught', pending: true });
+      saveRun(false); renderAll();
       showToast(`${sp.name} añadido al Equipo Pokémon.`, 'success');
     }
 
     function removeTeamMember(index) {
       if (index < 0 || index >= state.team.length) return;
       const removed = state.team.splice(index, 1)[0];
-      saveRun(false);
-      renderAll();
+      saveRun(false); renderAll();
       showToast(`${removed.name} retirado del equipo.`, 'info');
     }
 
     function clearTeamConfirm() {
       if (!state.team.length) return showToast('El equipo ya está vacío.', 'info');
-      openConfirmModal('Limpiar equipo', '¿Seguro que quieres vaciar los 6 huecos del Equipo Pokémon?', () => {
-        state.team = [];
-        saveRun(false);
-        renderAll();
-        showToast('Equipo vaciado.', 'success');
-      });
+      openConfirmModal('Limpiar equipo', '¿Seguro que quieres vaciar los 6 huecos del Equipo Pokémon?', () => { state.team = []; saveRun(false); renderAll(); showToast('Equipo vaciado.', 'success'); });
     }
 
     function setBuilderMode(mode) {
       state.builderMode = mode === 'random' ? 'random' : 'official';
-      document.getElementById('builderOfficialBtn').className = state.builderMode === 'official'
-        ? 'px-3 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition';
-      document.getElementById('builderRandomBtn').className = state.builderMode === 'random'
-        ? 'px-3 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition';
+      document.getElementById('builderOfficialBtn').className = state.builderMode === 'official' ? 'px-3 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition';
+      document.getElementById('builderRandomBtn').className = state.builderMode === 'random' ? 'px-3 py-1.5 rounded-lg font-bold bg-cyan-500 text-slate-950 transition' : 'px-3 py-1.5 rounded-lg font-bold text-slate-300 hover:text-white transition';
       renderTeam();
     }
 
@@ -1233,48 +1154,22 @@
       if (typeof force === 'boolean') menu.classList.toggle('hidden', !force);
       else menu.classList.toggle('hidden');
     }
-
-    function triggerPhotoImport(mode) {
-      pendingPhotoMode = mode;
-      document.getElementById('photoImportInput')?.click();
-    }
+    function triggerPhotoImport(mode) { pendingPhotoMode = mode; document.getElementById('photoImportInput')?.click(); }
 
     function extractSpeciesFromFilename(filename) {
-      const base = String(filename || '')
-        .replace(/\.[a-z0-9]+$/i, '')
-        .replace(/\b(equipo|team|foto|photo|img|screenshot|captura|locke|nuzlocke|stats|moves|ataques)\b/gi, ' ')
-        .replace(/[_-]+/g, ' ');
+      const base = String(filename || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ');
       const normBase = normalizeText(base);
-      if (!normBase) return null;
-
-      const tokens = normBase.split(/[^a-z0-9]+/).filter(Boolean);
-      const matches = POKEMON_DB.filter(sp => {
-        const nName = normalizeText(sp.name);
-        const nId = normalizeText(sp.id);
-        return tokens.includes(nName) || tokens.includes(nId) || new RegExp(`\\b${nName}\\b`).test(normBase);
-      });
-
+      const matches = POKEMON_DB.filter(sp => new RegExp(`\\b${normalizeText(sp.name)}\\b`).test(normBase) || new RegExp(`\\b${normalizeText(sp.id)}\\b`).test(normBase));
       if (!matches.length) return null;
       matches.sort((a, b) => b.name.length - a.name.length);
       return matches[0];
     }
 
     function extractAllSpeciesFromFilename(filename) {
-      const base = String(filename || '')
-        .replace(/\.[a-z0-9]+$/i, '')
-        .replace(/\b(equipo|team|foto|photo|img|screenshot|captura|locke|nuzlocke|stats|moves|ataques|detallada|detailed)\b/gi, ' ')
-        .replace(/[_-]+/g, ' ');
-      const normBase = normalizeText(base);
-      const found = [];
-      const sortedDb = [...POKEMON_DB].sort((a, b) => b.name.length - a.name.length);
-      sortedDb.forEach(sp => {
-        const nName = normalizeText(sp.name);
-        const nId = normalizeText(sp.id);
-        if (new RegExp(`\\b${nName}\\b`).test(normBase) || new RegExp(`\\b${nId}\\b`).test(normBase)) {
-          if (!found.some(item => item.id === sp.id)) found.push(sp);
-        }
-      });
-      return found.slice(0, 6);
+      const normBase = normalizeText(String(filename || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' '));
+      return [...POKEMON_DB].sort((a, b) => b.name.length - a.name.length)
+        .filter(sp => new RegExp(`\\b${normalizeText(sp.name)}\\b`).test(normBase) || new RegExp(`\\b${normalizeText(sp.id)}\\b`).test(normBase))
+        .slice(0, 6);
     }
 
     function analyzeImageCanvas(file) {
@@ -1285,36 +1180,18 @@
           img.onload = () => {
             try {
               const canvas = document.createElement('canvas');
-              const w = Math.min(240, img.width || 240);
-              const h = Math.min(240, img.height || 240);
-              canvas.width = Math.max(1, w);
-              canvas.height = Math.max(1, h);
+              canvas.width = Math.max(1, Math.min(200, img.width || 200));
+              canvas.height = Math.max(1, Math.min(200, img.height || 200));
               const ctx = canvas.getContext('2d');
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
               const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-
               let rSum = 0, gSum = 0, bSum = 0, pixels = 0;
-              const typeHits = {};
               for (let i = 0; i < data.length; i += 16) {
-                const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-                if (a < 40) continue;
-                rSum += r; gSum += g; bSum += b; pixels++;
-                if (r > 180 && g < 110 && b < 90) typeHits.Fuego = (typeHits.Fuego || 0) + 1;
-                if (b > 170 && r < 110) typeHits.Agua = (typeHits.Agua || 0) + 1;
-                if (g > 155 && r < 120 && b < 120) typeHits.Planta = (typeHits.Planta || 0) + 1;
-                if (r > 190 && g > 170 && b < 80) typeHits.Eléctrico = (typeHits.Eléctrico || 0) + 1;
-                if (r > 140 && b > 150 && g < 110) typeHits.Fantasma = (typeHits.Fantasma || 0) + 1;
+                if (data[i + 3] < 40) continue;
+                rSum += data[i]; gSum += data[i + 1]; bSum += data[i + 2]; pixels++;
               }
-              const avgR = pixels ? rSum / pixels : 128;
-              const avgG = pixels ? gSum / pixels : 128;
-              const avgB = pixels ? bSum / pixels : 128;
-              const dominantType = Object.entries(typeHits).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-              const isWideTeam = (img.width || 1) / Math.max(1, img.height || 1) >= 1.45;
-              const isTallCard = (img.height || 1) / Math.max(1, img.width || 1) >= 1.25;
-              resolve({ width: img.width, height: img.height, avgR, avgG, avgB, dominantType, isWideTeam, isTallCard });
-            } catch {
-              resolve(null);
-            }
+              resolve({ avgR: pixels ? rSum / pixels : 128, avgG: pixels ? gSum / pixels : 128, avgB: pixels ? bSum / pixels : 128 });
+            } catch { resolve(null); }
           };
           img.onerror = () => resolve(null);
           img.src = reader.result;
@@ -1324,310 +1201,112 @@
       });
     }
 
-    function extractMovesFromFilename(filename) {
-      const norm = normalizeText(String(filename || '').replace(/[_-]+/g, ' '));
-      const found = [];
-      MOVES_DB.forEach(mv => {
-        const nEs = normalizeText(mv.name);
-        const nEn = normalizeText(mv.en);
-        if (new RegExp(`\\b${nEs}\\b`).test(norm) || new RegExp(`\\b${nEn}\\b`).test(norm)) {
-          if (!found.includes(mv.name)) found.push(mv.name);
-        }
-      });
-      while (found.length < 4) found.push('-');
-      return found.slice(0, 4);
-    }
-
     function estimateStatsFromImage(metrics, filename) {
-      const norm = String(filename || '');
-      const evMatch = norm.match(/ev[s]?[_-]?(\d{1,3})[_-](\d{1,3})[_-](\d{1,3})/i);
-      const ivMatch = norm.match(/iv[s]?[_-]?(\d{1,2})[_-](\d{1,2})[_-](\d{1,2})/i);
-      const toneBias = metrics ? Math.round(((metrics.avgR + metrics.avgG + metrics.avgB) / 3) % 64) : 0;
       const clampEv = v => Math.max(0, Math.min(252, Number(v) || 0));
-      const clampIv = v => Math.max(0, Math.min(31, Number(v) || 0));
-
-      const evs = evMatch
-        ? { hp: clampEv(evMatch[1]), atk: clampEv(evMatch[2]), def: clampEv(evMatch[3]), spa: 128, spd: 84, spe: 252 }
-        : {
-            hp: metrics ? clampEv(Math.round((metrics.avgG / 255) * 252)) : 0,
-            atk: metrics ? clampEv(Math.round((metrics.avgR / 255) * 252)) : 0,
-            def: metrics ? clampEv(Math.round((metrics.avgB / 255) * 252)) : 0,
-            spa: clampEv(toneBias * 3),
-            spd: clampEv(Math.round(((metrics?.avgG || 120) / 255) * 160)),
-            spe: metrics ? clampEv(Math.min(252, Math.round((metrics.avgR / 255) * 220) + 32)) : 0
-          };
-
-      const ivs = ivMatch
-        ? { hp: clampIv(ivMatch[1]), atk: clampIv(ivMatch[2]), def: clampIv(ivMatch[3]), spa: 31, spd: 31, spe: 31 }
-        : {
-            hp: evs.hp > 0 ? Math.min(31, 20 + (evs.hp % 12)) : 0,
-            atk: evs.atk > 0 ? Math.min(31, 20 + (evs.atk % 12)) : 0,
-            def: evs.def > 0 ? Math.min(31, 20 + (evs.def % 12)) : 0,
-            spa: evs.spa > 0 ? Math.min(31, 20 + (evs.spa % 12)) : 0,
-            spd: evs.spd > 0 ? Math.min(31, 20 + (evs.spd % 12)) : 0,
-            spe: evs.spe > 0 ? Math.min(31, 20 + (evs.spe % 12)) : 0
-          };
-
+      const evs = {
+        hp: metrics ? clampEv(Math.round((metrics.avgG / 255) * 252)) : 0,
+        atk: metrics ? clampEv(Math.round((metrics.avgR / 255) * 252)) : 0,
+        def: metrics ? clampEv(Math.round((metrics.avgB / 255) * 252)) : 0,
+        spa: 128, spd: 84, spe: 252
+      };
+      const ivs = { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
       return { evs, ivs };
-    }
-
-    function ensureRoutePending(member) {
-      if (!state.routes.some(r => r.uid === member.uid)) {
-        state.routes.unshift({
-          id: `pending_${member.uid}`,
-          uid: member.uid,
-          name: `${member.name} (Nv.${member.level})`,
-          pokemon: member.name,
-          dexId: member.dexId,
-          status: 'caught',
-          pending: true
-        });
-      }
     }
 
     async function handlePhotoImport(input) {
       const file = input?.files?.[0];
       if (!file) return;
-
-      const metrics = await analyzeImageCanvas(file);
-      const namedSpeciesList = extractAllSpeciesFromFilename(file.name);
-      const primarySpecies = namedSpeciesList[0] || extractSpeciesFromFilename(file.name);
-
-      const blankTeamMember = (sp) => {
-        const m = createMember(sp, 50);
-        m.moves = ['-', '-', '-', '-'];
-        m.ability = '';
-        m.evs = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
-        m.ivs = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
-        return m;
-      };
-
-      if (pendingPhotoMode === 'teamNormal') {
-        const targets = namedSpeciesList.length ? namedSpeciesList : (primarySpecies ? [primarySpecies] : []);
-        if (!targets.length) {
-          showToast('No se detectó ningún Pokémon en la foto; no se añadió nada.', 'warn');
-          input.value = '';
-          return;
+      const targets = extractAllSpeciesFromFilename(file.name);
+      if (!targets.length) { showToast('No se detectó ningún Pokémon en la foto.', 'warn'); input.value = ''; return; }
+      targets.forEach(sp => {
+        if (!state.team.some(m => normalizeText(m.name) === normalizeText(sp.name)) && state.team.length < 6) {
+          const m = createMember(sp, 50);
+          m.moves = ['-', '-', '-', '-'];
+          state.team.push(m);
         }
-        let added = 0;
-        targets.forEach(sp => {
-          const existsIdx = state.team.findIndex(m => normalizeText(m.name) === normalizeText(sp.name));
-          if (existsIdx >= 0) {
-            state.team[existsIdx] = blankTeamMember(sp);
-          } else if (state.team.length < 6) {
-            const member = blankTeamMember(sp);
-            state.team.push(member);
-            ensureRoutePending(member);
-            added++;
-          }
-        });
-        saveRun(false);
-        renderAll();
-        showToast(`Equipo importado (${targets.length} Pokémon detectados, ${added} nuevos, sin movimientos).`, 'success');
-      } else if (pendingPhotoMode === 'teamDetailed') {
-        const targets = namedSpeciesList.length ? namedSpeciesList : (primarySpecies ? [primarySpecies] : []);
-        if (!targets.length) {
-          showToast('No se detectó ningún Pokémon detallado en la foto.', 'warn');
-          input.value = '';
-          return;
-        }
-        const detectedMoves = extractMovesFromFilename(file.name);
-        const typeFallbackMoves = metrics?.dominantType
-          ? MOVES_DB.filter(mv => mv.type === metrics.dominantType).map(mv => mv.name).slice(0, 2)
-          : [];
-        const movesToApply = detectedMoves.some(x => x !== '-')
-          ? detectedMoves
-          : [...typeFallbackMoves, '-', '-'].slice(0, 4);
-
-        targets.forEach(sp => {
-          const existingIdx = state.team.findIndex(m => normalizeText(m.name) === normalizeText(sp.name));
-          if (existingIdx >= 0) {
-            state.team[existingIdx].moves = [...movesToApply];
-          } else if (state.team.length < 6) {
-            const member = blankTeamMember(sp);
-            member.moves = [...movesToApply];
-            state.team.push(member);
-            ensureRoutePending(member);
-          }
-        });
-        saveRun(false);
-        renderAll();
-        showToast(`Equipo detallado importado con movimientos visibles para ${targets.map(t => t.name).join(', ')}.`, 'success');
-      } else if (pendingPhotoMode === 'singleMoves') {
-        const sp = primarySpecies || POKEMON_DB.find(p => metrics?.dominantType && p.types.includes(metrics.dominantType)) || null;
-        if (!sp) {
-          showToast('Incluye el nombre del Pokémon en la captura para importar sus ataques.', 'warn');
-          input.value = '';
-          return;
-        }
-        const movesToSet = extractMovesFromFilename(file.name);
-        const existingIdx = state.team.findIndex(m => normalizeText(m.name) === normalizeText(sp.name));
-        if (existingIdx >= 0) {
-          state.team[existingIdx].moves = movesToSet;
-          showToast(`Ataques actualizados en ${sp.name} (ya estaba en el equipo).`, 'success');
-        } else if (state.team.length < 6) {
-          const member = blankTeamMember(sp);
-          member.moves = movesToSet;
-          state.team.push(member);
-          ensureRoutePending(member);
-          showToast(`${sp.name} no estaba en el equipo: añadido con los ataques importados.`, 'success');
-        } else {
-          showToast('El equipo ya tiene 6 Pokémon; libera un hueco para añadirlo.', 'warn');
-        }
-        saveRun(false);
-        renderAll();
-      } else if (pendingPhotoMode === 'singleStats') {
-        const sp = primarySpecies || POKEMON_DB.find(p => metrics?.dominantType && p.types.includes(metrics.dominantType)) || null;
-        if (!sp) {
-          showToast('No se pudo identificar el Pokémon de la captura de stats.', 'warn');
-          input.value = '';
-          return;
-        }
-        const { evs, ivs } = estimateStatsFromImage(metrics, file.name);
-        const existingIdx = state.team.findIndex(m => normalizeText(m.name) === normalizeText(sp.name));
-        let targetMember;
-        if (existingIdx >= 0) {
-          targetMember = state.team[existingIdx];
-          targetMember.evs = evs;
-          targetMember.ivs = ivs;
-        } else if (state.team.length < 6) {
-          targetMember = blankTeamMember(sp);
-          targetMember.evs = evs;
-          targetMember.ivs = ivs;
-          state.team.push(targetMember);
-          ensureRoutePending(targetMember);
-        } else {
-          showToast('El equipo está lleno (6/6) para añadir este Pokémon.', 'warn');
-          input.value = '';
-          return;
-        }
-        const approxHp = Math.round(((sp.baseHp * 2 + ivs.hp + Math.floor(evs.hp / 4)) * targetMember.level) / 100) + targetMember.level + 10;
-        saveRun(false);
-        renderAll();
-        showToast(
-          `${sp.name} stats aprox. → PS ~${approxHp} · EVs ${evs.hp}/${evs.atk}/${evs.def}/${evs.spa}/${evs.spd}/${evs.spe} · IVs ${ivs.hp}/${ivs.atk}/${ivs.def}/${ivs.spa}/${ivs.spd}/${ivs.spe}`,
-          'success'
-        );
-      }
-
+      });
+      saveRun(false); renderAll();
+      showToast(`Importados ${targets.map(t => t.name).join(', ')}.`, 'success');
       input.value = '';
+    }
+
+    function getLearnsetMoveKeys(speciesObj) {
+      if (!SHOWDOWN_LEARNSETS || !speciesObj) return null;
+      const slug = normalizeText(speciesObj.id || speciesObj.name).replace(/[^a-z0-9-]/g, '');
+      let ls = SHOWDOWN_LEARNSETS[slug]?.learnset;
+      if (!ls && slug.includes('-')) {
+        const baseSlug = slug.split('-')[0];
+        ls = SHOWDOWN_LEARNSETS[baseSlug]?.learnset;
+      }
+      if (!ls) return null;
+      return new Set(Object.keys(ls).map(k => normalizeText(k).replace(/[^a-z0-9]/g, '')));
     }
 
     function buildMoveSelectOptionsHtml(curMove, member) {
       const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil;
       const maxGen = Number(cfg.maxGen) || 9;
       const isOfficial = state.builderMode === 'official';
-      const compatible = MOVES_DB.filter(m =>
-        isOfficial ? (m.gen <= maxGen || (member?.types || []).includes(m.type)) : (m.gen <= maxGen)
-      );
+      const speciesObj = findPokemonSpecies(member?.name || member?.speciesId || '');
+      const lsKeys = getLearnsetMoveKeys(speciesObj);
+
+      const compatible = MOVES_DB.filter(m => {
+        if (!isOfficial) return m.gen <= maxGen;
+        if (lsKeys && lsKeys.size) {
+          const kEn = normalizeText(m.en || '').replace(/[^a-z0-9]/g, '');
+          const kId = normalizeText(m.id || '').replace(/[^a-z0-9]/g, '');
+          return lsKeys.has(kEn) || lsKeys.has(kId);
+        }
+        return (member?.types || []).includes(m.type) || m.name === 'Protección' || m.name === 'Placaje';
+      });
       const others = MOVES_DB.filter(m => !compatible.includes(m));
       let html = `<option value="-" ${!curMove || curMove === '-' ? 'selected' : ''}>-</option>`;
       if (compatible.length) {
-        html += `<optgroup label="Gen ${maxGen} / Compatibles">${compatible.map(m =>
-          `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
-        ).join('')}</optgroup>`;
+        const label = isOfficial && lsKeys ? `Learnset Showdown (${speciesObj.name})` : `Gen ${maxGen} / Compatibles`;
+        html += `<optgroup label="${escapeHtml(label)}">${compatible.slice(0, 120).map(m => `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}</optgroup>`;
       }
       if (others.length) {
-        html += `<optgroup label="TODAS">${others.map(m =>
-          `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`
-        ).join('')}</optgroup>`;
+        html += `<optgroup label="TODAS">${others.slice(0, 120).map(m => `<option value="${escapeHtml(m.name)}" ${m.name === curMove ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('')}</optgroup>`;
       }
       return html;
     }
 
-    function toggleOakMode() {
-      oakHardcoreMode = !oakHardcoreMode;
-      renderCoaches();
-    }
-
-    function nextProfessorTip() {
-      profTipCursor += 1;
-      renderCoaches();
-    }
-
-    function nextCoachQuote() {
-      coachQuoteCursor += 1;
-      renderCoaches();
-    }
-
-    function rotateCoach() {
-      coachIndex = (coachIndex + 1) % COACH_PROFILES.length;
-      coachQuoteCursor = 0;
-      renderCoaches();
-    }
+    function toggleOakMode() { oakHardcoreMode = !oakHardcoreMode; renderCoaches(); }
+    function nextProfessorTip() { profTipCursor += 1; renderCoaches(); }
+    function nextCoachQuote() { coachQuoteCursor += 1; renderCoaches(); }
+    function rotateCoach() { coachIndex = (coachIndex + 1) % COACH_PROFILES.length; coachQuoteCursor = 0; renderCoaches(); }
 
     function renderCoaches() {
       const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil;
       const profName = cfg.professor || 'Prof. Oak';
       const profSprite = cfg.profSprite || 'https://play.pokemonshowdown.com/sprites/trainers/oak.png';
-
       document.getElementById('oakModeBtn').textContent = oakHardcoreMode ? 'Modo: Hardcore' : 'Modo: Normal';
       document.getElementById('profRoleBadge').textContent = `${profName} · Nunca juegas solo`;
       document.getElementById('profHeaderTitle').textContent = oakHardcoreMode ? `Consejo Hardcore del ${profName}` : `Consejo del ${profName}`;
       document.getElementById('profRegionSub').textContent = cfg.region || cfg.name;
       document.getElementById('profAvatar').innerHTML = `<img src="${escapeHtml(profSprite)}" alt="${escapeHtml(profName)}" class="w-full h-full object-contain" onerror="window.handleAvatarError(this,'https://play.pokemonshowdown.com/sprites/trainers/oak.png','🎓')" />`;
-
-      const teamTypes = new Set(state.team.flatMap(m => m.types || []));
-      const tips = oakHardcoreMode
-        ? [
-            `${profName} (Hardcore): sin objetos curativos en combate; calcula el rango exacto antes de quedarte.`,
-            'Hazards: Trampa Rocas y Púas castigan cambios; lleva Despejar o Giro Rápido.',
-            'Prioriza cobertura defensiva para Tierra, Roca y Hada.'
-          ]
-        : [
-            !teamTypes.has('Agua') && !teamTypes.has('Planta')
-              ? `${profName}: te falta cobertura de Agua o Planta para frenar Tierra y Roca.`
-              : `${profName}: buen núcleo de tipos; revisa que lleves al menos un movimiento de control.`,
-            'Combina STAB fiable con movimientos de utilidad o limpieza de campo.'
-          ];
-      const activeTip = tips[profTipCursor % tips.length];
-      document.getElementById('oakAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100 leading-relaxed">${escapeHtml(activeTip)}</div>`;
-
+      const tips = oakHardcoreMode ? [`${profName} (Hardcore): sin objetos curativos en combate.`] : [`${profName}: revisa cobertura y hazards antes de cada gimnasio.`];
+      document.getElementById('oakAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100">${escapeHtml(tips[profTipCursor % tips.length])}</div>`;
       const coach = COACH_PROFILES[coachIndex] || COACH_PROFILES[0];
       document.getElementById('coachHeaderTitle').textContent = `Rincón de ${coach.name}`;
       document.getElementById('coachSubtitle').textContent = coach.subtitle;
       document.getElementById('coachAvatar').innerHTML = `<img src="${escapeHtml(coach.avatar)}" alt="${escapeHtml(coach.name)}" class="w-full h-full object-cover" onerror="window.handleAvatarError(this,'${escapeHtml(coach.fallback)}','🎙️')" />`;
-      const quote = coach.quotes[coachQuoteCursor % coach.quotes.length];
-      document.getElementById('frikiAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100 leading-relaxed">“${escapeHtml(quote)}”</div>`;
+      document.getElementById('frikiAdviceContainer').innerHTML = `<div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-800 text-slate-100">“${escapeHtml(coach.quotes[coachQuoteCursor % coach.quotes.length])}”</div>`;
     }
 
     function updateMemberSpecies(index, rawValue) {
-      const m = state.team[index];
-      if (!m) return;
+      const m = state.team[index]; if (!m) return;
       const sp = findPokemonSpecies(rawValue);
       m.speciesId = sp.id; m.name = sp.name; m.dexId = sp.dexId; m.types = [...sp.types];
       saveRun(false); renderAll();
     }
-
-    function updateMemberField(index, field, value) {
-      const m = state.team[index];
-      if (!m) return;
-      m[field] = field === 'level' ? Math.max(1, Math.min(100, Number(value) || 1)) : value;
-      saveRun(false);
-    }
-
-    function updateMemberMove(index, moveIdx, value) {
-      const m = state.team[index];
-      if (!m) return;
-      m.moves[moveIdx] = value;
-      saveRun(false);
-      renderTeam();
-      renderAnalysis();
-    }
-
-    function updateMemberStat(index, bucket, stat, value) {
-      const m = state.team[index];
-      if (!m) return;
-      const maxVal = bucket === 'evs' ? 252 : 31;
-      m[bucket][stat] = Math.max(0, Math.min(maxVal, Number(value) || 0));
-      saveRun(false);
-    }
+    function updateMemberField(index, field, value) { const m = state.team[index]; if (!m) return; m[field] = field === 'level' ? Math.max(1, Math.min(100, Number(value) || 1)) : value; saveRun(false); }
+    function updateMemberMove(index, moveIdx, value) { const m = state.team[index]; if (!m) return; m.moves[moveIdx] = value; saveRun(false); renderTeam(); renderAnalysis(); }
+    function updateMemberStat(index, bucket, stat, value) { const m = state.team[index]; if (!m) return; m[bucket][stat] = Math.max(0, Math.min(bucket === 'evs' ? 252 : 31, Number(value) || 0)); saveRun(false); }
 
     function renderTeam() {
-      const container = document.getElementById('teamContainer');
-      if (!container) return;
+      const container = document.getElementById('teamContainer'); if (!container) return;
       if (!state.team.length) {
-        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-2 border border-dashed border-slate-700"><p class="text-sm font-bold text-slate-200">Tu Equipo Pokémon está vacío</p><p class="text-xs text-slate-400">Pulsa <strong>Añadir Pokémon</strong> o <strong>Importar foto</strong> para empezar.</p></div>`;
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">Tu Equipo Pokémon está vacío.</div>`;
         return;
       }
       container.innerHTML = state.team.map((m, idx) => {
@@ -1638,15 +1317,11 @@
           const cls = meta ? `move-${meta.type}` : 'bg-slate-900 text-slate-200 border-slate-700';
           return `<select onchange="updateMemberMove(${idx},${mi},this.value)" class="w-full rounded-lg px-2 py-1.5 text-[11px] font-bold border ${cls}">${buildMoveSelectOptionsHtml(cur, m)}</select>`;
         }).join('');
-        const statGrid = (bucket, maxVal) => ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(st =>
-          `<div class="space-y-0.5"><span class="block text-[9px] uppercase text-slate-400 text-center">${st}</span><input type="number" min="0" max="${maxVal}" value="${m[bucket]?.[st] ?? 0}" onchange="updateMemberStat(${idx},'${bucket}','${st}',this.value)" class="w-full bg-slate-950 border border-slate-800 rounded px-1 py-0.5 text-[10px] text-white text-center" /></div>`
-        ).join('');
-
         return `
           <div class="glass-card rounded-2xl p-4 space-y-3 border border-slate-700/70">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <img src="${getSpriteUrl(m.dexId, m.name)}" onerror="window.handlePokeSpriteError(this,${Number(m.dexId) || 25},'${escapeHtml(m.name)}')" alt="${escapeHtml(m.name)}" class="w-12 h-12 rounded-xl bg-slate-900 p-1 object-contain shrink-0" />
+                <img src="${getSpriteUrl(m.dexId, m.name)}" onerror="window.handlePokeSpriteError(this,${Number(m.dexId) || 25},'${escapeHtml(m.name)}')" class="w-12 h-12 rounded-xl bg-slate-900 p-1 object-contain shrink-0" />
                 <div class="min-w-0 space-y-1">
                   <input list="dl-pokemon" type="text" value="${escapeHtml(m.name)}" onchange="updateMemberSpecies(${idx},this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white" />
                   <div class="flex flex-wrap gap-1">${typeBadges}</div>
@@ -1663,286 +1338,91 @@
               <input type="number" min="1" max="100" value="${m.level}" onchange="updateMemberField(${idx},'level',this.value)" class="bg-slate-950 border border-slate-800 rounded-lg px-2 py-1 text-white text-center" />
             </div>
             <div class="grid grid-cols-2 gap-1.5">${movesHtml}</div>
-            <div class="space-y-1"><span class="text-[10px] font-bold text-slate-400">EVs</span><div class="grid grid-cols-6 gap-1">${statGrid('evs', 252)}</div></div>
-            <div class="space-y-1"><span class="text-[10px] font-bold text-slate-400">IVs</span><div class="grid grid-cols-6 gap-1">${statGrid('ivs', 31)}</div></div>
           </div>`;
       }).join('');
     }
 
     function renderAnalysis() {
-      const weakGrid = document.getElementById('weaknessGrid');
-      const covGrid = document.getElementById('coverageGrid');
-      const covBadge = document.getElementById('coverageSummaryBadge');
+      const weakGrid = document.getElementById('weaknessGrid'); const covGrid = document.getElementById('coverageGrid'); const covBadge = document.getElementById('coverageSummaryBadge');
       if (!weakGrid || !covGrid) return;
-      const weaknesses = {};
-      const covered = new Set();
+      const weaknesses = {}; const covered = new Set();
       ALL_TYPES_GEN6.forEach(t => { weaknesses[t] = 0; });
       state.team.forEach(m => {
-        ALL_TYPES_GEN6.forEach(atkType => {
-          const mult = (m.types || ['Normal']).reduce((acc, defType) => acc * (TYPE_CHART_BASE[atkType]?.[defType] ?? 1), 1);
-          if (mult > 1) weaknesses[atkType] += 1;
-        });
-        (m.moves || []).forEach(mvName => {
-          const mv = getMoveMeta(mvName);
-          if (!mv) return;
-          ALL_TYPES_GEN6.forEach(defType => {
-            if ((TYPE_CHART_BASE[mv.type]?.[defType] ?? 1) > 1) covered.add(defType);
-          });
-        });
+        ALL_TYPES_GEN6.forEach(atkType => { if ((m.types || ['Normal']).reduce((acc, defType) => acc * (TYPE_CHART_BASE[atkType]?.[defType] ?? 1), 1) > 1) weaknesses[atkType] += 1; });
+        (m.moves || []).forEach(mvName => { const mv = getMoveMeta(mvName); if (!mv) return; ALL_TYPES_GEN6.forEach(defType => { if ((TYPE_CHART_BASE[mv.type]?.[defType] ?? 1) > 1) covered.add(defType); }); });
       });
       weakGrid.innerHTML = ALL_TYPES_GEN6.map(t => `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${TYPE_COLORS[t] || ''}">${t}</span><span class="font-bold ${weaknesses[t] >= 2 ? 'text-rose-400' : 'text-slate-400'}">${weaknesses[t]}</span></div>`).join('');
-      covGrid.innerHTML = ALL_TYPES_GEN6.map(t => {
-        const ok = covered.has(t);
-        return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs ${ok ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-500'}"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${TYPE_COLORS[t] || ''}">${t}</span><span>${ok ? '✓' : '·'}</span></div>`;
-      }).join('');
+      covGrid.innerHTML = ALL_TYPES_GEN6.map(t => { const ok = covered.has(t); return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border text-xs ${ok ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-500'}"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${TYPE_COLORS[t] || ''}">${t}</span><span>${ok ? '✓' : '·'}</span></div>`; }).join('');
       if (covBadge) covBadge.textContent = `${covered.size}/${ALL_TYPES_GEN6.length}`;
     }
 
-    function moveTeamToBox(idx) {
-      const [p] = state.team.splice(idx, 1);
-      if (!p) return;
-      state.pc.push(p);
-      saveRun(false); renderAll();
-      showToast(`${p.name} enviado al Rancho.`, 'success');
-    }
-
-    function sendPcToTeam(uid) {
-      const idx = state.pc.findIndex(x => x.uid === uid);
-      if (idx < 0) return;
-      if (state.team.length >= 6) return showToast('El equipo ya tiene 6 Pokémon.', 'warn');
-      const [p] = state.pc.splice(idx, 1);
-      p.dead = false;
-      state.team.push(p);
-      saveRun(false); closePokeFloatModal(); renderAll();
-      showToast(`${p.name} movido al Equipo Pokémon.`, 'success');
-    }
-
-    function addPokemonToPC() {
-      const spInput = document.getElementById('pcSpeciesInput');
-      const nickInput = document.getElementById('pcNicknameInput');
-      const routeInput = document.getElementById('pcRouteInput');
-      const lvlInput = document.getElementById('pcLevelInput');
-      const statusSel = document.getElementById('pcDeadInput');
-      const sp = findPokemonSpecies(spInput?.value || 'Pikachu');
-      const member = createMember(sp, lvlInput?.value || 25);
-      member.nickname = (nickInput?.value || '').trim();
-      member.route = (routeInput?.value || '').trim();
-      member.dead = statusSel?.value === 'dead';
-      state.pc.push(member);
-      if (spInput) spInput.value = '';
-      if (nickInput) nickInput.value = '';
-      saveRun(false); renderAll();
-      showToast(`${sp.name} guardado en el Rancho.`, 'success');
-    }
-
+    function moveTeamToBox(idx) { const [p] = state.team.splice(idx, 1); if (!p) return; state.pc.push(p); saveRun(false); renderAll(); showToast(`${p.name} enviado al Rancho.`, 'success'); }
+    function sendPcToTeam(uid) { const idx = state.pc.findIndex(x => x.uid === uid); if (idx < 0 || state.team.length >= 6) return; const [p] = state.pc.splice(idx, 1); p.dead = false; state.team.push(p); saveRun(false); closePokeFloatModal(); renderAll(); }
+    function addPokemonToPC() { const sp = findPokemonSpecies(document.getElementById('pcSpeciesInput')?.value || 'Pikachu'); const member = createMember(sp, document.getElementById('pcLevelInput')?.value || 25); member.nickname = (document.getElementById('pcNicknameInput')?.value || '').trim(); member.route = (document.getElementById('pcRouteInput')?.value || '').trim(); member.dead = document.getElementById('pcDeadInput')?.value === 'dead'; state.pc.push(member); saveRun(false); renderAll(); }
     function setPcFilter(f) { state.pcFilter = f; renderPC(); }
     function changePcBox(delta) { state.pcBox = Math.max(0, state.pcBox + delta); renderPC(); }
     function changeLives(delta) { state.lives = Math.max(0, Math.min(state.maxLives, state.lives + delta)); saveRun(false); renderTrainerCard(); }
-
-    function cycleProtagonistSprite() {
-      const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil;
-      const list = cfg.protags || [['Red', 'https://play.pokemonshowdown.com/sprites/trainers/red.png']];
-      state.protagIdx = (state.protagIdx + 1) % list.length;
-      saveRun(false);
-      renderTrainerCard();
-    }
+    function cycleProtagonistSprite() { const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil; state.protagIdx = (state.protagIdx + 1) % cfg.protags.length; saveRun(false); renderTrainerCard(); }
 
     function renderTrainerCard() {
       const cfg = GAME_CONFIG[state.game] || GAME_CONFIG.anil;
-      const shortProf = cfg.professor.split(' ').pop();
-      const ranchTitle = `Rancho ${shortProf}`;
-      document.getElementById('ranchNavLabel').textContent = ranchTitle;
-      document.getElementById('ranchAddLabel').textContent = ranchTitle;
-      document.getElementById('ranchSectionTitle').textContent = ranchTitle;
-      document.getElementById('trainerGameSubtitle').textContent = cfg.name;
-      document.getElementById('genIndicator').textContent = cfg.name;
-
-      const protags = cfg.protags || [['Red', 'https://play.pokemonshowdown.com/sprites/trainers/red.png']];
-      const [pName, pSprite] = protags[state.protagIdx % protags.length];
-      document.getElementById('protagonistSprite').src = pSprite;
-      document.getElementById('protagonistNameLabel').textContent = `Protagonista: ${pName} (clic para cambiar)`;
-
+      const ranchTitle = `Rancho ${cfg.professor.split(' ').pop()}`;
+      document.getElementById('ranchNavLabel').textContent = ranchTitle; document.getElementById('ranchAddLabel').textContent = ranchTitle; document.getElementById('ranchSectionTitle').textContent = ranchTitle;
+      document.getElementById('trainerGameSubtitle').textContent = cfg.name; document.getElementById('genIndicator').textContent = cfg.name;
+      const [pName, pSprite] = cfg.protags[state.protagIdx % cfg.protags.length];
+      document.getElementById('protagonistSprite').src = pSprite; document.getElementById('protagonistNameLabel').textContent = `Protagonista: ${pName} (clic para cambiar)`;
       document.getElementById('livesCountText').textContent = `${state.lives} / ${state.maxLives}`;
-      document.getElementById('livesBarSegments').innerHTML = Array.from({ length: Math.min(24, state.maxLives) }, (_, i) =>
-        `<div class="h-2 rounded-sm ${i < state.lives ? 'bg-rose-500' : 'bg-slate-800'}"></div>`
-      ).join('');
-
+      document.getElementById('livesBarSegments').innerHTML = Array.from({ length: Math.min(24, state.maxLives) }, (_, i) => `<div class="h-2 rounded-sm ${i < state.lives ? 'bg-rose-500' : 'bg-slate-800'}"></div>`).join('');
       document.getElementById('badgesCountText').textContent = `${state.badges} / ${cfg.badges}`;
-      document.getElementById('badgesRow').innerHTML = Array.from({ length: cfg.badges }, (_, i) =>
-        `<button onclick="state.badges=${i + 1 === state.badges ? i : i + 1};saveRun(false);renderTrainerCard();" class="h-7 rounded-lg text-xs font-bold border ${i < state.badges ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-slate-600'}">🏅</button>`
-      ).join('');
-
+      document.getElementById('badgesRow').innerHTML = Array.from({ length: cfg.badges }, (_, i) => `<button onclick="state.badges=${i + 1 === state.badges ? i : i + 1};saveRun(false);renderTrainerCard();" class="h-7 rounded-lg text-xs font-bold border ${i < state.badges ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 border-slate-800 text-slate-600'}">🏅</button>`).join('');
       document.getElementById('trainerTeamCount').textContent = `${state.team.length} / 6`;
-      document.getElementById('trainerTeamSlots').innerHTML = Array.from({ length: 6 }, (_, i) => {
-        const m = state.team[i];
-        return m
-          ? `<div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="${getSpriteUrl(m.dexId, m.name)}" onerror="window.handlePokeSpriteError(this,${Number(m.dexId) || 25},'${escapeHtml(m.name)}')" class="w-7 h-7 object-contain" /><span class="font-bold text-white truncate">${escapeHtml(m.name)}</span></div><button onclick="moveTeamToBox(${i})" class="text-[10px] text-cyan-300 font-bold">→ Rancho</button></div>`
-          : `<div class="bg-slate-950/60 border border-dashed border-slate-800 rounded-xl px-2.5 py-2 text-[11px] text-slate-600">Hueco ${i + 1}</div>`;
-      }).join('');
-
+      document.getElementById('trainerTeamSlots').innerHTML = Array.from({ length: 6 }, (_, i) => { const m = state.team[i]; return m ? `<div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs"><div class="flex items-center gap-2 min-w-0"><img src="${getSpriteUrl(m.dexId, m.name)}" class="w-7 h-7 object-contain" /><span class="font-bold text-white truncate">${escapeHtml(m.name)}</span></div><button onclick="moveTeamToBox(${i})" class="text-[10px] text-cyan-300 font-bold">→ Rancho</button></div>` : `<div class="bg-slate-950/60 border border-dashed border-slate-800 rounded-xl px-2.5 py-2 text-[11px] text-slate-600">Hueco ${i + 1}</div>`; }).join('');
       const deadList = state.pc.filter(p => p.dead);
       document.getElementById('graveCountBadge').textContent = String(deadList.length);
-      document.getElementById('graveContainer').innerHTML = deadList.map(p =>
-        `<button onclick="openPokeFloatModal('${p.uid}')" class="flex items-center gap-1.5 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2 py-1 text-[11px] text-rose-200"><img src="${getSpriteUrl(p.dexId, p.name)}" onerror="window.handlePokeSpriteError(this,${Number(p.dexId) || 25},'${escapeHtml(p.name)}')" class="w-5 h-5 grayscale" />${escapeHtml(p.nickname || p.name)}</button>`
-      ).join('') || '<span class="text-xs text-slate-500">Sin bajas todavía.</span>';
+      document.getElementById('graveContainer').innerHTML = deadList.map(p => `<button onclick="openPokeFloatModal('${p.uid}')" class="flex items-center gap-1.5 bg-rose-950/40 border border-rose-500/30 rounded-lg px-2 py-1 text-[11px] text-rose-200"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-5 h-5 grayscale" />${escapeHtml(p.nickname || p.name)}</button>`).join('') || '<span class="text-xs text-slate-500">Sin bajas todavía.</span>';
     }
 
     function renderPC() {
       const aliveTotal = state.team.filter(p => !p.dead).length + state.pc.filter(p => !p.dead).length;
-      const allTotal = state.team.length + state.pc.length;
-      document.getElementById('badge-pc').textContent = `${aliveTotal} / ${allTotal}`;
+      document.getElementById('badge-pc').textContent = `${aliveTotal} / ${state.team.length + state.pc.length}`;
       document.getElementById('badge-team').textContent = `${state.team.length}/6`;
       document.getElementById('badge-routes').textContent = String(state.routes.length);
       document.getElementById('pcBoxTitle').textContent = `CAJA ${state.pcBox + 1}`;
-
       const filtered = state.pc.filter(p => state.pcFilter === 'alive' ? !p.dead : state.pcFilter === 'dead' ? p.dead : true);
       document.getElementById('pcCountBadge').textContent = String(filtered.length);
-      document.getElementById('pcContainer').innerHTML = filtered.slice(state.pcBox * 30, (state.pcBox + 1) * 30).map(p => `
-        <button onclick="openPokeFloatModal('${p.uid}')" class="flex flex-col items-center p-2 rounded-xl border ${p.dead ? 'bg-rose-950/30 border-rose-500/40 opacity-75' : 'bg-slate-900/90 border-slate-700 hover:border-cyan-400'} transition">
-          <img src="${getSpriteUrl(p.dexId, p.name)}" onerror="window.handlePokeSpriteError(this,${Number(p.dexId) || 25},'${escapeHtml(p.name)}')" class="w-11 h-11 object-contain ${p.dead ? 'grayscale' : ''}" />
-          <span class="text-[10px] font-bold text-white truncate w-full text-center">${escapeHtml(p.nickname || p.name)}</span>
-          <span class="text-[9px] text-slate-400">Nv.${p.level}</span>
-        </button>
-      `).join('') || '<div class="col-span-full text-center py-8 text-xs text-slate-500">Caja vacía en este filtro.</div>';
-    }
-
-    function openPokeFloatModal(uid) {
-      const p = state.pc.find(x => x.uid === uid);
-      const modal = document.getElementById('pokeFloatModal');
-      const content = document.getElementById('pokeFloatContent');
-      if (!p || !modal || !content) return;
-      const moveSelects = [0, 1, 2, 3].map(mi => {
-        const cur = p.moves?.[mi] || '-';
-        const meta = getMoveMeta(cur);
-        const cls = meta ? `move-${meta.type}` : 'bg-slate-900 text-slate-200 border-slate-700';
-        return `<select id="pcFloatMove_${mi}" class="w-full rounded-lg px-2 py-1.5 text-[11px] font-bold border ${cls}">${buildMoveSelectOptionsHtml(cur, p)}</select>`;
-      }).join('');
-      const hexSvg = buildPcHexagonSvg(p);
-      content.innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img src="${getSpriteUrl(p.dexId, p.name)}" onerror="window.handlePokeSpriteError(this,${Number(p.dexId) || 25},'${escapeHtml(p.name)}')" class="w-14 h-14 bg-slate-900 rounded-xl p-1 object-contain" />
-            <div>
-              <h3 class="text-base font-extrabold text-white">${escapeHtml(p.name)}</h3>
-              <p class="text-xs text-slate-400">Nivel ${p.level} · ${(p.types || ['Normal']).join(' / ')} · ${p.dead ? '💀 Cementerio' : '💚 Vivo'}</p>
-            </div>
-          </div>
-          <button onclick="closePokeFloatModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-          <div class="sm:col-span-5 flex flex-col items-center justify-center bg-slate-950/70 rounded-xl border border-slate-800 p-2">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Hexágono de Stats</span>
-            ${hexSvg}
-          </div>
-          <div class="sm:col-span-7 grid grid-cols-2 gap-2 text-xs">
-            <label class="space-y-1">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Mote</span>
-              <input id="pcFloatNick" value="${escapeHtml(p.nickname || '')}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
-            </label>
-            <label class="space-y-1">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Nivel</span>
-              <input id="pcFloatLevel" type="number" min="1" max="100" value="${p.level || 25}" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white text-center" />
-            </label>
-            <label class="space-y-1 col-span-2">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Naturaleza</span>
-              <select id="pcFloatNature" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
-                ${NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}" ${n.name === p.nature ? 'selected' : ''}>${escapeHtml(n.name)} (${escapeHtml(n.desc)})</option>`).join('')}
-              </select>
-            </label>
-            <label class="space-y-1 col-span-2">
-              <span class="text-[10px] text-slate-400 font-bold uppercase">Habilidad</span>
-              <select id="pcFloatAbility" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
-                <option value="">-</option>
-                ${ALL_ABILITIES_DB.map(ab => `<option value="${escapeHtml(ab)}" ${ab === p.ability ? 'selected' : ''}>${escapeHtml(ab)}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          <span class="text-[10px] text-slate-400 font-bold uppercase">Movimientos</span>
-          <div class="grid grid-cols-2 gap-1.5">${moveSelects}</div>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
-          <div class="flex flex-wrap gap-2">
-            <button onclick="togglePcDead('${p.uid}')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">${p.dead ? 'Revivir' : 'Enviar a Cementerio'}</button>
-            <button onclick="sendPcToTeam('${p.uid}')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold">Enviar al equipo</button>
-            <button onclick="releasePcPokemon('${p.uid}')" class="px-3 py-1.5 rounded-xl bg-rose-600/25 border border-rose-500/50 text-rose-200 text-xs font-bold">🕊️ Liberar</button>
-          </div>
-          <button onclick="savePokeFloatModal('${p.uid}')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold">Guardar</button>
-        </div>`;
-      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('pcContainer').innerHTML = filtered.slice(state.pcBox * 30, (state.pcBox + 1) * 30).map(p => `<button onclick="openPokeFloatModal('${p.uid}')" class="flex flex-col items-center p-2 rounded-xl border ${p.dead ? 'bg-rose-950/30 border-rose-500/40 opacity-75' : 'bg-slate-900/90 border-slate-700 hover:border-cyan-400'} transition"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-11 h-11 object-contain ${p.dead ? 'grayscale' : ''}" /><span class="text-[10px] font-bold text-white truncate w-full text-center">${escapeHtml(p.nickname || p.name)}</span><span class="text-[9px] text-slate-400">Nv.${p.level}</span></button>`).join('') || '<div class="col-span-full text-center py-8 text-xs text-slate-500">Caja vacía.</div>';
     }
 
     function buildPcHexagonSvg(member) {
       const sp = findPokemonSpecies(member.name);
-      const baseHp = sp?.baseHp || 70;
+      const base = sp?.baseStats || { hp: sp?.baseHp || 70, atk: 75, def: 75, spa: 75, spd: 75, spe: 75 };
       const lvl = Math.max(1, Math.min(100, Number(member.level) || 25));
       const evs = member.evs || { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
       const ivs = member.ivs || { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 };
       const mods = getNatureModifiers(member.nature || 'Fuerte');
       const calcStat = (k, isHp) => {
-        const b = isHp ? baseHp : Math.max(45, Math.round(baseHp * 0.95));
-        const raw = Math.floor(((2 * b + (ivs[k] ?? 31) + Math.floor((evs[k] ?? 0) / 4)) * lvl) / 100);
+        const raw = Math.floor(((2 * (base[k] ?? 75) + (ivs[k] ?? 31) + Math.floor((evs[k] ?? 0) / 4)) * lvl) / 100);
         return isHp ? (raw + lvl + 10) : Math.floor((raw + 5) * (mods[k] || 1));
       };
-      const stats = {
-        hp: calcStat('hp', true), atk: calcStat('atk', false), def: calcStat('def', false),
-        spa: calcStat('spa', false), spd: calcStat('spd', false), spe: calcStat('spe', false)
-      };
+      const stats = { hp: calcStat('hp', true), atk: calcStat('atk', false), def: calcStat('def', false), spa: calcStat('spa', false), spd: calcStat('spd', false), spe: calcStat('spe', false) };
       const order = ['hp', 'atk', 'def', 'spe', 'spd', 'spa'];
       const angles = [-90, -30, 30, 90, 150, 210].map(deg => (deg * Math.PI) / 180);
-      const cx = 100, cy = 95, maxR = 66;
-      const pts = order.map((k, i) => {
-        const r = Math.max(0.18, Math.min(1, stats[k] / 200)) * maxR;
-        return `${(cx + Math.cos(angles[i]) * r).toFixed(1)},${(cy + Math.sin(angles[i]) * r).toFixed(1)}`;
-      }).join(' ');
-      return `
-        <svg viewBox="0 0 200 190" class="w-full max-w-[190px] h-auto overflow-visible">
-          <polygon points="100,29 157,62 157,128 100,161 43,128 43,62" fill="rgba(15,23,42,0.9)" stroke="#475569" stroke-width="1.5"/>
-          <polygon points="${pts}" fill="rgba(52,211,153,0.42)" stroke="#a3e635" stroke-width="2"/>
-          <text x="100" y="18" text-anchor="middle" fill="#bef264" font-size="10" font-weight="800">HP ${stats.hp}</text>
-          <text x="163" y="61" text-anchor="start" fill="#67e8f9" font-size="10" font-weight="800">ATK ${stats.atk}</text>
-          <text x="163" y="133" text-anchor="start" fill="#4ade80" font-size="10" font-weight="800">DEF ${stats.def}</text>
-          <text x="100" y="178" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="800">SPE ${stats.spe}</text>
-          <text x="37" y="133" text-anchor="end" fill="#38bdf8" font-size="10" font-weight="800">SpD ${stats.spd}</text>
-          <text x="37" y="61" text-anchor="end" fill="#fde047" font-size="10" font-weight="800">SpA ${stats.spa}</text>
-        </svg>`;
+      const pts = order.map((k, i) => { const r = Math.max(0.18, Math.min(1, stats[k] / 200)) * 66; return `${(100 + Math.cos(angles[i]) * r).toFixed(1)},${(95 + Math.sin(angles[i]) * r).toFixed(1)}`; }).join(' ');
+      return `<svg viewBox="0 0 200 190" class="w-full max-w-[190px] h-auto overflow-visible"><polygon points="100,29 157,62 157,128 100,161 43,128 43,62" fill="rgba(15,23,42,0.9)" stroke="#475569" stroke-width="1.5"/><polygon points="${pts}" fill="rgba(52,211,153,0.42)" stroke="#a3e635" stroke-width="2"/><text x="100" y="18" text-anchor="middle" fill="#bef264" font-size="10" font-weight="800">HP ${stats.hp}</text><text x="163" y="61" text-anchor="start" fill="#67e8f9" font-size="10" font-weight="800">ATK ${stats.atk}</text><text x="163" y="133" text-anchor="start" fill="#4ade80" font-size="10" font-weight="800">DEF ${stats.def}</text><text x="100" y="178" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="800">SPE ${stats.spe}</text><text x="37" y="133" text-anchor="end" fill="#38bdf8" font-size="10" font-weight="800">SpD ${stats.spd}</text><text x="37" y="61" text-anchor="end" fill="#fde047" font-size="10" font-weight="800">SpA ${stats.spa}</text></svg>`;
     }
 
-    function savePokeFloatModal(uid) {
-      const p = state.pc.find(x => x.uid === uid);
-      if (!p) return;
-      p.nickname = (document.getElementById('pcFloatNick')?.value || '').trim();
-      p.level = Math.max(1, Math.min(100, Number(document.getElementById('pcFloatLevel')?.value) || 1));
-      p.nature = document.getElementById('pcFloatNature')?.value || p.nature;
-      p.ability = document.getElementById('pcFloatAbility')?.value || '';
-      p.moves = [0, 1, 2, 3].map(mi => document.getElementById(`pcFloatMove_${mi}`)?.value || '-');
-      saveRun(false);
-      closePokeFloatModal();
-      renderAll();
-      showToast(`Cambios guardados en ${p.nickname || p.name}.`, 'success');
+    function openPokeFloatModal(uid) {
+      const p = state.pc.find(x => x.uid === uid); if (!p) return;
+      document.getElementById('pokeFloatContent').innerHTML = `
+        <div class="flex items-center justify-between"><div class="flex items-center gap-3"><img src="${getSpriteUrl(p.dexId, p.name)}" class="w-14 h-14 bg-slate-900 rounded-xl p-1 object-contain" /><div><h3 class="text-base font-extrabold text-white">${escapeHtml(p.name)}</h3><p class="text-xs text-slate-400">Nv.${p.level} · ${(p.types || ['Normal']).join(' / ')}</p></div></div><button onclick="closePokeFloatModal()" class="text-slate-400 hover:text-white text-lg">✕</button></div>
+        <div class="flex justify-center bg-slate-950/70 rounded-xl border border-slate-800 p-2">${buildPcHexagonSvg(p)}</div>
+        <div class="flex justify-end gap-2"><button onclick="togglePcDead('${p.uid}')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 text-xs font-bold">${p.dead ? 'Revivir' : 'Cementerio'}</button><button onclick="sendPcToTeam('${p.uid}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Enviar al equipo</button></div>`;
+      const m = document.getElementById('pokeFloatModal'); m.classList.remove('hidden'); m.classList.add('flex');
     }
-
-    function closePokeFloatModal() {
-      const modal = document.getElementById('pokeFloatModal');
-      modal.classList.add('hidden'); modal.classList.remove('flex');
-    }
-
-    function togglePcDead(uid) {
-      const p = state.pc.find(x => x.uid === uid);
-      if (!p) return;
-      p.dead = !p.dead;
-      saveRun(false); renderAll(); openPokeFloatModal(uid);
-    }
-
-    function releasePcPokemon(uid) {
-      state.pc = state.pc.filter(x => x.uid !== uid);
-      saveRun(false); closePokeFloatModal(); renderAll();
-      showToast('Pokémon liberado.', 'info');
-    }
+    function closePokeFloatModal() { const m = document.getElementById('pokeFloatModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function togglePcDead(uid) { const p = state.pc.find(x => x.uid === uid); if (!p) return; p.dead = !p.dead; saveRun(false); renderAll(); openPokeFloatModal(uid); }
 
     function getRegionKeyForGame() {
-      if (['redblue', 'frlg', 'lgpe', 'anil', 'radicalred'].includes(state.game)) return 'kanto';
       if (['goldsilver', 'hgss'].includes(state.game)) return 'johto';
       if (['rubysapphire', 'emerald', 'oras'].includes(state.game)) return 'hoenn';
       if (['diamondpearl', 'platinum', 'bdsp', 'pla'].includes(state.game)) return 'sinnoh';
@@ -1953,206 +1433,45 @@
       if (['sv'].includes(state.game)) return 'paldea';
       return 'kanto';
     }
-
     function loadPresetRoutes(notify = true) {
       const regKey = getRegionKeyForGame();
-      const presets = [...(REGION_PRESET_ROUTES[regKey] || REGION_PRESET_ROUTES.kanto)].sort(naturalRouteSort);
-      presets.forEach(name => {
-        if (!state.routes.some(r => normalizeText(r.name) === normalizeText(name))) {
-          state.routes.push({ id: `rt_${regKey}_${name}`, name, pokemon: '', dexId: 0, status: 'caught', pending: false });
-        }
+      [...(REGION_PRESET_ROUTES[regKey] || REGION_PRESET_ROUTES.kanto)].sort(naturalRouteSort).forEach(name => {
+        if (!state.routes.some(r => normalizeText(r.name) === normalizeText(name))) state.routes.push({ id: `rt_${regKey}_${name}`, name, pokemon: '', dexId: 0, status: 'caught', pending: false });
       });
-      saveRun(false); renderRoutes();
-      if (notify) showToast(`Rutas de ${regKey.toUpperCase()} cargadas.`, 'success');
+      saveRun(false); renderRoutes(); if (notify) showToast(`Rutas de ${regKey.toUpperCase()} cargadas.`, 'success');
     }
-
     function setRouteFilter(f) { state.routeFilter = f; renderRoutes(); }
-    function addRouteEntry() {
-      const name = (document.getElementById('routeNameInput')?.value || '').trim();
-      const poke = (document.getElementById('routePokeInput')?.value || '').trim();
-      const status = document.getElementById('routeStatusInput')?.value || 'caught';
-      if (!name) return showToast('Escribe el nombre de la ruta.', 'warn');
-      const sp = poke ? findPokemonSpecies(poke) : null;
-      state.routes.unshift({ id: `rt_${Date.now()}`, name, pokemon: sp ? sp.name : '', dexId: sp ? sp.dexId : 0, status, pending: false });
-      saveRun(false); renderRoutes();
-    }
-
-    function syncRoutesFromBox() {
-      state.pc.forEach(p => {
-        if (!p.route) return;
-        const ex = state.routes.find(r => normalizeText(r.name) === normalizeText(p.route));
-        if (ex) { ex.pokemon = p.name; ex.dexId = p.dexId; ex.status = 'caught'; ex.pending = false; }
-      });
-      saveRun(false); renderRoutes();
-      showToast('Rutas sincronizadas con el Rancho.', 'success');
-    }
-
-    function assignPendingRoute(entryId, routeName) {
-      if (!routeName) return;
-      const entry = state.routes.find(r => r.id === entryId);
-      if (!entry) return;
-      entry.name = `${routeName} · ${entry.pokemon || entry.name}`;
-      entry.pending = false;
-      saveRun(false); renderRoutes();
-    }
-
+    function addRouteEntry() { const name = (document.getElementById('routeNameInput')?.value || '').trim(); if (!name) return; const sp = document.getElementById('routePokeInput')?.value ? findPokemonSpecies(document.getElementById('routePokeInput').value) : null; state.routes.unshift({ id: `rt_${Date.now()}`, name, pokemon: sp ? sp.name : '', dexId: sp ? sp.dexId : 0, status: document.getElementById('routeStatusInput')?.value || 'caught', pending: false }); saveRun(false); renderRoutes(); }
+    function syncRoutesFromBox() { state.pc.forEach(p => { if (!p.route) return; const ex = state.routes.find(r => normalizeText(r.name) === normalizeText(p.route)); if (ex) { ex.pokemon = p.name; ex.dexId = p.dexId; ex.status = 'caught'; ex.pending = false; } }); saveRun(false); renderRoutes(); }
+    function assignPendingRoute(id, routeName) { const r = state.routes.find(x => x.id === id); if (!r || !routeName) return; r.name = `${routeName} · ${r.pokemon || r.name}`; r.pending = false; saveRun(false); renderRoutes(); }
+    function updateRouteStatus(id, status) { const r = state.routes.find(x => x.id === id); if (!r) return; r.status = status; saveRun(false); renderRoutes(); }
     function renderRoutes() {
       const pokeballSvg = `<svg class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="2.5"/></svg>`;
-      const regKey = getRegionKeyForGame();
-      const presetNames = REGION_PRESET_ROUTES[regKey] || REGION_PRESET_ROUTES.kanto;
-
-      const total = state.routes.length;
-      const caught = state.routes.filter(r => !r.pending && r.status === 'caught' && r.pokemon).length;
-      const repeated = state.routes.filter(r => !r.pending && r.status === 'repeated').length;
-      const failed = state.routes.filter(r => !r.pending && r.status === 'failed').length;
-      const pct = total ? Math.round((caught / total) * 100) : 0;
-
-      document.getElementById('routesProgressPct').textContent = `${pct}%`;
-      document.getElementById('routesCaughtCount').textContent = String(caught);
-      document.getElementById('routesTotalCount').textContent = String(total);
-      document.getElementById('routesLegendCaught').textContent = String(caught);
-      document.getElementById('routesLegendRepeated').textContent = String(repeated);
-      document.getElementById('routesLegendFailed').textContent = String(failed);
-      document.getElementById('routesBarCaught').style.width = total ? `${(caught / total) * 100}%` : '0%';
-      document.getElementById('routesBarRepeated').style.width = total ? `${(repeated / total) * 100}%` : '0%';
-      document.getElementById('routesBarFailed').style.width = total ? `${(failed / total) * 100}%` : '0%';
-
+      const presetNames = REGION_PRESET_ROUTES[getRegionKeyForGame()] || REGION_PRESET_ROUTES.kanto;
       const pending = state.routes.filter(r => r.pending);
-      const filtered = state.routes.filter(r => !r.pending && (state.routeFilter === 'all' ? true : r.status === state.routeFilter))
-        .sort((a, b) => naturalRouteSort(a.name, b.name));
-
-      document.getElementById('routesContainer').innerHTML = [...pending, ...filtered].map(r => `
-        <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-slate-700/70">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-              ${r.dexId ? `<img src="${getSpriteUrl(r.dexId, r.pokemon || r.name)}" onerror="window.handlePokeSpriteError(this,${Number(r.dexId) || 25},'${escapeHtml(r.pokemon || r.name)}')" class="w-9 h-9 object-contain" alt="${escapeHtml(r.name)}" />` : pokeballSvg}
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-white truncate">${escapeHtml(r.name)}</p>
-              <p class="text-[11px] truncate ${r.pending ? 'text-amber-400 font-semibold' : 'text-slate-400'}">${r.pending ? 'Ruta pendiente de ubicar' : escapeHtml(r.pokemon || 'Sin captura')}</p>
-            </div>
-          </div>
-          ${r.pending
-            ? `<select onchange="assignPendingRoute('${r.id}',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white shrink-0"><option value="">Elegir ruta...</option>${presetNames.map(pn => `<option value="${escapeHtml(pn)}">${escapeHtml(pn)}</option>`).join('')}</select>`
-            : `<select onchange="updateRouteStatus('${r.id}',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white shrink-0"><option value="caught" ${r.status === 'caught' ? 'selected' : ''}>Capturado</option><option value="repeated" ${r.status === 'repeated' ? 'selected' : ''}>Repetida</option><option value="failed" ${r.status === 'failed' ? 'selected' : ''}>Fallida</option></select>`
-          }
-        </div>
-      `).join('');
+      const filtered = state.routes.filter(r => !r.pending && (state.routeFilter === 'all' ? true : r.status === state.routeFilter)).sort((a, b) => naturalRouteSort(a.name, b.name));
+      document.getElementById('routesContainer').innerHTML = [...pending, ...filtered].map(r => `<div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-slate-700/70"><div class="flex items-center gap-2.5 min-w-0"><div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">${r.dexId ? `<img src="${getSpriteUrl(r.dexId, r.pokemon || r.name)}" class="w-9 h-9 object-contain" />` : pokeballSvg}</div><div class="min-w-0"><p class="text-xs font-extrabold text-white truncate">${escapeHtml(r.name)}</p><p class="text-[11px] truncate ${r.pending ? 'text-amber-400 font-semibold' : 'text-slate-400'}">${r.pending ? 'Ruta pendiente de ubicar' : escapeHtml(r.pokemon || 'Sin captura')}</p></div></div>${r.pending ? `<select onchange="assignPendingRoute('${r.id}',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white"><option value="">Elegir ruta...</option>${presetNames.map(pn => `<option value="${escapeHtml(pn)}">${escapeHtml(pn)}</option>`).join('')}</select>` : `<select onchange="updateRouteStatus('${r.id}',this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white"><option value="caught" ${r.status === 'caught' ? 'selected' : ''}>Capturado</option><option value="repeated" ${r.status === 'repeated' ? 'selected' : ''}>Repetida</option><option value="failed" ${r.status === 'failed' ? 'selected' : ''}>Fallida</option></select>`}</div>`).join('');
     }
 
-    function updateRouteStatus(id, status) {
-      const r = state.routes.find(x => x.id === id);
-      if (!r) return;
-      r.status = status;
-      saveRun(false); renderRoutes();
-    }
-
-    // Showdown
     function openShowdownImportModal() { const m = document.getElementById('showdownImportModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeShowdownImportModal() { const m = document.getElementById('showdownImportModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function importShowdownTeam() {
-      const raw = (document.getElementById('showdownImportText')?.value || '').trim();
-      if (!raw) return showToast('Pega al menos un set de Showdown.', 'warn');
-      const incoming = raw.split(/\n\s*\n/).slice(0, 6).map(block => {
-        const firstLine = block.split('\n')[0].split('@')[0].trim();
-        return createMember(findPokemonSpecies(firstLine), 50);
-      });
-      const incomingIds = new Set(incoming.map(x => x.speciesId));
-      state.team.forEach(old => { if (!incomingIds.has(old.speciesId) && !state.pc.some(p => p.uid === old.uid)) state.pc.push(old); });
-      state.team = incoming;
-      closeShowdownImportModal(); saveRun(false); renderAll();
-      showToast(`Importados ${incoming.length} Pokémon (anteriores enviados al Rancho).`, 'success');
-    }
-    function copyTeamToShowdown() {
-      if (!state.team.length) return showToast('No hay Pokémon en el equipo.', 'warn');
-      const txt = state.team.map(m => `${m.name} @ ${m.item || 'Restos'}\nAbility: ${m.ability}\nLevel: ${m.level}\n${m.nature} Nature\n${(m.moves || []).filter(mv => mv && mv !== '-').map(mv => `- ${mv}`).join('\n')}`).join('\n\n');
-      navigator.clipboard?.writeText(txt).catch(() => {});
-      showToast('Equipo copiado en formato Showdown.', 'success');
-    }
+    function importShowdownTeam() { const raw = (document.getElementById('showdownImportText')?.value || '').trim(); if (!raw) return; state.team = raw.split(/\n\s*\n/).slice(0, 6).map(b => createMember(findPokemonSpecies(b.split('\n')[0].split('@')[0].trim()), 50)); closeShowdownImportModal(); saveRun(false); renderAll(); }
+    function copyTeamToShowdown() { const txt = state.team.map(m => `${m.name}\nAbility: ${m.ability}\nLevel: ${m.level}`).join('\n\n'); navigator.clipboard?.writeText(txt).catch(() => {}); showToast('Equipo copiado.', 'success'); }
 
-    // Simulador
-    function startBattle() {
-      if (!state.team.length) return showToast('Añade al menos un Pokémon a tu equipo.', 'warn');
-      const size = Number(document.getElementById('enemySizeSelect')?.value || 3);
-      battleState = {
-        pIdx: 0, eIdx: 0,
-        playerHp: state.team.map(() => 150), playerMaxHp: state.team.map(() => 150),
-        enemies: Array.from({ length: size }, (_, i) => {
-          const sp = POKEMON_DB[(i * 5 + 2) % POKEMON_DB.length];
-          return { name: sp.name, dexId: sp.dexId, level: 50, hp: 140, maxHp: 140 };
-        })
-      };
-      document.getElementById('battlePlaceholder').classList.add('hidden');
-      document.getElementById('battleActiveUI').classList.remove('hidden');
-      document.getElementById('battleLog').innerHTML = '<div class="text-cyan-300">¡Comienza el combate!</div>';
-      renderBattle();
-    }
-    function renderBattle() {
-      if (!battleState) return;
-      const p = state.team[battleState.pIdx] || state.team[0];
-      const e = battleState.enemies[battleState.eIdx] || battleState.enemies[0];
-      if (!p || !e) return;
-      document.getElementById('playerName').textContent = p.name;
-      document.getElementById('playerLevel').textContent = `Nv.${p.level}`;
-      document.getElementById('playerAvatar').innerHTML = `<img src="${getSpriteUrl(p.dexId, p.name)}" onerror="window.handlePokeSpriteError(this,${Number(p.dexId) || 25},'${escapeHtml(p.name)}')" class="w-full h-full object-contain" />`;
-      document.getElementById('playerHpText').textContent = `HP: ${battleState.playerHp[battleState.pIdx]} / ${battleState.playerMaxHp[battleState.pIdx]}`;
-      document.getElementById('playerHpBar').style.width = `${Math.max(0, (battleState.playerHp[battleState.pIdx] / battleState.playerMaxHp[battleState.pIdx]) * 100)}%`;
-      document.getElementById('enemyName').textContent = e.name;
-      document.getElementById('enemyLevel').textContent = `Nv.${e.level}`;
-      document.getElementById('enemyAvatar').innerHTML = `<img src="${getSpriteUrl(e.dexId, e.name)}" onerror="window.handlePokeSpriteError(this,${Number(e.dexId) || 25},'${escapeHtml(e.name)}')" class="w-full h-full object-contain" />`;
-      document.getElementById('enemyHpText').textContent = `HP: ${e.hp} / ${e.maxHp}`;
-      document.getElementById('enemyHpBar').style.width = `${Math.max(0, (e.hp / e.maxHp) * 100)}%`;
-      document.getElementById('battleMovesGrid').innerHTML = (p.moves || ['Placaje']).map(mv => `<button onclick="executeBattleTurn('${escapeHtml(mv)}')" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-white text-left">${escapeHtml(mv)}</button>`).join('');
-    }
-    function executeBattleTurn(moveName) {
-      if (!battleState) return;
-      const e = battleState.enemies[battleState.eIdx];
-      const log = document.getElementById('battleLog');
-      e.hp = Math.max(0, e.hp - 42);
-      log.innerHTML += `<div class="text-emerald-300">Tu equipo usó ${escapeHtml(moveName)} (-42 PS).</div>`;
-      if (e.hp <= 0) {
-        log.innerHTML += `<div class="text-amber-300 font-bold">¡${escapeHtml(e.name)} debilitado!</div>`;
-        battleState.eIdx += 1;
-        if (battleState.eIdx >= battleState.enemies.length) { log.innerHTML += `<div class="text-cyan-300 font-extrabold">¡Victoria!</div>`; return; }
-      } else {
-        battleState.playerHp[battleState.pIdx] = Math.max(0, battleState.playerHp[battleState.pIdx] - 28);
-        log.innerHTML += `<div class="text-rose-300">${escapeHtml(e.name)} contraatacó (-28 PS).</div>`;
-      }
-      renderBattle();
-    }
-    function toggleSwitchMenu() {
-      const sw = document.getElementById('battleSwitchGrid');
-      sw.classList.toggle('hidden');
-      sw.innerHTML = state.team.map((m, i) => `<button onclick="battleState.pIdx=${i};document.getElementById('battleSwitchGrid').classList.add('hidden');renderBattle();" class="p-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white">${escapeHtml(m.name)}</button>`).join('');
-    }
+    function startBattle() { if (!state.team.length) return; const size = Number(document.getElementById('enemySizeSelect')?.value || 3); battleState = { pIdx: 0, eIdx: 0, playerHp: state.team.map(() => 150), playerMaxHp: state.team.map(() => 150), enemies: Array.from({ length: size }, (_, i) => { const sp = POKEMON_DB[(i * 3) % POKEMON_DB.length]; return { name: sp.name, dexId: sp.dexId, level: 50, hp: 140, maxHp: 140 }; }) }; document.getElementById('battlePlaceholder').classList.add('hidden'); document.getElementById('battleActiveUI').classList.remove('hidden'); renderBattle(); }
+    function renderBattle() { if (!battleState) return; const p = state.team[battleState.pIdx] || state.team[0]; const e = battleState.enemies[battleState.eIdx] || battleState.enemies[0]; if (!p || !e) return; document.getElementById('playerName').textContent = p.name; document.getElementById('playerLevel').textContent = `Nv.${p.level}`; document.getElementById('playerAvatar').innerHTML = `<img src="${getSpriteUrl(p.dexId, p.name)}" class="w-full h-full object-contain" />`; document.getElementById('enemyName').textContent = e.name; document.getElementById('enemyLevel').textContent = `Nv.${e.level}`; document.getElementById('enemyAvatar').innerHTML = `<img src="${getSpriteUrl(e.dexId, e.name)}" class="w-full h-full object-contain" />`; document.getElementById('battleMovesGrid').innerHTML = (p.moves || ['Placaje']).map(mv => `<button onclick="executeBattleTurn('${escapeHtml(mv)}')" class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white text-left">${escapeHtml(mv)}</button>`).join(''); }
+    function executeBattleTurn(moveName) { if (!battleState) return; const e = battleState.enemies[battleState.eIdx]; e.hp = Math.max(0, e.hp - 42); document.getElementById('battleLog').innerHTML += `<div class="text-emerald-300">${escapeHtml(moveName)} (-42 PS).</div>`; if (e.hp <= 0) battleState.eIdx += 1; renderBattle(); }
+    function toggleSwitchMenu() { const sw = document.getElementById('battleSwitchGrid'); sw.classList.toggle('hidden'); sw.innerHTML = state.team.map((m, i) => `<button onclick="battleState.pIdx=${i};renderBattle();" class="p-2 rounded-xl bg-slate-900 text-xs font-bold text-white">${escapeHtml(m.name)}</button>`).join(''); }
 
     function initDamageCalc() {
-      const mvSel = document.getElementById('dmgMoveSelect');
-      const tySel = document.getElementById('dmgMoveType');
-      if (mvSel && !mvSel.options.length) {
-        mvSel.innerHTML = MOVES_DB.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${m.type})</option>`).join('');
-        mvSel.value = 'Rayo';
-      }
-      if (tySel && !tySel.options.length) {
-        tySel.innerHTML = ALL_TYPES_GEN6.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-        tySel.value = 'Eléctrico';
-      }
+      const mvSel = document.getElementById('dmgMoveSelect'); const tySel = document.getElementById('dmgMoveType');
+      if (mvSel && !mvSel.options.length) { mvSel.innerHTML = MOVES_DB.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${m.type})</option>`).join(''); mvSel.value = 'Rayo'; }
+      if (tySel && !tySel.options.length) { tySel.innerHTML = ALL_TYPES_GEN6.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join(''); tySel.value = 'Eléctrico'; }
       runDamageCalc();
     }
-
-    function syncDamageMoveMeta() {
-      const mvName = document.getElementById('dmgMoveSelect')?.value;
-      const meta = getMoveMeta(mvName);
-      if (!meta) return;
-      const pow = document.getElementById('dmgMovePower');
-      const typ = document.getElementById('dmgMoveType');
-      if (pow) pow.value = String(meta.power || 0);
-      if (typ) typ.value = meta.type;
-    }
-
+    function syncDamageMoveMeta() { const meta = getMoveMeta(document.getElementById('dmgMoveSelect')?.value); if (!meta) return; document.getElementById('dmgMovePower').value = String(meta.power || 0); document.getElementById('dmgMoveType').value = meta.type; }
     function runDamageCalc() {
-      const box = document.getElementById('dmgResultBox');
-      if (!box) return;
+      const box = document.getElementById('dmgResultBox'); if (!box) return;
       const atkSp = findPokemonSpecies(document.getElementById('dmgAtkPoke')?.value || 'Pikachu');
       const defSp = findPokemonSpecies(document.getElementById('dmgDefPoke')?.value || 'Garchomp');
       const level = Math.max(1, Math.min(100, Number(document.getElementById('dmgAtkLv')?.value) || 50));
@@ -2161,78 +1480,25 @@
       const defHp = Math.max(1, Number(document.getElementById('dmgDefHp')?.value) || 150);
       const power = Math.max(0, Number(document.getElementById('dmgMovePower')?.value) || 0);
       const moveType = document.getElementById('dmgMoveType')?.value || 'Normal';
-      const isCrit = !!document.getElementById('dmgCrit')?.checked;
-      const isBurn = !!document.getElementById('dmgBurn')?.checked;
-
-      if (power <= 0) {
-        box.innerHTML = `<span class="text-slate-400">Movimiento de estado (0 de potencia): no inflige daño directo.</span>`;
-        return;
-      }
-
+      if (!power) { box.innerHTML = '<span class="text-slate-400">Movimiento de estado.</span>'; return; }
       const stab = (atkSp.types || []).includes(moveType) ? 1.5 : 1;
       const eff = (defSp.types || ['Normal']).reduce((acc, dt) => acc * (TYPE_CHART_BASE[moveType]?.[dt] ?? 1), 1);
       const baseDmg = Math.floor(Math.floor(((2 * level / 5 + 2) * power * (atkStat / defStat)) / 50) + 2);
-      const mult = stab * eff * (isCrit ? 1.5 : 1) * (isBurn ? 0.5 : 1);
-      const minDmg = Math.floor(baseDmg * mult * 0.85);
-      const maxDmg = Math.floor(baseDmg * mult * 1.0);
-      const minPct = ((minDmg / defHp) * 100).toFixed(1);
-      const maxPct = ((maxDmg / defHp) * 100).toFixed(1);
-      const hitsToKo = maxDmg > 0 ? Math.ceil(defHp / maxDmg) : 0;
-
-      const koLabel = eff === 0
-        ? '<span class="text-slate-400 font-bold">Inmune (0x)</span>'
-        : maxDmg >= defHp && minDmg >= defHp
-          ? '<span class="text-emerald-400 font-extrabold">OHKO garantizado</span>'
-          : maxDmg >= defHp
-            ? '<span class="text-amber-300 font-bold">Posible OHKO</span>'
-            : `<span class="text-cyan-300 font-bold">~${hitsToKo} golpes para KO</span>`;
-
-      box.innerHTML = `
-        <div>
-          <strong class="text-white">${escapeHtml(atkSp.name)}</strong> → <strong class="text-white">${escapeHtml(defSp.name)}</strong>
-          <span class="ml-2 text-xs font-bold px-2 py-0.5 rounded-full ${eff > 1 ? 'bg-emerald-500/20 text-emerald-300' : eff < 1 ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'}">${eff}x</span>
-          ${stab > 1 ? '<span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-200">STAB</span>' : ''}
-        </div>
-        <div class="font-mono font-bold text-amber-200">${minDmg} – ${maxDmg} PS (${minPct}% – ${maxPct}%)</div>
-        <div>${koLabel}</div>
-      `;
+      const mult = stab * eff * (document.getElementById('dmgCrit')?.checked ? 1.5 : 1) * (document.getElementById('dmgBurn')?.checked ? 0.5 : 1);
+      const minDmg = Math.floor(baseDmg * mult * 0.85), maxDmg = Math.floor(baseDmg * mult);
+      box.innerHTML = `<div><strong class="text-white">${escapeHtml(atkSp.name)}</strong> → <strong class="text-white">${escapeHtml(defSp.name)}</strong> (${eff}x)</div><div class="font-mono font-bold text-amber-200">${minDmg} – ${maxDmg} PS (${((maxDmg / defHp) * 100).toFixed(1)}%)</div>`;
     }
 
-    // Navegación, Juego, Persistencia
-    function switchTab(tab) {
-      ['team', 'pc', 'routes', 'battle', 'calc'].forEach(t => {
-        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-${t}`).className = t === tab
-          ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-brand-red text-white shadow-lg'
-          : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-slate-900/70 text-slate-300 hover:bg-slate-800';
-      });
-      if (tab === 'calc') renderCalcHexagon();
-      if (tab === 'battle') initDamageCalc();
-    }
-    function setGame(gameKey) {
-      state.game = GAME_CONFIG[gameKey] ? gameKey : 'anil';
-      state.protagIdx = 0;
-      const cfg = GAME_CONFIG[state.game];
-      const anilWrap = document.getElementById('anilModeWrapper');
-      anilWrap.classList.toggle('hidden', state.game !== 'anil');
-      anilWrap.classList.toggle('flex', state.game === 'anil');
-      state.maxLives = cfg.lives;
-      state.lives = Math.min(state.lives, state.maxLives);
-      saveRun(false); renderAll();
-    }
-    function setAnilMode(mode) { state.anilMode = mode; saveRun(false); }
-    function setUiLang(lang) {
-      state.uiLang = lang === 'en' ? 'en' : 'es';
-      const dict = state.uiLang === 'en' ? { tab_team: 'Pokémon Team', tab_routes: 'Routes', tab_battle: 'Simulator' } : { tab_team: 'Equipo Pokémon', tab_routes: 'Rutas', tab_battle: 'Simulador' };
-      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
-      saveRun(false);
-    }
+    function switchTab(tab) { ['team', 'pc', 'routes', 'battle', 'calc'].forEach(t => { document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab); document.getElementById(`tab-${t}`).className = t === tab ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-brand-red text-white shadow-lg' : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap flex items-center gap-2 bg-slate-900/70 text-slate-300 hover:bg-slate-800'; }); if (tab === 'calc') renderCalcHexagon(); if (tab === 'battle') initDamageCalc(); }
+    function setGame(k) { state.game = GAME_CONFIG[k] ? k : 'anil'; state.protagIdx = 0; saveRun(false); renderAll(); }
+    function setAnilMode(m) { state.anilMode = m; saveRun(false); }
+    function setUiLang(l) { state.uiLang = l === 'en' ? 'en' : 'es'; saveRun(false); }
     function saveRun(notify = true) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); if (notify) showToast('Run guardada.', 'success'); } catch {} }
     function loadRun(notify = true) { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) Object.assign(state, JSON.parse(raw)); if (notify) showToast('Run cargada.', 'success'); } catch {} }
-    function requestResetRun() { openConfirmModal('Reiniciar run', '¿Borrar equipo, rancho y rutas actuales?', () => { state.team = []; state.pc = []; state.routes = []; state.badges = 0; state.lives = GAME_CONFIG[state.game]?.lives || 25; saveRun(false); renderAll(); }); }
+    function requestResetRun() { openConfirmModal('Reiniciar run', '¿Borrar equipo, rancho y rutas?', () => { state.team = []; state.pc = []; state.routes = []; saveRun(false); renderAll(); }); }
     function getProfiles() { try { return JSON.parse(localStorage.getItem(PROFILES_KEY) || '{}'); } catch { return {}; } }
     function refreshProfileSelect() { const sel = document.getElementById('profileSelect'); const p = getProfiles(); sel.innerHTML = '<option value="">-- Cargar una run guardada --</option>' + Object.keys(p).map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join(''); }
-    function saveNamedProfile() { const name = (document.getElementById('profileNameInput')?.value || '').trim(); if (!name) return; const p = getProfiles(); p[name] = JSON.parse(JSON.stringify(state)); localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); refreshProfileSelect(); showToast(`Perfil "${name}" guardado.`, 'success'); }
+    function saveNamedProfile() { const name = (document.getElementById('profileNameInput')?.value || '').trim(); if (!name) return; const p = getProfiles(); p[name] = JSON.parse(JSON.stringify(state)); localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); refreshProfileSelect(); }
     function loadNamedProfile(name) { const p = getProfiles(); if (!p[name]) return; Object.assign(state, p[name]); saveRun(false); renderAll(); }
     function deleteSelectedProfile() { const name = document.getElementById('profileSelect')?.value; if (!name) return; const p = getProfiles(); delete p[name]; localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); refreshProfileSelect(); }
 
@@ -2243,20 +1509,15 @@
       fill('dl-natures', NATURES_DB.map(n => `${n.name} (${n.desc})`));
       fill('dl-moves', MOVES_DB.map(m => m.name));
       fill('dl-routes', state.routes.map(r => r.name));
-
       const calcNat = document.getElementById('calcNatureSelect');
-      if (calcNat && !calcNat.options.length) {
-        calcNat.innerHTML = NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}">${escapeHtml(n.name)} · ${escapeHtml(n.desc)}</option>`).join('');
-      }
+      if (calcNat && !calcNat.options.length) calcNat.innerHTML = NATURES_DB.map(n => `<option value="${escapeHtml(n.name)}">${escapeHtml(n.name)} · ${escapeHtml(n.desc)}</option>`).join('');
     }
 
     function getNatureModifiers(natureName) {
       const mods = { hp: 1, atk: 1, def: 1, spa: 1, spd: 1, spe: 1 };
-      const found = NATURES_DB.find(n => n.name === natureName);
-      if (!found) return mods;
+      const found = NATURES_DB.find(n => n.name === natureName); if (!found) return mods;
       const map = { Atk: 'atk', Def: 'def', SpA: 'spa', SpD: 'spd', Spe: 'spe' };
-      const plus = found.desc.match(/\+([A-Za-z]+)/);
-      const minus = found.desc.match(/-([A-Za-z]+)/);
+      const plus = found.desc.match(/\+([A-Za-z]+)/), minus = found.desc.match(/-([A-Za-z]+)/);
       if (plus && map[plus[1]]) mods[map[plus[1]]] = 1.1;
       if (minus && map[minus[1]]) mods[map[minus[1]]] = 0.9;
       return mods;
@@ -2265,11 +1526,7 @@
     function setCalcPokemon(query) {
       calcSpecies = findPokemonSpecies(query);
       const img = document.getElementById('calcBigSprite');
-      if (img) {
-        img.dataset.sprStep = '0';
-        img.src = getSpriteUrl(calcSpecies.dexId, calcSpecies.name);
-        img.onerror = () => window.handlePokeSpriteError(img, calcSpecies.dexId, calcSpecies.name);
-      }
+      if (img) { img.dataset.sprStep = '0'; img.src = getSpriteUrl(calcSpecies.dexId, calcSpecies.name); img.onerror = () => window.handlePokeSpriteError(img, calcSpecies.dexId, calcSpecies.name); }
       const meta = document.getElementById('calcSpeciesMeta');
       if (meta) meta.firstElementChild.textContent = `Tipos: ${(calcSpecies.types || ['Normal']).join(' / ')}`;
       renderCalcHexagon();
@@ -2290,27 +1547,12 @@
       const stats = getCalcInputStats();
       const level = Math.max(1, Math.min(100, Number(document.getElementById('calcLevelInput')?.value) || 50));
       const nature = document.getElementById('calcNatureSelect')?.value || 'Fuerte';
-      const natObj = NATURES_DB.find(n => n.name === nature);
-      const hint = document.getElementById('calcNatureHint');
-      if (hint) hint.textContent = `Naturaleza: ${nature} (${natObj?.desc || 'Sin cambios'})`;
-
-      const cpApprox = Math.round((stats.hp * 1.4 + stats.atk * 1.6 + stats.def * 1.2 + stats.spa * 1.6 + stats.spd * 1.2 + stats.spe * 1.5) * (level / 50));
-      const cpBadge = document.getElementById('calcCpBadge');
-      if (cpBadge) cpBadge.textContent = `CP aprox: ${cpApprox}`;
-
+      document.getElementById('calcNatureHint').textContent = `Naturaleza: ${nature}`;
+      document.getElementById('calcCpBadge').textContent = `CP aprox: ${Math.round((stats.hp * 1.4 + stats.atk * 1.6 + stats.def * 1.2 + stats.spa * 1.6 + stats.spd * 1.2 + stats.spe * 1.5) * (level / 50))}`;
       const order = ['hp', 'atk', 'def', 'spe', 'spd', 'spa'];
       const angles = [-90, -30, 30, 90, 150, 210].map(deg => (deg * Math.PI) / 180);
-      const maxRadius = 115;
-      const cx = 160, cy = 160;
-      const points = order.map((key, idx) => {
-        const ratio = Math.max(0.15, Math.min(1, stats[key] / 220));
-        const r = ratio * maxRadius;
-        const x = (cx + Math.cos(angles[idx]) * r).toFixed(1);
-        const y = (cy + Math.sin(angles[idx]) * r).toFixed(1);
-        return `${x},${y}`;
-      }).join(' ');
-      const poly = document.getElementById('calcHexData');
-      if (poly) poly.setAttribute('points', points);
+      const pts = order.map((key, idx) => { const r = Math.max(0.15, Math.min(1, stats[key] / 220)) * 115; return `${(160 + Math.cos(angles[idx]) * r).toFixed(1)},${(160 + Math.sin(angles[idx]) * r).toFixed(1)}`; }).join(' ');
+      document.getElementById('calcHexData')?.setAttribute('points', pts);
     }
 
     function deduceEvsIvsFromStats() {
@@ -2318,111 +1560,37 @@
       const level = Math.max(1, Math.min(100, Number(document.getElementById('calcLevelInput')?.value) || 50));
       const nature = document.getElementById('calcNatureSelect')?.value || 'Fuerte';
       const mods = getNatureModifiers(nature);
-      const base = calcSpecies?.baseHp || 70;
-
-      const keys = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
-      const evs = {};
-      const ivs = {};
-      let evTotal = 0;
-
-      keys.forEach(k => {
-        const isHp = k === 'hp';
-        const mod = isHp ? 1 : (mods[k] || 1);
-        const baseStat = isHp ? base : Math.max(45, Math.round(base * 0.95));
-        let bestErr = Infinity;
-        let bestEv = 0;
-        let bestIv = 31;
-
-        for (let iv = 31; iv >= 0; iv -= 3) {
-          for (let ev = 0; ev <= 252; ev += 4) {
-            const raw = Math.floor(((2 * baseStat + iv + Math.floor(ev / 4)) * level) / 100);
-            const calc = isHp ? (raw + level + 10) : Math.floor((raw + 5) * mod);
-            const err = Math.abs(calc - stats[k]);
-            if (err < bestErr) {
-              bestErr = err;
-              bestEv = ev;
-              bestIv = iv;
-            }
-          }
+      const base = calcSpecies?.baseStats || { hp: calcSpecies?.baseHp || 70, atk: 75, def: 75, spa: 75, spd: 75, spe: 75 };
+      const evs = {}, ivs = {};
+      ['hp', 'atk', 'def', 'spa', 'spd', 'spe'].forEach(k => {
+        const isHp = k === 'hp', mod = isHp ? 1 : (mods[k] || 1), baseStat = base[k] ?? 75;
+        let bestErr = Infinity, bestEv = 0, bestIv = 31;
+        for (let iv = 31; iv >= 0; iv -= 3) for (let ev = 0; ev <= 252; ev += 4) {
+          const raw = Math.floor(((2 * baseStat + iv + Math.floor(ev / 4)) * level) / 100);
+          const calc = isHp ? (raw + level + 10) : Math.floor((raw + 5) * mod);
+          const err = Math.abs(calc - stats[k]);
+          if (err < bestErr) { bestErr = err; bestEv = ev; bestIv = iv; }
         }
-        evs[k] = bestEv;
-        ivs[k] = bestIv;
-        evTotal += bestEv;
+        evs[k] = bestEv; ivs[k] = bestIv;
       });
-
-      if (evTotal > 510) {
-        const scale = 510 / evTotal;
-        keys.forEach(k => {
-          evs[k] = Math.floor((evs[k] * scale) / 4) * 4;
-        });
-      }
-
       lastDeducedStats = { species: calcSpecies, level, nature, evs, ivs };
-      const box = document.getElementById('calcDeductionBox');
-      if (box) {
-        box.innerHTML = `
-          <div class="font-bold text-emerald-300">Deducción estimada · ${escapeHtml(calcSpecies.name)} (Nv.${level})</div>
-          <div>EVs: <span class="font-mono text-white">${evs.hp}/${evs.atk}/${evs.def}/${evs.spa}/${evs.spd}/${evs.spe}</span></div>
-          <div>IVs: <span class="font-mono text-cyan-200">${ivs.hp}/${ivs.atk}/${ivs.def}/${ivs.spa}/${ivs.spd}/${ivs.spe}</span></div>
-          <div class="text-[11px] text-slate-400">Calculado con naturaleza ${escapeHtml(nature)} y tope de 510 EVs.</div>
-        `;
-      }
-      showToast(`EVs e IVs deducidos para ${calcSpecies.name}.`, 'success');
+      document.getElementById('calcDeductionBox').innerHTML = `<div class="font-bold text-emerald-300">${escapeHtml(calcSpecies.name)} (Nv.${level})</div><div>EVs: <span class="font-mono text-white">${evs.hp}/${evs.atk}/${evs.def}/${evs.spa}/${evs.spd}/${evs.spe}</span></div><div>IVs: <span class="font-mono text-cyan-200">${ivs.hp}/${ivs.atk}/${ivs.def}/${ivs.spa}/${ivs.spd}/${ivs.spe}</span></div>`;
     }
 
     function applyDeducedStatsToTeam() {
       if (!lastDeducedStats) deduceEvsIvsFromStats();
-      const { species, level, nature, evs, ivs } = lastDeducedStats;
+      const { species, nature, evs, ivs } = lastDeducedStats;
       const idx = state.team.findIndex(m => normalizeText(m.name) === normalizeText(species.name));
-      if (idx >= 0) {
-        state.team[idx].evs = { ...evs };
-        state.team[idx].ivs = { ...ivs };
-        state.team[idx].nature = nature;
-        showToast(`EVs e IVs aplicados a ${species.name} en tu equipo.`, 'success');
-      } else if (state.team.length < 6) {
-        const member = createMember(species, level, { nature, evs, ivs });
-        state.team.push(member);
-        ensureRoutePending(member);
-        showToast(`${species.name} añadido al equipo con sus EVs e IVs deducidos.`, 'success');
-      } else {
-        showToast('El equipo ya está lleno (6/6).', 'warn');
-        return;
-      }
-      saveRun(false);
-      renderAll();
+      if (idx >= 0) { state.team[idx].evs = { ...evs }; state.team[idx].ivs = { ...ivs }; state.team[idx].nature = nature; saveRun(false); renderAll(); showToast(`Aplicado a ${species.name}.`, 'success'); }
     }
 
     async function handleCalcPhotoImport(input) {
-      const file = input?.files?.[0];
-      if (!file) return;
-      const metrics = await analyzeImageCanvas(file);
-      const detected = extractSpeciesFromFilename(file.name);
-      if (detected) setCalcPokemon(detected.name);
-      const { evs, ivs } = estimateStatsFromImage(metrics, file.name);
-      const level = Math.max(1, Math.min(100, Number(document.getElementById('calcLevelInput')?.value) || 50));
-      const base = calcSpecies?.baseHp || 70;
-      const setNum = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
-      setNum('calcStatHp', Math.round(((base * 2 + ivs.hp + Math.floor(evs.hp / 4)) * level) / 100) + level + 10);
-      setNum('calcStatAtk', Math.max(40, Math.round(80 + (evs.atk / 252) * 85)));
-      setNum('calcStatDef', Math.max(40, Math.round(70 + (evs.def / 252) * 75)));
-      setNum('calcStatSpa', Math.max(40, Math.round(80 + (evs.spa / 252) * 85)));
-      setNum('calcStatSpd', Math.max(40, Math.round(75 + (evs.spd / 252) * 75)));
-      setNum('calcStatSpe', Math.max(40, Math.round(85 + (evs.spe / 252) * 110)));
-      renderCalcHexagon();
-      deduceEvsIvsFromStats();
-      input.value = '';
+      const file = input?.files?.[0]; if (!file) return;
+      const det = extractSpeciesFromFilename(file.name); if (det) setCalcPokemon(det.name);
+      deduceEvsIvsFromStats(); input.value = '';
     }
 
-    function renderAll() {
-      populateDatalists();
-      renderTrainerCard();
-      renderTeam();
-      renderPC();
-      renderRoutes();
-      renderAnalysis();
-      renderCoaches();
-    }
-
+    function renderAll() { populateDatalists(); renderTrainerCard(); renderTeam(); renderPC(); renderRoutes(); renderAnalysis(); renderCoaches(); }
     document.getElementById('confirmCancelBtn')?.addEventListener('click', closeConfirmModal);
     document.getElementById('confirmAcceptBtn')?.addEventListener('click', () => { const cb = confirmCallback; closeConfirmModal(); if (typeof cb === 'function') cb(); });
 
@@ -2431,7 +1599,6 @@
       if (!state.routes.length) loadPresetRoutes(false);
       document.getElementById('gameSelect').value = state.game;
       document.getElementById('uiLangSelect').value = state.uiLang;
-      setUiLang(state.uiLang);
       setBuilderMode(state.builderMode);
       refreshProfileSelect();
       switchTab('team');
